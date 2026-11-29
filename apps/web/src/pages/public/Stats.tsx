@@ -4,7 +4,7 @@ import { ClubCrest } from '../../components/brand';
 import { Loading, PageHeader } from '../../components/ui';
 import type { Player } from '../../hooks/data';
 import { api } from '../../lib/api';
-import { price } from '../../lib/format';
+import { price, shortName } from '../../lib/format';
 
 type Row = Player & { stats: NonNullable<Player['stats']> };
 const BOARDS: { key: string; title: string; value: (r: Row) => string | number }[] = [
@@ -35,7 +35,7 @@ export function StatsPage() {
                     <span className="w-4 text-xs text-ink/40">{i + 1}</span>
                     <ClubCrest club={r.club} size={20} />
                     <span className="min-w-0 flex-1 truncate">
-                      {r.firstName[0]}. {r.lastName} <span className="text-xs text-ink/40">{price(r.price)}</span>
+                      {shortName(r)} <span className="text-xs text-ink/40">{price(r.price)}</span>
                     </span>
                     <b className="tabular-nums">{b.value(r)}</b>
                   </Link>

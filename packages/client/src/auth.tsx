@@ -63,7 +63,7 @@ export const authApi = {
 };
 
 export const DEMO_ACCOUNTS = [
-  { email: 'fan@kiwanja.test', label: 'Fantasy manager' },
-  { email: 'manager1@kiwanja.test', label: 'Another manager' },
+  { email: 'fan@uplfantasy.test', label: 'Fantasy manager' },
+  { email: 'manager1@uplfantasy.test', label: 'Another manager' },
 ];
-export const DEMO_PASSWORD = 'kiwanja123';
+export const DEMO_PASSWORD = 'uplfantasy123';

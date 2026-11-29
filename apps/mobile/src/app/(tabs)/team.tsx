@@ -56,7 +56,7 @@ export default function MyTeam() {
         Overall rank #{data.rank} · Squad value {price(data.squadValue)} · Bank {price(t.bank)}
       </T>
       <StatGrid>
-        <Stat accent label={data.currentGameweek?.name ?? 'Gameweek'} value={data.live?.score?.net ?? '-'} hint={data.live?.score ? `${data.live.score.confirmed - data.live.score.transferCost} confirmed` : 'Starts at the deadline'} />
+        <Stat accent label={(data.live ? data.currentGameweek?.name : data.nextGameweek?.name) ?? 'Gameweek'} value={data.live?.score?.net ?? '-'} hint={data.live?.score ? `${data.live.score.confirmed - data.live.score.transferCost} confirmed` : 'Starts at the deadline'} />
         <Stat label="Total points" value={t.totalPoints} hint={`${t.confirmedTotal} confirmed`} />
         <Stat label="Free transfers" value={info.unlimited ? '∞' : t.freeTransfers} hint={info.unlimited ? 'Unlimited until first deadline' : `then -${info.hitCost} pts each`} />
         <Stat label={data.nextGameweek ? `${data.nextGameweek.name} deadline` : 'Deadline'} value={data.nextGameweek ? <Countdown to={data.nextGameweek.deadlineAt} style={{ fontSize: 18, fontWeight: '800' }} /> : '-'} hint={data.nextGameweek ? dateTime(data.nextGameweek.deadlineAt) : 'Season complete'} />

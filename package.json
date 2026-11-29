@@ -20,6 +20,8 @@
     "db:up": "docker compose up -d db",
     "db:migrate": "pnpm --filter @kiwanja/api db:migrate",
     "db:seed": "pnpm --filter @kiwanja/api db:seed",
-    "db:reset": "pnpm --filter @kiwanja/api db:reset"
+    "db:reset": "pnpm --filter @kiwanja/api db:reset",
+    "db:import-upl": "pnpm --filter @kiwanja/api db:import-upl",
+    "db:reset:sample": "pnpm --filter @kiwanja/api db:reset:sample"
   }
 }

@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Kiwanja: Setup and run everything",
+      "name": "UPL Fantasy: Setup and run everything",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/scripts/setup.mjs",
@@ -41,7 +41,7 @@
   ],
   "compounds": [
     {
-      "name": "Kiwanja: API + Web (database already set up)",
+      "name": "UPL Fantasy: API + Web (database already set up)",
       "configurations": ["API server (debug)", "Web app (Vite)"],
       "stopAll": true
     }

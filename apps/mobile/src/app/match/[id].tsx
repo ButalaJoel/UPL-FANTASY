@@ -1,4 +1,4 @@
-import { colors, dateTime, describeEvent, EVENT_ICON, isLive, keyEvents, statLabel, STATUS_LABEL, TEAM_STAT_KEYS, unverifiedCount, useMatch, useMatchClock, useMatchRoom, type MatchStateResponse } from '@kiwanja/client';
+import { BRAND, colors, dateTime, shortName, describeEvent, EVENT_ICON, isLive, keyEvents, statLabel, STATUS_LABEL, TEAM_STAT_KEYS, unverifiedCount, useMatch, useMatchClock, useMatchRoom, type MatchStateResponse } from '@kiwanja/client';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -49,7 +49,7 @@ export default function MatchCentre() {
           </View>
         </View>
         <Text style={styles.source}>
-          {f.venue ? `${f.venue} · ` : ''}Source: {f.source?.name ?? 'Kiwanja analysts'}
+          {f.venue ? `${f.venue} · ` : ''}Source: {f.source?.name ?? BRAND.analysts}
           {pending > 0 ? ` · ${pending} event(s) awaiting verification` : ''}
         </Text>
       </View>
@@ -164,7 +164,7 @@ function TeamStats({ data }: { data: MatchStateResponse }) {
           </View>
         );
       })}
-      <Text style={[type.small, { marginTop: 8 }]}>Collected by Kiwanja analysts. Possession and tracking data are not collected yet.</Text>
+      <Text style={[type.small, { marginTop: 8 }]}>Collected by {BRAND.analysts}. Imported results have a score only. Possession and tracking data are not collected yet.</Text>
     </Card>
   );
 }
@@ -177,7 +177,7 @@ function Points({ data }: { data: MatchStateResponse }) {
         <Pressable key={p.playerId} onPress={() => router.push(`/player/${p.playerId}`)} style={styles.pointsRow}>
           <View style={{ flex: 1 }}>
             <Text style={type.h3}>
-              {p.player.firstName[0]}. {p.player.lastName} <Text style={type.small}>{p.minutes}'</Text>
+              {shortName(p.player)} <Text style={type.small}>{p.minutes}'</Text>
             </Text>
             <Text style={type.small} numberOfLines={2}>
               {p.provisionalBreakdown.map((l) => `${l.label} ${l.points > 0 ? '+' : ''}${l.points}`).join(' · ')}

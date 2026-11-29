@@ -1,22 +1,23 @@
+import { BRAND } from '@kiwanja/client';
 import clsx from 'clsx';
 
-/** Kiwanja mark: centre circle + a "K" that doubles as a passing lane. Original placeholder identity. */
+/** App mark: a centre circle with a "U". Original artwork, not a league or club logo. */
 export function LogoMark({ className = 'h-8 w-8' }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
       <rect width="64" height="64" rx="16" fill="#0B1A14" />
       <circle cx="32" cy="32" r="17" fill="none" stroke="#0E7C66" strokeWidth="5" />
-      <path d="M24 18v28M24 33l15-15M28 29l12 17" stroke="#F2B705" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M24 19v14a8 8 0 0 0 16 0V19" stroke="#F2B705" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </svg>
   );
 }
 
-export function Logo({ sub, light }: { sub?: string; light?: boolean }) {
+export function Logo({ sub = BRAND.tagline, light }: { sub?: string; light?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark />
       <span className="leading-none">
-        <span className={clsx('block font-display text-lg font-extrabold tracking-tight', light ? 'text-white' : 'text-ink')}>kiwanja</span>
+        <span className={clsx('block font-display text-lg font-extrabold tracking-tight', light ? 'text-white' : 'text-ink')}>{BRAND.wordmark}</span>
         {sub && <span className={clsx('block text-[10px] font-semibold uppercase tracking-[0.18em]', light ? 'text-gold' : 'text-pitch')}>{sub}</span>}
       </span>
     </span>

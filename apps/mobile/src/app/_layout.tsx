@@ -1,4 +1,4 @@
-import { AuthProvider, colors, onClientConfigChange, useLiveUpdates, useMeta, type LiveNotification } from '@kiwanja/client';
+import { BRAND, AuthProvider, colors, onClientConfigChange, useLiveUpdates, useMeta, type LiveNotification } from '@kiwanja/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
@@ -64,7 +64,7 @@ export default function RootLayout() {
       }),
     );
   }, []);
-  if (!ready) return <Loading label="Starting Kiwanja…" />;
+  if (!ready) return <Loading label={`Starting ${BRAND.name}…`} />;
   return (
     <QueryClientProvider client={queryClient} key={server}>
       <AuthProvider>

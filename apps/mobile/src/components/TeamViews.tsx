@@ -10,6 +10,7 @@ import {
   makeCaptain,
   makeViceCaptain,
   price,
+  shortName,
   swap,
   useFantasyMutations,
   useMeta,
@@ -56,7 +57,7 @@ export function PointsView({ view }: { view: TeamGameweekView }) {
           .map((p) => (
             <Pressable key={p.playerId} onPress={() => setSel(p)} style={styles.lineRow}>
               <Text style={[type.body, { flex: 1 }]} numberOfLines={1}>
-                {p.player.firstName[0]}. {p.player.lastName}
+                {shortName(p.player)}
                 {p.multiplier > 1 ? `  ×${p.multiplier}` : ''}
               </Text>
               <Text style={styles.pts}>{p.teamPoints}</Text>

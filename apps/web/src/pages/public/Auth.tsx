@@ -1,3 +1,4 @@
+import { BRAND } from '@kiwanja/client';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { LogoMark } from '../../components/brand';
@@ -67,11 +68,11 @@ export function LoginPage() {
         </div>
       </form>
       <details className="mt-6 rounded-xl bg-paper p-3 text-xs text-ink/60">
-        <summary className="cursor-pointer font-semibold">Demo accounts (password kiwanja123)</summary>
+        <summary className="cursor-pointer font-semibold">Demo accounts (password uplfantasy123)</summary>
         <ul className="mt-2 space-y-1 font-mono">
-          {['fan@kiwanja.test', 'admin@kiwanja.test', 'competition@kiwanja.test', 'supervisor@kiwanja.test', 'analyst.a@kiwanja.test', 'analyst.b@kiwanja.test'].map((e) => (
+          {['fan@uplfantasy.test', 'admin@uplfantasy.test', 'competition@uplfantasy.test', 'supervisor@uplfantasy.test', 'analyst.a@uplfantasy.test', 'analyst.b@uplfantasy.test'].map((e) => (
             <li key={e}>
-              <button type="button" className="hover:text-pitch" onClick={() => { setEmail(e); setPassword('kiwanja123'); }}>
+              <button type="button" className="hover:text-pitch" onClick={() => { setEmail(e); setPassword('uplfantasy123'); }}>
                 {e}
               </button>
             </li>
@@ -103,7 +104,7 @@ export function RegisterPage() {
     }
   };
   return (
-    <AuthCard title="Join Kiwanja" subtitle="Pick 15 players. Beat your friends.">
+    <AuthCard title={`Join ${BRAND.name}`} subtitle="Pick 15 players. Beat your friends.">
       <form onSubmit={submit} className="space-y-4">
         <Field label="Your name">
           <input className="input" value={form.displayName} onChange={(e) => setForm({ ...form, displayName: e.target.value })} required minLength={2} />

@@ -1,4 +1,4 @@
-import { colors, useLeague, type H2HData, type Standings } from '@kiwanja/client';
+import { BRAND, colors, useLeague, type H2HData, type Standings } from '@kiwanja/client';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
@@ -19,7 +19,7 @@ export default function LeagueScreen() {
           {l.type === 'H2H' ? 'Head-to-head' : 'Classic'} · {l._count.members} teams
           {!l.isSystem ? ` · code ${l.code}` : ''}
         </Text>
-        {!l.isSystem && <Button small variant="ghost" icon="share-social-outline" title="Invite" onPress={() => Share.share({ message: `Join my Kiwanja fantasy league "${l.name}" with code ${l.code}` })} />}
+        {!l.isSystem && <Button small variant="ghost" icon="share-social-outline" title="Invite" onPress={() => Share.share({ message: `Join my ${BRAND.name} league "${l.name}" with code ${l.code}` })} />}
       </Row>
       {data.standings && <ClassicTable s={data.standings} />}
       {data.h2h && <H2HView h={data.h2h} />}

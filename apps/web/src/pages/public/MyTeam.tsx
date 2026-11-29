@@ -9,7 +9,7 @@ import { Pitch, type PitchSlot } from '../../components/Pitch';
 import { Countdown, Empty, ErrorBox, Loading, Modal, PageHeader, Stat, Tabs } from '../../components/ui';
 import { useMeta, useGameweeks } from '../../hooks/data';
 import { api } from '../../lib/api';
-import { dateTime, price } from '../../lib/format';
+import { dateTime, price, shortName } from '../../lib/format';
 
 export type { TeamGameweekView };
 
@@ -39,7 +39,7 @@ export function MyTeamPage() {
         }
       />
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat accent label={data.currentGameweek?.name ?? 'Gameweek'} value={data.live?.score?.net ?? '-'} hint={data.live?.score ? `${data.live.score.confirmed - data.live.score.transferCost} confirmed${data.live.score.transferCost ? ` · -${data.live.score.transferCost} hits` : ''}` : 'Starts at the deadline'} />
+        <Stat accent label={(data.live ? data.currentGameweek?.name : data.nextGameweek?.name) ?? 'Gameweek'} value={data.live?.score?.net ?? '-'} hint={data.live?.score ? `${data.live.score.confirmed - data.live.score.transferCost} confirmed${data.live.score.transferCost ? ` · -${data.live.score.transferCost} hits` : ''}` : 'Starts at the deadline'} />
         <Stat label="Total points" value={t.totalPoints} hint={`${t.confirmedTotal} confirmed`} />
         <Stat label="Free transfers" value={data.transfersInfo.unlimited ? '∞' : t.freeTransfers} hint={data.transfersInfo.unlimited ? 'Unlimited until your first deadline' : `then -${data.transfersInfo.hitCost} pts each`} />
         <Stat label={data.nextGameweek ? `${data.nextGameweek.name} deadline` : 'Deadline'} value={data.nextGameweek ? <Countdown to={data.nextGameweek.deadlineAt} /> : '-'} hint={data.nextGameweek ? dateTime(data.nextGameweek.deadlineAt) : 'Season complete'} />
@@ -97,7 +97,7 @@ export function PointsView({ view }: { view: TeamGameweekView }) {
               .map((p) => (
                 <tr key={p.playerId} className="cursor-pointer hover:bg-ink/5" onClick={() => setSel(p)}>
                   <td className="px-1">
-                    {p.player.firstName[0]}. {p.player.lastName} {p.multiplier > 1 && <span className="chip bg-gold text-ink">x{p.multiplier}</span>}
+                    {shortName(p.player)} {p.multiplier > 1 && <span className="chip bg-gold text-ink">x{p.multiplier}</span>}
                   </td>
                   <td className="px-1 text-right font-bold tabular-nums">{p.teamPoints}</td>
                 </tr>

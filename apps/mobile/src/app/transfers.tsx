@@ -1,4 +1,4 @@
-import { buyBlocker, colors, dateTime, previewTransfers, price, squadAfter, useFantasyMutations, useMeta, useMyTeam, useTransferHistory, type PendingTransfer, type Player, type TransferPreview } from '@kiwanja/client';
+import { buyBlocker, colors, dateTime, shortName, previewTransfers, price, squadAfter, useFantasyMutations, useMeta, useMyTeam, useTransferHistory, type PendingTransfer, type Player, type TransferPreview } from '@kiwanja/client';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
@@ -88,7 +88,7 @@ export default function Transfers() {
                 <Text style={styles.pos}>{pos}</Text>
                 <ClubCrest club={p.club} size={24} />
                 <Text style={[type.h3, { flex: 1 }]} numberOfLines={1}>
-                  {p.firstName[0]}. {p.lastName}
+                  {shortName(p)}
                 </Text>
                 {inIds.has(p.id) && <Chip label="new" color={colors.pitchLight} textColor={colors.pitchDark} />}
                 <Text style={styles.price}>{price(p.price)}</Text>

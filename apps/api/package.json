@@ -13,7 +13,10 @@
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
-    "db:reset": "prisma migrate reset --force --skip-seed && tsx prisma/seed.ts"
+    "db:reset": "prisma migrate reset --force --skip-seed && tsx prisma/seed.ts",
+    "db:seed:sample": "tsx prisma/seed.ts --sample",
+    "db:import-upl": "prisma migrate reset --force --skip-seed && tsx prisma/seed.ts",
+    "db:reset:sample": "prisma migrate reset --force --skip-seed && tsx prisma/seed.ts --sample"
   },
   "dependencies": {
     "@kiwanja/core": "workspace:*",

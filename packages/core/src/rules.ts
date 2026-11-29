@@ -41,7 +41,7 @@ export const gameRulesSchema = z.object({
 export type GameRules = z.infer<typeof gameRulesSchema>;
 
 export const DEFAULT_GAME_RULES: GameRules = {
-  currency: { symbol: 'K', suffix: 'm', name: 'Kiwanja credits' },
+  currency: { symbol: '', suffix: 'm', name: 'Fantasy credits' },
   squad: { size: 15, composition: { GK: 2, DEF: 5, MID: 5, FWD: 3 }, budget: 1000, maxPerClub: 3, startersCount: 11 },
   formations: ['3-4-3', '3-5-2', '4-3-3', '4-4-2', '4-5-1', '5-3-2', '5-4-1'],
   minFormation: { GK: 1, DEF: 3, MID: 2, FWD: 1 },

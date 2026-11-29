@@ -23,7 +23,7 @@ setInterval(async () => {
 }, 60_000).unref();
 
 server.listen(config.port, () => {
-  console.log(`Kiwanja API listening on http://localhost:${config.port}`);
+  console.log(`UPL Fantasy API listening on http://localhost:${config.port}`);
 });
 
 const shutdown = async () => {

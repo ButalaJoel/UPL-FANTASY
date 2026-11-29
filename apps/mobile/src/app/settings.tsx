@@ -1,10 +1,10 @@
-import { colors } from '@kiwanja/client';
+import { BRAND, colors } from '@kiwanja/client';
 import { useState } from 'react';
 import { TextInput } from 'react-native';
 import { Button, Card, Notice, Screen, T, type, inputStyle } from '@/components/ui';
 import { currentServer, customServer, detectedServer, setCustomServer } from '@/lib/session';
 
-/** Where the app finds the Kiwanja API. Normally detected automatically. */
+/** Where the app finds the API. Normally detected automatically. */
 export default function Settings() {
   const [url, setUrl] = useState(customServer ?? '');
   const [status, setStatus] = useState<'idle' | 'ok' | 'fail' | 'checking'>('idle');
@@ -31,7 +31,7 @@ export default function Settings() {
       </Notice>
       <TextInput style={inputStyle} placeholder="http://192.168.1.20:4000" placeholderTextColor={colors.muted} autoCapitalize="none" autoCorrect={false} keyboardType="url" value={url} onChangeText={setUrl} />
       {status === 'ok' && <Notice tone="ok">Connected.</Notice>}
-      {status === 'fail' && <Notice tone="warn">No Kiwanja API answered at that address. Check the computer is on the same Wi-Fi and the API is running.</Notice>}
+      {status === 'fail' && <Notice tone="warn">No {BRAND.name} API answered at that address. Check the computer is on the same Wi-Fi and the API is running.</Notice>}
       <Button title="Test connection" variant="ghost" loading={status === 'checking'} onPress={() => check(url || currentServer())} />
       <Button
         title="Save and reconnect"

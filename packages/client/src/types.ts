@@ -1,4 +1,4 @@
-/** Response shapes of the Kiwanja API, shared by the web and mobile apps. */
+/** Response shapes of the API, shared by the web and mobile apps. */
 import type { GameRules, LineupPick, MatchStatus, Permission, Position, Role, ScoringRule } from '@kiwanja/core';
 
 export type { Permission, Position, Role };

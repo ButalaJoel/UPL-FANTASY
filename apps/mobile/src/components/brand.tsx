@@ -1,24 +1,24 @@
-import { colors, initials, type ClubRef } from '@kiwanja/client';
+import { BRAND, colors, initials, type ClubRef } from '@kiwanja/client';
 import { Text, View } from 'react-native';
 import Svg, { Circle, Path, Rect, Text as SvgText } from 'react-native-svg';
 
-/** Kiwanja mark: centre circle + a "K" that doubles as a passing lane (original placeholder identity). */
+/** App mark: a centre circle with a "U". Original artwork, not a league or club logo. */
 export function LogoMark({ size = 32 }: { size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64">
       <Rect width="64" height="64" rx="16" fill={colors.ink} />
       <Circle cx="32" cy="32" r="17" fill="none" stroke={colors.pitch} strokeWidth="5" />
-      <Path d="M24 18v28M24 33l15-15M28 29l12 17" stroke={colors.gold} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <Path d="M24 19v14a8 8 0 0 0 16 0V19" stroke={colors.gold} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </Svg>
   );
 }
 
-export function Logo({ light, sub = 'fantasy' }: { light?: boolean; sub?: string }) {
+export function Logo({ light, sub = BRAND.tagline }: { light?: boolean; sub?: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
       <LogoMark />
       <View>
-        <Text style={{ fontSize: 18, fontWeight: '800', color: light ? colors.white : colors.ink, letterSpacing: -0.3 }}>kiwanja</Text>
+        <Text style={{ fontSize: 18, fontWeight: '800', color: light ? colors.white : colors.ink, letterSpacing: -0.3 }}>{BRAND.wordmark}</Text>
         <Text style={{ fontSize: 9, fontWeight: '700', color: light ? colors.gold : colors.pitch, letterSpacing: 2, textTransform: 'uppercase' }}>{sub}</Text>
       </View>
     </View>

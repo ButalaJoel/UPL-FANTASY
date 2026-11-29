@@ -1,3 +1,4 @@
+import { BRAND } from '@kiwanja/client';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { useState } from 'react';
@@ -6,11 +7,11 @@ import { ClubCrest } from '../../components/brand';
 import { Empty, ErrorBox, Loading, OriginBadge, StatusChip, Tabs } from '../../components/ui';
 import { useMatchRoom } from '../../hooks/live';
 import { api } from '../../lib/api';
-import { STATUS_LABEL, dateTime, isLive } from '../../lib/format';
+import { STATUS_LABEL, dateTime, isLive, shortName } from '../../lib/format';
 import { EVENT_ICON, useMatchClock, type MatchEventRow, type MatchStateResponse } from '../../lib/match';
 
 const label = (e: MatchEventRow) => {
-  const n = (p: MatchEventRow['player']) => (p ? `${p.firstName[0]}. ${p.lastName}` : '');
+  const n = (p: MatchEventRow['player']) => shortName(p);
   switch (e.code) {
     case 'GOAL':
       return (
@@ -81,7 +82,7 @@ export function MatchCentrePage() {
           </div>
         </div>
         <div className="border-t border-white/10 px-5 py-2 text-center text-[11px] text-white/50">
-          Source: {f.source?.name ?? 'Kiwanja analysts'} {pending > 0 && <>· {pending} event(s) awaiting verification (provisional)</>}
+          Source: {f.source?.name ?? BRAND.analysts} {pending > 0 && <>· {pending} event(s) awaiting verification (provisional)</>}
         </div>
       </section>
 
@@ -168,7 +169,7 @@ export function MatchCentrePage() {
               </div>
             );
           })}
-          <p className="mt-3 text-xs text-ink/50">Statistics are collected by Kiwanja analysts. Possession and tracking metrics are not collected yet.</p>
+          <p className="mt-3 text-xs text-ink/50">Statistics are collected by {BRAND.analysts}. Imported results have a score only. Possession and tracking metrics are not collected yet.</p>
         </section>
       )}
 
@@ -189,7 +190,7 @@ export function MatchCentrePage() {
                 <tr key={p.playerId}>
                   <td>
                     <Link to={`/players/${p.playerId}`} className="font-semibold hover:text-pitch">
-                      {p.player.firstName[0]}. {p.player.lastName}
+                      {shortName(p.player)}
                     </Link>
                   </td>
                   <td className="text-right tabular-nums">{p.minutes}</td>

@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Kiwanja: Setup and run (first time)",
+      "label": "UPL Fantasy: Setup and run (first time)",
       "type": "shell",
       "command": "node scripts/setup.mjs",
       "problemMatcher": [],
@@ -17,7 +17,7 @@
       }
     },
     {
-      "label": "Kiwanja: Run apps",
+      "label": "UPL Fantasy: Run apps",
       "type": "shell",
       "command": "pnpm dev",
       "isBackground": true,
@@ -28,7 +28,7 @@
       }
     },
     {
-      "label": "Kiwanja: Run mobile app (Expo Go)",
+      "label": "UPL Fantasy: Run mobile app (Expo Go)",
       "type": "shell",
       "command": "pnpm dev:mobile",
       "isBackground": true,
@@ -40,27 +40,33 @@
       }
     },
     {
-      "label": "Kiwanja: Run everything (API + web + mobile)",
+      "label": "UPL Fantasy: Run everything (API + web + mobile)",
       "dependsOn": [
-        "Kiwanja: Run apps",
-        "Kiwanja: Run mobile app (Expo Go)"
+        "UPL Fantasy: Run apps",
+        "UPL Fantasy: Run mobile app (Expo Go)"
       ],
       "problemMatcher": []
     },
     {
-      "label": "Kiwanja: Start database (Docker)",
+      "label": "UPL Fantasy: Start database (Docker)",
       "type": "shell",
       "command": "docker compose up -d db",
       "problemMatcher": []
     },
     {
-      "label": "Kiwanja: Reset database and sample data",
+      "label": "UPL Fantasy: Reload UPL season data (wipes fantasy teams)",
       "type": "shell",
-      "command": "node scripts/setup.mjs --reset --no-dev",
+      "command": "pnpm db:import-upl",
       "problemMatcher": []
     },
     {
-      "label": "Kiwanja: Run all tests",
+      "label": "UPL Fantasy: Load the fictional sample season instead",
+      "type": "shell",
+      "command": "pnpm db:reset:sample",
+      "problemMatcher": []
+    },
+    {
+      "label": "UPL Fantasy: Run all tests",
       "type": "shell",
       "command": "pnpm test",
       "group": {
@@ -70,7 +76,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Kiwanja: Type check",
+      "label": "UPL Fantasy: Type check",
       "type": "shell",
       "command": "pnpm typecheck",
       "problemMatcher": [

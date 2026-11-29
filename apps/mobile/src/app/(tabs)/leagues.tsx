@@ -1,4 +1,4 @@
-import { colors, useAuth, useCups, useLeagueMutations, useMyLeagues, usePublicLeagues, type League } from '@kiwanja/client';
+import { BRAND, colors, useAuth, useCups, useLeagueMutations, useMyLeagues, usePublicLeagues, type League } from '@kiwanja/client';
 import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -102,7 +102,7 @@ function CreateLeague({ open, onClose }: { open: boolean; onClose: () => void })
           <Text style={styles.code}>{create.data.code}</Text>
           <Row>
             <Button variant="ghost" icon="copy-outline" title="Copy" onPress={() => Clipboard.setStringAsync(create.data!.code)} />
-            <Button icon="share-social-outline" title="Share" onPress={() => Share.share({ message: `Join my Kiwanja fantasy league "${create.data!.name}" with code ${create.data!.code}` })} />
+            <Button icon="share-social-outline" title="Share" onPress={() => Share.share({ message: `Join my ${BRAND.name} league "${create.data!.name}" with code ${create.data!.code}` })} />
           </Row>
         </View>
       ) : (

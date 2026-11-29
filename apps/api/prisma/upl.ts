@@ -9,7 +9,8 @@
  *   A club playing twice in a week is a double gameweek.
  * - A scheduled match with no venue is shown at the home club's ground, if clubs.csv has one.
  * - Clubs with no rows in players.csv get 18 placeholder players (origin SAMPLE), priced by us from
- *   the club's points per game. Prices are a game setting, not real data.
+ *   the club's points per game. Real players without a price are priced from their season stats
+ *   (goals, assists, appearances) and club strength. Prices are a game setting, not real data.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -181,7 +182,11 @@ export async function loadUplSeason(prisma: PrismaClient, placeholderSourceId: s
     if (!POSITIONS.includes(position)) throw new Error(`${where}: position must be GK, DEF, MID or FWD`);
     if (!r.last_name) throw new Error(`${where}: last_name is required`);
     const [lo, hi] = PLACEHOLDER_SHAPE.find((s) => s[0] === position)![3];
-    const price = r.price ? Math.round(Number(r.price) * 10) : Math.round((lo + (hi - lo) * strength(club.id) * 0.6) / 5) * 5;
+    // No price given: set one from this season's goals, assists and appearances plus club strength.
+    const n = (k: string) => Number(r[k] || 0);
+    const involvement = position === 'GK' || position === 'DEF' ? n('goals') * 2 + n('assists') : n('goals') + n('assists') * 0.6;
+    const quality = Math.min(1, 0.3 * strength(club.id) + 0.3 * Math.min(1, n('appearances') / 12) + 0.4 * Math.min(1, involvement / 6));
+    const price = r.price ? Math.round(Number(r.price) * 10) : Math.round((lo + (hi - lo) * quality) / 5) * 5;
     real.push({ firstName: r.first_name ?? '', lastName: r.last_name, clubId: club.id, position, shirtNumber: r.shirt_number ? Number(r.shirt_number) : null, price, nationality: r.nationality || null, origin: 'IMPORTED', sourceId: source.id });
     withSquad.add(club.id);
   }

@@ -70,6 +70,7 @@ Gameweeks 1 to 12 hold the real results so far. They are locked and give no fant
 
 The season lives in four files in [`data/upl-2026-27`](data/upl-2026-27) that you can open in Excel or VS Code. Its [README](data/upl-2026-27/README.md) explains every column.
 
+1. Real squads: run `pnpm fetch-upl-squads` once on your computer. It reads the public 2026/2027 Players pages of upl.co.ug slowly (about 10 minutes) and writes `players.csv`. Open the file and check it.
 1. Edit the files. For a new result, set the match's `status` to `played` and fill in both scores. Add new fixtures as new rows. Add real players to `players.csv` and that club's placeholders disappear.
 2. In VS Code run the task **UPL Fantasy: Reload UPL season data**, or in the terminal:
 

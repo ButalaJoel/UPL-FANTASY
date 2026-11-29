@@ -20,8 +20,17 @@
     },
     "championsport-ug": {
       "name": "Champion Sport Uganda (UPL table 2026/27)",
-      "urls": ["https://championsport.ug/upl"],
+      "urls": [
+        "https://championsport.ug/upl"
+      ],
       "used_for": "Club names, and venues for the 1 to 2 December fixtures (also used as those clubs' home grounds)."
+    },
+    "upl-official": {
+      "name": "Uganda Premier League official website",
+      "urls": [
+        "https://upl.co.ug/list/2026-2027-players/"
+      ],
+      "used_for": "Players, positions and season stats (when scripts/fetch-upl-squads.mjs is run). Its table matches the results in fixtures.csv (NEC FC 29 points)."
     }
   },
   "knownDisagreements": [
@@ -33,7 +42,7 @@
     "20 Nov URA v Ntugasaze: thefishy 6-0, championsport 3-0 (thefishy used)"
   ],
   "notAvailable": [
-    "Squads: no public 2026/27 squad list was found. players.csv is empty, so the importer creates clearly labelled placeholder players for each club. Add real players to players.csv and re-import.",
+    "Squads with clubs: the official site lists all 2026/27 players at https://upl.co.ug/list/2026-2027-players/ (by position, with season stats) but shows a player's club only on his own page. players.csv is empty until scripts/fetch-upl-squads.mjs is run (one-off, on request), so the importer creates labelled placeholder players for each club.",
     "Goal scorers, assists, cards and line-ups for past matches.",
     "Fixtures after 30 December 2026 (not published yet)."
   ],

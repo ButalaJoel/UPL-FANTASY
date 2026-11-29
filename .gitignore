@@ -12,3 +12,4 @@ apps/mobile/expo-env.d.ts
 apps/mobile/dist
 apps/mobile/ios
 apps/mobile/android
+data/upl-2026-27/.cache/

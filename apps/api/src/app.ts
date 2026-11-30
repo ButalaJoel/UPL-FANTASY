@@ -1,4 +1,7 @@
 import cors from 'cors';
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import helmet from 'helmet';
 import { config } from './config.js';
@@ -19,6 +22,8 @@ import { publicRouter } from './routes/public.js';
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
+  // Hosted behind a proxy (Render): trust it so rate limits see each visitor's real address.
+  if (config.isProd) app.set('trust proxy', 1);
   app.use(helmet());
   app.use(cors({ origin: config.webOrigin, credentials: true }));
   app.use(express.json({ limit: '2mb' }));
@@ -48,6 +53,14 @@ export function createApp() {
   app.use('/api/ops', systemRouter);
 
   app.use('/api', (_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'No such endpoint' } }));
+
+  // Online, one server serves both the API and the built web app (apps/web/dist), so the
+  // website and the API share one address. Locally the web app runs on Vite instead.
+  const webDist = process.env.WEB_DIST ?? join(dirname(fileURLToPath(import.meta.url)), '../../web/dist');
+  if (!config.isTest && existsSync(join(webDist, 'index.html'))) {
+    app.use(express.static(webDist, { index: false, maxAge: '1h' }));
+    app.get(/^\/(?!api\/|socket\.io\/).*/, (_req, res) => res.sendFile(join(webDist, 'index.html')));
+  }
   app.use(errorHandler);
   return app;
 }

@@ -18,7 +18,8 @@ import { PrismaClient, type Prisma } from '@prisma/client';
 
 const prisma = new PrismaClient();
 const SAMPLE = process.argv.includes('--sample');
-const DEMO_PASSWORD = 'uplfantasy123';
+// Online, set DEMO_PASSWORD so the public demo password in this repo can't open admin accounts.
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'uplfantasy123';
 const DEMO_DOMAIN = 'uplfantasy.test';
 const rand = seededRandom(20261123);
 const pick = <T>(xs: T[]) => xs[Math.floor(rand() * xs.length)];
@@ -201,7 +202,7 @@ async function main() {
   if (gameweeks.length > firstOpen + 1) await createCup({ name: 'UPL Fantasy Knockout Cup', startGameweek: startGw + 1, maxEntrants: 16, method: 'SEEDED' });
 
   console.log(SAMPLE ? '\nSeed complete. All data is fictional (origin SAMPLE).' : `\nUPL season loaded. Fantasy starts at ${gameweeks[firstOpen].name}.`);
-  console.log(`Sign in with any of these (password: ${DEMO_PASSWORD}):`);
+  console.log(`Sign in with any of these (password: ${process.env.DEMO_PASSWORD ? 'the DEMO_PASSWORD you set' : DEMO_PASSWORD}):`);
   for (const u of [...staff, fan]) console.log(`  ${u.role.padEnd(18)} ${u.email}`);
 }
 

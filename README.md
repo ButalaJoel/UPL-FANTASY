@@ -171,3 +171,17 @@ To rename the app, change `packages/client/src/brand.ts` (every screen on web an
 - Email delivery for password resets. In development the reset link is shown on screen.
 - Real squads and player data. The clubs, results and fixtures are real; players are placeholders until squads are published or permission is given.
 - Tracker hardware. The ingest API above is ready for it.
+
+## Online version (Render) and installable phone app (EAS)
+
+- **Server:** one Render web service runs the API and also serves the built web app, so the
+  website and the API share one address (`https://upl-fantasy.onrender.com`). Postgres is a
+  Render database.
+  - Build: `npm install -g pnpm@10.28.0 && pnpm install --frozen-lockfile --prod=false --filter @kiwanja/api... --filter @kiwanja/web... && pnpm --filter @kiwanja/api db:generate && pnpm --filter @kiwanja/web build`
+  - Start: `pnpm --filter @kiwanja/api db:migrate && pnpm --filter @kiwanja/api db:seed && pnpm --filter @kiwanja/api start`
+    (the seed only runs on an empty database)
+  - Env: `DATABASE_URL`, `JWT_SECRET` (32+ random characters), `NODE_ENV=production`,
+    `NODE_VERSION=22`, `DEMO_PASSWORD` (replaces the public demo password online).
+- **Phone app:** `apps/mobile/eas.json` bakes the online address into the app.
+  `preview` builds an Android APK anyone can install from a link; `production` is for the
+  Play Store and TestFlight. From `apps/mobile`: `npx eas-cli@latest build -p android --profile preview`.

@@ -44,16 +44,24 @@ export function MyTeamPage() {
         <Stat label="Free transfers" value={data.transfersInfo.unlimited ? '∞' : t.freeTransfers} hint={data.transfersInfo.unlimited ? 'Unlimited until your first deadline' : `then -${data.transfersInfo.hitCost} pts each`} />
         <Stat label={data.nextGameweek ? `${data.nextGameweek.name} deadline` : 'Deadline'} value={data.nextGameweek ? <Countdown to={data.nextGameweek.deadlineAt} /> : '-'} hint={data.nextGameweek ? dateTime(data.nextGameweek.deadlineAt) : 'Season complete'} />
       </div>
-      <div className="mb-4 max-w-sm">
-        <Tabs
-          value={tab}
-          onChange={setTab}
-          options={[
-            ...(hasLive ? [{ value: 'points' as const, label: `Points · ${data.currentGameweek?.name}` }] : []),
-            { value: 'pick' as const, label: data.nextGameweek ? `Pick team · ${data.nextGameweek.name}` : 'Pick team' },
-          ]}
-        />
-      </div>
+      {hasLive ? (
+        <div className="mb-4 max-w-sm">
+          <Tabs
+            value={tab}
+            onChange={setTab}
+            options={[
+              { value: 'points' as const, label: `Points · ${data.currentGameweek?.name}` },
+              { value: 'pick' as const, label: data.nextGameweek ? `Pick team · ${data.nextGameweek.name}` : 'Pick team' },
+            ]}
+          />
+        </div>
+      ) : (
+        // Before the first deadline there are no points yet, so this is a heading, not a one-option switch.
+        <div className="mb-4">
+          <h2 className="font-display text-lg font-bold">{data.nextGameweek ? `Your team for ${data.nextGameweek.name}` : 'Your team'}</h2>
+          <p className="text-sm text-ink/60">Click a player to make him captain or swap him with the bench. Points start after the deadline.</p>
+        </div>
+      )}
       {tab === 'points' && data.live ? <PointsView view={data.live} /> : <PickTeam data={data} />}
     </div>
   );

@@ -61,13 +61,21 @@ export default function MyTeam() {
         <Stat label="Free transfers" value={info.unlimited ? '∞' : t.freeTransfers} hint={info.unlimited ? 'Unlimited until first deadline' : `then -${info.hitCost} pts each`} />
         <Stat label={data.nextGameweek ? `${data.nextGameweek.name} deadline` : 'Deadline'} value={data.nextGameweek ? <Countdown to={data.nextGameweek.deadlineAt} style={{ fontSize: 18, fontWeight: '800' }} /> : '-'} hint={data.nextGameweek ? dateTime(data.nextGameweek.deadlineAt) : 'Season complete'} />
       </StatGrid>
-      <View>
-        <Segmented
-          value={data.live ? tab : 'pick'}
-          onChange={setTab}
-          options={[...(data.live ? [{ value: 'points' as const, label: `Points · ${data.currentGameweek?.name}` }] : []), { value: 'pick' as const, label: data.nextGameweek ? `Pick team · GW${data.nextGameweek.number}` : 'Pick team' }]}
-        />
-      </View>
+      {data.live ? (
+        <View>
+          <Segmented
+            value={tab}
+            onChange={setTab}
+            options={[{ value: 'points' as const, label: `Points · ${data.currentGameweek?.name}` }, { value: 'pick' as const, label: data.nextGameweek ? `Pick team · GW${data.nextGameweek.number}` : 'Pick team' }]}
+          />
+        </View>
+      ) : (
+        // Before the first deadline there are no points yet, so this is a heading, not a one-option switch.
+        <View>
+          <T style={type.h2}>{data.nextGameweek ? `Your team for ${data.nextGameweek.name}` : 'Your team'}</T>
+          <T style={type.small}>Tap a player to make him captain or swap him with the bench. Points start after the deadline.</T>
+        </View>
+      )}
       {tab === 'points' && data.live ? <PointsView view={data.live} /> : <PickTeam data={data} />}
     </Screen>
   );

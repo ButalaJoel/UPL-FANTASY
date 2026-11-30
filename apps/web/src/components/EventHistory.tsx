@@ -1,3 +1,4 @@
+import { BRAND } from '@kiwanja/client';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { dateTime } from '../lib/format';
@@ -55,7 +56,7 @@ export function EventHistoryModal({ eventId, onClose }: { eventId: string | null
             <dt className="text-ink/50">Received by server</dt>
             <dd>{dateTime(e.recordedAt)}</dd>
             <dt className="text-ink/50">Source</dt>
-            <dd>{e.source?.name ?? 'Kiwanja analysts'}</dd>
+            <dd>{e.source?.name ?? BRAND.analysts}</dd>
             <dt className="text-ink/50">Device event id</dt>
             <dd className="truncate font-mono">{e.clientEventId}</dd>
           </dl>

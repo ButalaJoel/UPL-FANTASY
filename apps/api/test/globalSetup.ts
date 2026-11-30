@@ -6,5 +6,5 @@ export default function setup() {
   if (!/test/.test(url)) throw new Error('Refusing to reset a database whose name does not contain "test"');
   const env = { ...process.env, DATABASE_URL: url };
   execSync('npx prisma migrate reset --force --skip-seed --skip-generate', { env, stdio: 'ignore' });
-  execSync('npx tsx prisma/seed.ts', { env, stdio: 'ignore' });
+  execSync('npx tsx prisma/seed.ts --sample', { env, stdio: 'ignore' });
 }

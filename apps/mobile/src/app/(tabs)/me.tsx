@@ -1,4 +1,4 @@
-import { colors, useAuth, useFantasyHistory, useMyTeam, useNotifications } from '@kiwanja/client';
+import { BRAND, colors, useAuth, useFantasyHistory, useMyTeam, useNotifications } from '@kiwanja/client';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Avatar } from '@/components/brand';
@@ -46,7 +46,7 @@ export default function Me() {
         </Card>
       ) : (
         <Card style={{ gap: 10 }}>
-          <Text style={type.h2}>Welcome to Kiwanja</Text>
+          <Text style={type.h2}>Welcome to {BRAND.name}</Text>
           <Text style={type.small}>Sign in to pick a team, join leagues and get live alerts when your players score.</Text>
           <Button title="Sign in" onPress={() => router.push('/login')} />
           <Button variant="ghost" title="Create an account" onPress={() => router.push('/register')} />
@@ -60,7 +60,7 @@ export default function Me() {
         <Item icon="server-outline" label="Server" detail={currentServer()} onPress={() => router.push('/settings')} />
       </Card>
       {user && <Button variant="ghost" icon="log-out-outline" title="Sign out" onPress={() => signOut()} />}
-      <Text style={[type.small, { textAlign: 'center' }]}>Kiwanja prototype · all clubs and players are fictional sample data</Text>
+      <Text style={[type.small, { textAlign: 'center' }]}>{BRAND.disclaimer}</Text>
     </Screen>
   );
 }

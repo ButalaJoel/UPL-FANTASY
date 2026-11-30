@@ -1,3 +1,4 @@
+import { BRAND } from '@kiwanja/client';
 import type { ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { OpsLayout, PublicLayout } from './components/layouts';
@@ -50,11 +51,11 @@ function RequireOps({ children }: { children: ReactNode }) {
 
 export function App() {
   const meta = useMeta();
-  if (meta.isLoading) return <Loading label="Starting Kiwanja" />;
+  if (meta.isLoading) return <Loading label={`Starting ${BRAND.name}`} />;
   if (meta.error)
     return (
       <div className="mx-auto max-w-md p-8 text-center">
-        <h1 className="font-display text-xl font-bold">Cannot reach the Kiwanja API</h1>
+        <h1 className="font-display text-xl font-bold">Cannot reach the {BRAND.name} API</h1>
         <p className="mt-2 text-sm text-ink/60">Start the backend with <code className="rounded bg-ink/5 px-1">pnpm dev</code> and make sure the database is seeded.</p>
       </div>
     );

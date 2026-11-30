@@ -6,8 +6,9 @@ export const setCurrency = (c: GameRules['currency']) => (currency = c);
 export const price = (tenths: number) => corePrice(tenths, { currency });
 
 type Named = { firstName: string; lastName: string } | null | undefined;
-export const playerName = (p: Named) => (p ? `${p.firstName} ${p.lastName}` : '');
-export const shortName = (p: Named) => (p ? `${p.firstName[0]}. ${p.lastName}` : '');
+export const playerName = (p: Named) => (p ? [p.firstName, p.lastName].filter(Boolean).join(' ') : '');
+/** "J. Okello"; players without a first name (placeholders) show their full last name. */
+export const shortName = (p: Named) => (p ? (p.firstName ? `${p.firstName[0]}. ${p.lastName}` : p.lastName) : '');
 
 export const dateTime = (d: string | Date) => new Date(d).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const date = (d: string | Date) => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });

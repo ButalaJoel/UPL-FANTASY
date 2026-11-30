@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * One-step setup for Kiwanja. Works on Windows, macOS and Linux.
+ * One-step setup for UPL Fantasy. Works on Windows, macOS and Linux.
  *
  *   node scripts/setup.mjs          install, start the database, migrate, seed, then run the apps
  *   node scripts/setup.mjs --no-dev do everything except starting the apps
- *   node scripts/setup.mjs --reset  wipe the database and re-seed the sample data
+ *   node scripts/setup.mjs --reset  wipe the database and reload the UPL season from data/upl-2026-27
  *
  * Needs Node.js 20+ and Docker Desktop (for PostgreSQL). If you already run PostgreSQL
  * yourself, set DATABASE_URL in apps/api/.env and the Docker step is skipped.
@@ -103,7 +103,7 @@ if (await portOpen(target)) {
 }
 
 // 5. Schema and sample data -------------------------------------------------------------
-step(5, 'Creating tables and loading sample data');
+step(5, 'Creating tables and loading the UPL season');
 if (!run('pnpm', ['--filter', '@kiwanja/api', 'db:generate'])) fail('Prisma client generation failed.');
 if (args.has('--reset')) {
   if (!run('pnpm', ['--filter', '@kiwanja/api', 'db:reset'])) fail('Database reset failed.');
@@ -113,20 +113,21 @@ if (args.has('--reset')) {
 }
 
 console.log(`
-${green(bold('✔ Kiwanja is set up.'))}
+${green(bold('✔ UPL Fantasy is set up.'))}
 
   Fantasy app   http://localhost:5173
   Data Ops app  http://localhost:5173/ops
   API           http://localhost:4000/api/health
   Mobile app    run "pnpm dev:mobile" in a second terminal, then scan the QR code
                 with Expo Go on a phone on the same Wi-Fi
+  New results   edit data/upl-2026-27/fixtures.csv, then run "pnpm db:import-upl"
 
-  Demo logins (password ${bold('kiwanja123')}):
-    fan@kiwanja.test          fantasy manager
-    admin@kiwanja.test        super admin
-    analyst.a@kiwanja.test    match analyst A
-    analyst.b@kiwanja.test    match analyst B (verifier)
-    supervisor@kiwanja.test   match supervisor
+  Demo logins (password ${bold('uplfantasy123')}):
+    fan@uplfantasy.test          fantasy manager
+    admin@uplfantasy.test        super admin
+    analyst.a@uplfantasy.test    match analyst A
+    analyst.b@uplfantasy.test    match analyst B (verifier)
+    supervisor@uplfantasy.test   match supervisor
 `);
 
 // 6. Run --------------------------------------------------------------------------------

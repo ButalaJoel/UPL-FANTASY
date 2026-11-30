@@ -1,17 +1,24 @@
 {
   "expo": {
-    "name": "Kiwanja Fantasy",
-    "slug": "kiwanja-fantasy",
-    "scheme": "kiwanja",
+    "name": "UPL Fantasy",
+    "slug": "upl-fantasy",
+    "scheme": "uplfantasy",
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F5F3EE",
-    "splash": { "image": "./assets/splash-icon.png", "resizeMode": "contain", "backgroundColor": "#0B1A14" },
-    "ios": { "supportsTablet": true, "bundleIdentifier": "app.kiwanja.fantasy" },
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B1A14"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.uplfantasy.fantasy"
+    },
     "android": {
-      "package": "app.kiwanja.fantasy",
+      "package": "app.uplfantasy.fantasy",
       "adaptiveIcon": {
         "backgroundColor": "#0B1A14",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -19,8 +26,16 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
-    "web": { "favicon": "./assets/favicon.png", "output": "single" },
-    "plugins": ["expo-router", "expo-secure-store"],
-    "experiments": { "typedRoutes": true }
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }

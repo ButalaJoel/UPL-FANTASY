@@ -1,3 +1,4 @@
+import { BRAND } from '@kiwanja/client';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import {
@@ -117,7 +118,7 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <footer className="mx-auto hidden max-w-6xl px-4 pb-8 text-xs text-ink/40 md:block">
-        Kiwanja is an independent prototype. Clubs, players and statistics shown are fictional sample data unless labelled otherwise. Not affiliated with any league or federation.
+        {BRAND.name}: {BRAND.disclaimer}
       </footer>
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 backdrop-blur md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <div className="grid grid-cols-6">

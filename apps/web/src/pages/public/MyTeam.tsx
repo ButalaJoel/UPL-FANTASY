@@ -9,7 +9,7 @@ import { Pitch, type PitchSlot } from '../../components/Pitch';
 import { Countdown, Empty, ErrorBox, Loading, Modal, PageHeader, Stat, Tabs } from '../../components/ui';
 import { useMeta, useGameweeks } from '../../hooks/data';
 import { api } from '../../lib/api';
-import { dateTime, price } from '../../lib/format';
+import { dateTime, price, shortName } from '../../lib/format';
 
 export type { TeamGameweekView };
 
@@ -39,21 +39,29 @@ export function MyTeamPage() {
         }
       />
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat accent label={data.currentGameweek?.name ?? 'Gameweek'} value={data.live?.score?.net ?? '-'} hint={data.live?.score ? `${data.live.score.confirmed - data.live.score.transferCost} confirmed${data.live.score.transferCost ? ` · -${data.live.score.transferCost} hits` : ''}` : 'Starts at the deadline'} />
+        <Stat accent label={(data.live ? data.currentGameweek?.name : data.nextGameweek?.name) ?? 'Gameweek'} value={data.live?.score?.net ?? '-'} hint={data.live?.score ? `${data.live.score.confirmed - data.live.score.transferCost} confirmed${data.live.score.transferCost ? ` · -${data.live.score.transferCost} hits` : ''}` : 'Starts at the deadline'} />
         <Stat label="Total points" value={t.totalPoints} hint={`${t.confirmedTotal} confirmed`} />
         <Stat label="Free transfers" value={data.transfersInfo.unlimited ? '∞' : t.freeTransfers} hint={data.transfersInfo.unlimited ? 'Unlimited until your first deadline' : `then -${data.transfersInfo.hitCost} pts each`} />
         <Stat label={data.nextGameweek ? `${data.nextGameweek.name} deadline` : 'Deadline'} value={data.nextGameweek ? <Countdown to={data.nextGameweek.deadlineAt} /> : '-'} hint={data.nextGameweek ? dateTime(data.nextGameweek.deadlineAt) : 'Season complete'} />
       </div>
-      <div className="mb-4 max-w-sm">
-        <Tabs
-          value={tab}
-          onChange={setTab}
-          options={[
-            ...(hasLive ? [{ value: 'points' as const, label: `Points · ${data.currentGameweek?.name}` }] : []),
-            { value: 'pick' as const, label: data.nextGameweek ? `Pick team · ${data.nextGameweek.name}` : 'Pick team' },
-          ]}
-        />
-      </div>
+      {hasLive ? (
+        <div className="mb-4 max-w-sm">
+          <Tabs
+            value={tab}
+            onChange={setTab}
+            options={[
+              { value: 'points' as const, label: `Points · ${data.currentGameweek?.name}` },
+              { value: 'pick' as const, label: data.nextGameweek ? `Pick team · ${data.nextGameweek.name}` : 'Pick team' },
+            ]}
+          />
+        </div>
+      ) : (
+        // Before the first deadline there are no points yet, so this is a heading, not a one-option switch.
+        <div className="mb-4">
+          <h2 className="font-display text-lg font-bold">{data.nextGameweek ? `Your team for ${data.nextGameweek.name}` : 'Your team'}</h2>
+          <p className="text-sm text-ink/60">Click a player to make him captain or swap him with the bench. Points start after the deadline.</p>
+        </div>
+      )}
       {tab === 'points' && data.live ? <PointsView view={data.live} /> : <PickTeam data={data} />}
     </div>
   );
@@ -97,7 +105,7 @@ export function PointsView({ view }: { view: TeamGameweekView }) {
               .map((p) => (
                 <tr key={p.playerId} className="cursor-pointer hover:bg-ink/5" onClick={() => setSel(p)}>
                   <td className="px-1">
-                    {p.player.firstName[0]}. {p.player.lastName} {p.multiplier > 1 && <span className="chip bg-gold text-ink">x{p.multiplier}</span>}
+                    {shortName(p.player)} {p.multiplier > 1 && <span className="chip bg-gold text-ink">x{p.multiplier}</span>}
                   </td>
                   <td className="px-1 text-right font-bold tabular-nums">{p.teamPoints}</td>
                 </tr>

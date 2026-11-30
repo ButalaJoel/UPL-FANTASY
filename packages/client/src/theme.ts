@@ -1,4 +1,4 @@
-/** Kiwanja brand tokens (temporary identity). Mirrors apps/web/tailwind.config.js; mobile StyleSheets use these. */
+/** Brand colours. Mirrors apps/web/tailwind.config.js; mobile StyleSheets use these. */
 export const colors = {
   ink: '#0B1A14',
   paper: '#F6F5F0',

@@ -48,13 +48,13 @@ beforeAll(async () => {
   initRealtime(server);
   await new Promise<void>((r) => server.listen(0, r));
   for (const [who, email] of [
-    ['admin', 'admin@kiwanja.test'],
-    ['a', 'analyst.a@kiwanja.test'],
-    ['b', 'analyst.b@kiwanja.test'],
-    ['sup', 'supervisor@kiwanja.test'],
-    ['fan', 'fan@kiwanja.test'],
+    ['admin', 'admin@uplfantasy.test'],
+    ['a', 'analyst.a@uplfantasy.test'],
+    ['b', 'analyst.b@uplfantasy.test'],
+    ['sup', 'supervisor@uplfantasy.test'],
+    ['fan', 'fan@uplfantasy.test'],
   ]) {
-    const r = await request(app).post('/api/auth/login').send({ email, password: 'kiwanja123' });
+    const r = await request(app).post('/api/auth/login').send({ email, password: 'uplfantasy123' });
     expect(r.status).toBe(200);
     tokens[who] = r.body.token;
   }
@@ -71,7 +71,7 @@ afterAll(async () => {
 
 describe('Section 15: live goal demonstration', () => {
   it('1. administrator creates a fixture', async () => {
-    const fan = await prisma.user.findUniqueOrThrow({ where: { email: 'fan@kiwanja.test' }, include: { fantasyTeams: { include: { squad: { include: { player: true } } } } } });
+    const fan = await prisma.user.findUniqueOrThrow({ where: { email: 'fan@uplfantasy.test' }, include: { fantasyTeams: { include: { squad: { include: { player: true } } } } } });
     const team = fan.fantasyTeams[0];
     ctx.fanTeamId = team.id;
     // Use a starting midfielder from the demo fan's squad as the scorer.
@@ -117,7 +117,7 @@ describe('Section 15: live goal demonstration', () => {
         ctx.sentOff = xiPlayers.filter((p) => p.position === 'DEF')[1].id;
       }
     }
-    const [a, b] = await Promise.all([prisma.user.findUniqueOrThrow({ where: { email: 'analyst.a@kiwanja.test' } }), prisma.user.findUniqueOrThrow({ where: { email: 'analyst.b@kiwanja.test' } })]);
+    const [a, b] = await Promise.all([prisma.user.findUniqueOrThrow({ where: { email: 'analyst.a@uplfantasy.test' } }), prisma.user.findUniqueOrThrow({ where: { email: 'analyst.b@uplfantasy.test' } })]);
     expect((await post('admin', `/ops/football/fixtures/${ctx.fixtureId}/assignments`, { userId: a.id, role: 'PRIMARY' })).status).toBe(200);
     expect((await post('admin', `/ops/football/fixtures/${ctx.fixtureId}/assignments`, { userId: b.id, role: 'VERIFIER' })).status).toBe(200);
   });

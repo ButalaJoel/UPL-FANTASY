@@ -1,0 +1,50 @@
+{
+  "season": "Uganda Premier League 2026/27",
+  "collectedOn": "2026-11-29",
+  "dataSource": {
+    "name": "UPL 2026/27 public results and fixtures (manual transcription)",
+    "kind": "IMPORT",
+    "attribution": "Results and fixtures as published on public football websites, transcribed by hand for a non-commercial school project. Permission to use FUFA public information has been requested.",
+    "notes": "Not an official feed. Scores only: no line-ups, scorers or events. Edit the CSV files in data/upl-2026-27 and run pnpm db:import-upl to reload."
+  },
+  "sources": {
+    "thefishy": {
+      "name": "The Fishy (Uganda Premier League results, fixtures and table)",
+      "urls": [
+        "https://www.thefishy.net/football-results.php?table=274",
+        "https://www.thefishy.net/football-fixtures.php?table=274",
+        "https://www.thefishy.net/leaguetable.php?table=274"
+      ],
+      "used_for": "All 102 results (28 Aug to 28 Nov 2026) and 47 fixtures (1 to 30 Dec 2026). Kick-off times converted from GMT to East Africa Time (GMT+3).",
+      "check": "The results add up exactly to the published table (NEC FC top on 29 points)."
+    },
+    "championsport-ug": {
+      "name": "Champion Sport Uganda (UPL table 2026/27)",
+      "urls": [
+        "https://championsport.ug/upl"
+      ],
+      "used_for": "Club names, and venues for the 1 to 2 December fixtures (also used as those clubs' home grounds)."
+    },
+    "upl-official": {
+      "name": "Uganda Premier League official website",
+      "urls": [
+        "https://upl.co.ug/list/2026-2027-players/"
+      ],
+      "used_for": "Players, positions and season stats (when scripts/fetch-upl-squads.mjs is run). Its table matches the results in fixtures.csv (NEC FC 29 points)."
+    }
+  },
+  "knownDisagreements": [
+    "12 Nov Kigezi Homeboyz v Vipers: thefishy 1-4, championsport 0-2 (thefishy used)",
+    "18 Nov Vipers v BUL: thefishy 0-1, championsport 0-0 (thefishy used)",
+    "18 Nov Mbarara City v Lugazi: thefishy 1-0, championsport 0-0 (thefishy used)",
+    "19 Nov Entebbe UPPC v Kataka: thefishy 2-2, championsport 0-1 (thefishy used)",
+    "19 Nov Kigezi Homeboyz v Express: thefishy 2-1, championsport 0-0 (thefishy used)",
+    "20 Nov URA v Ntugasaze: thefishy 6-0, championsport 3-0 (thefishy used)"
+  ],
+  "notAvailable": [
+    "Squads with clubs: the official site lists all 2026/27 players at https://upl.co.ug/list/2026-2027-players/ (by position, with season stats) but shows a player's club only on his own page. players.csv is empty until scripts/fetch-upl-squads.mjs is run (one-off, on request), so the importer creates labelled placeholder players for each club.",
+    "Goal scorers, assists, cards and line-ups for past matches.",
+    "Fixtures after 30 December 2026 (not published yet)."
+  ],
+  "notUsed": "No logos, crests or other images. Club colours in clubs.csv are display colours entered by hand, not official kits."
+}

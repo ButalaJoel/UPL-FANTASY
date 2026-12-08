@@ -6,6 +6,8 @@ import { Loading } from './components/ui';
 import { useAuth } from './hooks/auth';
 import { useMeta } from './hooks/data';
 import { ForgotPage, LoginPage, RegisterPage, ResetPage } from './pages/public/Auth';
+import { ClubPage } from './pages/public/Club';
+import { TablePage } from './pages/public/Table';
 import { CreateTeamPage } from './pages/public/CreateTeam';
 import { FixturesPage } from './pages/public/Fixtures';
 import { HomePage } from './pages/public/Home';
@@ -76,6 +78,8 @@ export function App() {
         <Route path="fixtures" element={<FixturesPage />} />
         <Route path="match/:id" element={<MatchCentrePage />} />
         <Route path="stats" element={<StatsPage />} />
+        <Route path="table" element={<TablePage />} />
+        <Route path="clubs/:id" element={<ClubPage />} />
         <Route path="leagues" element={<LeaguesPage />} />
         <Route path="leagues/:id" element={<LeaguePage />} />
         <Route path="cups/:id" element={<CupPage />} />

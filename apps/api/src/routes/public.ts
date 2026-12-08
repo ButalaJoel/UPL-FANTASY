@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { EVENT_TYPES, LIVE_STATUSES, POSITIONS, type Position } from '@kiwanja/core';
+import { EVENT_TYPES, LIVE_STATUSES, POSITIONS, computeStandings, type Position } from '@kiwanja/core';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '../db.js';
 import { ah, notFound } from '../lib/http.js';
@@ -40,6 +40,90 @@ publicRouter.get(
   '/clubs',
   ah(async (_req, res) => {
     res.json(await prisma.club.findMany({ orderBy: { name: 'asc' }, include: { _count: { select: { players: true } } } }));
+  }),
+);
+
+/** Statuses whose score is final enough to count in the league table. */
+const RESULT_STATUSES = ['FULL_TIME', 'COMPLETED', 'PUBLISHED'] as const;
+const fixtureInclude = { homeClub: { select: clubLite }, awayClub: { select: clubLite }, gameweek: { select: { id: true, number: true, name: true } } } as const;
+
+async function leagueTable(seasonId: string) {
+  const [clubs, results] = await Promise.all([
+    prisma.club.findMany({ select: clubLite }),
+    prisma.fixture.findMany({ where: { seasonId, status: { in: [...RESULT_STATUSES] } }, select: { id: true, homeClubId: true, awayClubId: true, homeScore: true, awayScore: true, kickoffAt: true } }),
+  ]);
+  const byId = new Map(clubs.map((c) => [c.id, c]));
+  return computeStandings(clubs, results).map((r) => ({ ...r, club: byId.get(r.clubId)! }));
+}
+
+/** UPL league table, built from every finished result. */
+publicRouter.get(
+  '/table',
+  ah(async (_req, res) => {
+    const season = await currentSeason();
+    res.json({ season: season.name, rows: await leagueTable(season.id) });
+  }),
+);
+
+/** Club page: overview (next match, form, table position), squad, matches and stats. */
+publicRouter.get(
+  '/clubs/:id',
+  ah(async (req, res) => {
+    const club = await prisma.club.findUnique({ where: { id: req.params.id }, include: { _count: { select: { fans: true } } } });
+    if (!club) throw notFound('Club');
+    const season = await currentSeason();
+    const [table, fixtures, players, followers] = await Promise.all([
+      leagueTable(season.id),
+      prisma.fixture.findMany({ where: { seasonId: season.id, OR: [{ homeClubId: club.id }, { awayClubId: club.id }] }, include: fixtureInclude, orderBy: { kickoffAt: 'asc' } }),
+      prisma.player.findMany({ where: { clubId: club.id, active: true }, orderBy: [{ position: 'asc' }, { shirtNumber: 'asc' }, { lastName: 'asc' }] }),
+      prisma.user.count({ where: { followedClubIds: { has: club.id } } }),
+    ]);
+    const agg = await playerAggregates(players.map((p) => p.id));
+    const squad = players.map((p) => ({ ...p, stats: aggregateOrEmpty(agg, p.id) }));
+    const done = fixtures.filter((f) => (RESULT_STATUSES as readonly string[]).includes(f.status));
+    const upcoming = fixtures.filter((f) => f.status === 'SCHEDULED' && f.kickoffAt.getTime() > Date.now() - 3 * 3600_000);
+    const live = fixtures.filter((f) => (LIVE_STATUSES as string[]).includes(f.status));
+    const season_ = (p: (typeof squad)[number]) => (p.seasonStats ?? {}) as { goals?: number; assists?: number; yellowCards?: number; redCards?: number; appearances?: number };
+    const leaders = (k: 'goals' | 'assists' | 'appearances' | 'yellowCards') =>
+      squad
+        .filter((p) => (season_(p)[k] ?? 0) > 0)
+        .sort((a, b) => (season_(b)[k] ?? 0) - (season_(a)[k] ?? 0))
+        .slice(0, 5)
+        .map((p) => ({ id: p.id, firstName: p.firstName, lastName: p.lastName, position: p.position, value: season_(p)[k] ?? 0 }));
+    const standing = table.find((r) => r.clubId === club.id) ?? null;
+    res.json({
+      club: { ...club, fans: club._count.fans, followers, _count: undefined },
+      standing,
+      table,
+      live: live[0] ?? null,
+      nextFixture: upcoming[0] ?? null,
+      recent: done.slice(-5),
+      upcoming: upcoming.slice(0, 5),
+      fixtures,
+      squad,
+      leaders: { goals: leaders('goals'), assists: leaders('assists'), appearances: leaders('appearances'), yellowCards: leaders('yellowCards') },
+      totals: {
+        goalsFor: standing?.goalsFor ?? 0,
+        goalsAgainst: standing?.goalsAgainst ?? 0,
+        cleanSheets: done.filter((f) => (f.homeClubId === club.id ? f.awayScore : f.homeScore) === 0).length,
+        yellowCards: squad.reduce((n, p) => n + (season_(p).yellowCards ?? 0), 0),
+        redCards: squad.reduce((n, p) => n + (season_(p).redCards ?? 0), 0),
+        squadSize: squad.length,
+      },
+    });
+  }),
+);
+
+/** Official season totals (from the UPL site plus our tracking), for the stats hub. */
+publicRouter.get(
+  '/stats/season',
+  ah(async (_req, res) => {
+    const players = await prisma.player.findMany({ where: { active: true }, include: { club: { select: clubLite } } });
+    res.json(
+      players
+        .filter((p) => p.seasonStats)
+        .map((p) => ({ id: p.id, firstName: p.firstName, lastName: p.lastName, position: p.position, price: p.price, status: p.status, club: p.club, seasonStats: p.seasonStats })),
+    );
   }),
 );
 

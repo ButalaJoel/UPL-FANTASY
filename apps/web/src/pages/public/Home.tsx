@@ -1,4 +1,5 @@
-import { useNewsFeed, useNewsStories } from '@kiwanja/client';
+import { useClubs, useNewsFeed, useNewsStories, useTable } from '@kiwanja/client';
+import { LeagueTable } from '../../components/season';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Radio, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -30,6 +31,10 @@ export function HomePage() {
   const mine = useQuery({ queryKey: ['fantasy', 'me'], queryFn: () => api<{ team: { id: string; name: string; totalPoints: number } | null; rank: number; live: { score: { net: number; confirmed: number } | null } | null }>('/fantasy/me'), enabled: !!user });
   const leaders = useQuery({ queryKey: ['stats', 'leaders'], queryFn: () => api<{ points: (Player & { stats: { totalPoints: number } })[] }>('/stats/leaders') });
   const stories = useNewsStories();
+  const clubs = useClubs();
+  const table = useTable();
+  const followed = new Set(user?.followedClubIds ?? []);
+  const clubList = [...(clubs.data ?? [])].sort((a, b) => Number(followed.has(b.id)) - Number(followed.has(a.id)));
   const news = useNewsFeed(undefined, 6);
   const latest = news.data?.pages[0]?.items ?? [];
   const gwInfo = gws.data?.find((g) => g.id === current?.id);
@@ -38,6 +43,25 @@ export function HomePage() {
   return (
     <div className="space-y-6">
       <StoryCarousel stories={stories.data} />
+
+      {clubList.length > 0 && (
+        <section>
+          <div className="mb-2 flex items-center justify-between">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wide text-ink/60">{followed.size ? 'Following' : 'Follow your club'}</h2>
+            <Link to="/table" className="text-sm font-semibold text-pitch">
+              Table
+            </Link>
+          </div>
+          <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+            {clubList.map((c) => (
+              <Link key={c.id} to={`/clubs/${c.id}`} className={`flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-sm font-semibold ring-1 transition hover:ring-pitch ${followed.has(c.id) ? 'bg-gold-50 ring-gold' : 'bg-white ring-ink/10'}`}>
+                <ClubCrest club={c} size={26} />
+                {c.shortName}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="pitch-bg relative overflow-hidden rounded-3xl p-5 text-white shadow-card md:p-8">
         <div className="relative z-10 grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-end">
@@ -117,6 +141,17 @@ export function HomePage() {
         </section>
 
         <div className="space-y-6">
+          {table.data && (
+            <section className="card overflow-hidden">
+              <div className="flex items-center justify-between p-4 pb-1">
+                <h2 className="font-display text-lg font-bold">UPL table</h2>
+                <Link to="/table" className="text-sm font-semibold text-pitch">
+                  Full table
+                </Link>
+              </div>
+              <LeagueTable rows={table.data.rows.slice(0, 6)} highlight={user?.favouriteClubId ?? undefined} compact />
+            </section>
+          )}
           <section className="card p-4">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="flex items-center gap-2 font-display text-lg font-bold">

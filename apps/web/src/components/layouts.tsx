@@ -11,6 +11,7 @@ import {
   Home,
   LayoutDashboard,
   ListChecks,
+  ListOrdered,
   LogOut,
   Menu,
   Newspaper,
@@ -30,6 +31,7 @@ import { useAuth } from '../hooks/auth';
 import { useLiveUpdates } from '../hooks/live';
 import { api } from '../lib/api';
 import { Avatar, Logo } from './brand';
+import { Onboarding } from './Onboarding';
 
 const PUBLIC_NAV = [
   { to: '/', label: 'Home', icon: Home, end: true },
@@ -37,6 +39,7 @@ const PUBLIC_NAV = [
   { to: '/my-team', label: 'My Team', icon: ShirtIcon },
   { to: '/players', label: 'Players', icon: Users },
   { to: '/fixtures', label: 'Fixtures', icon: CalendarDays },
+  { to: '/table', label: 'Table', icon: ListOrdered },
   { to: '/leagues', label: 'Leagues', icon: Trophy },
   { to: '/stats', label: 'Statistics', icon: BarChart3 },
   { to: '/profile', label: 'Profile', icon: User },
@@ -116,6 +119,7 @@ export function PublicLayout() {
         </div>
       </header>
       <Toasts />
+      <Onboarding />
       <main className="mx-auto max-w-6xl px-4 py-5 md:py-8">
         <Outlet />
       </main>
@@ -124,7 +128,7 @@ export function PublicLayout() {
       </footer>
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 backdrop-blur md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <div className="grid grid-cols-7">
-          {PUBLIC_NAV.filter((n) => n.to !== '/stats').map((n) => (
+          {PUBLIC_NAV.filter((n) => n.to !== '/stats' && n.to !== '/players').map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => clsx('flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold tracking-tight', isActive ? 'text-pitch' : 'text-ink/50')}>
               <n.icon className="h-5 w-5" />
               {n.label}
@@ -214,7 +218,7 @@ export function OpsLayout({ children }: { children?: ReactNode }) {
 export function DataNotice() {
   return (
     <div className="flex items-center gap-2 rounded-xl bg-sky/10 px-3 py-2 text-xs text-sky">
-      <Database className="h-4 w-4 shrink-0" /> All clubs, players and matches in this prototype are fictional sample data.
+      <Database className="h-4 w-4 shrink-0" /> Real 2026/27 StarTimes UPL results, squads and season stats. Live match events are logged by our own analysts.
     </div>
   );
 }

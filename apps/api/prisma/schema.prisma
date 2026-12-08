@@ -153,6 +153,9 @@ model User {
   favouriteClubId String?
   notifyGoals     Boolean   @default(true)
   notifyDeadlines Boolean   @default(true)
+  /// Clubs and players the fan follows (shown first on home, club and player pages).
+  followedClubIds   String[] @default([])
+  followedPlayerIds String[] @default([])
   isSample        Boolean   @default(false)
   createdAt       DateTime  @default(now())
   lastLoginAt     DateTime?

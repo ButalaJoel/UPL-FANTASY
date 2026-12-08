@@ -1,4 +1,4 @@
-import { colors, dateTime, isLive, price, useAuth, useNewsFeed, useNewsStories, useFixtures, useGameweeks, useLeaders, useMeta, useMyTeam, useOverall } from '@kiwanja/client';
+import { colors, dateTime, isLive, price, useAuth, useClubs, useTable, useNewsFeed, useNewsStories, useFixtures, useGameweeks, useLeaders, useMeta, useMyTeam, useOverall } from '@kiwanja/client';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -6,6 +6,7 @@ import { Avatar, ClubCrest, Logo } from '@/components/brand';
 import { Countdown } from '@/components/Countdown';
 import { FixtureRow } from '@/components/FixtureRow';
 import { NewsTile, StoryCarousel } from '@/components/News';
+import { LeagueTable } from '@/components/Season';
 import { Button, Card, Empty, Ionicons, Loading, Notice, Screen, SectionTitle, Stat, StatGrid, type } from '@/components/ui';
 
 export default function Home() {
@@ -20,6 +21,10 @@ export default function Home() {
   const board = useOverall(5);
   const leaders = useLeaders();
   const stories = useNewsStories();
+  const clubs = useClubs();
+  const table = useTable();
+  const followed = new Set(user?.followedClubIds ?? []);
+  const clubList = [...(clubs.data ?? [])].sort((a, b) => Number(followed.has(b.id)) - Number(followed.has(a.id)));
   const news = useNewsFeed(undefined, 6);
   const latest = news.data?.pages[0]?.items ?? [];
   const gwInfo = gws.data?.find((g) => g.id === current?.id);
@@ -29,6 +34,7 @@ export default function Home() {
     meta.refetch();
     fixtures.refetch();
     board.refetch();
+    table.refetch();
     stories.refetch();
     news.refetch();
     if (user) mine.refetch();
@@ -62,6 +68,20 @@ export default function Home() {
         </View>
       ) : null}
 
+      {clubList.length ? (
+        <View style={{ gap: 8 }}>
+          <Text style={[type.label, { paddingHorizontal: 16 }]}>{followed.size ? 'Following' : 'Follow your club'}</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
+            {clubList.map((c) => (
+              <Pressable key={c.id} onPress={() => router.push(`/club/${c.id}`)} style={[styles.clubChip, followed.has(c.id) && { backgroundColor: colors.goldLight, borderColor: colors.gold }]}>
+                <ClubCrest club={c} size={24} />
+                <Text style={{ fontWeight: '800', fontSize: 12, color: colors.ink }}>{c.shortName}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
+      ) : null}
+
       {latest.length ? (
         <View style={{ gap: 8 }}>
           <View style={{ paddingHorizontal: 16 }}>
@@ -78,7 +98,7 @@ export default function Home() {
       ) : null}
 
       <View style={{ paddingHorizontal: 16, gap: 16 }}>
-        <Notice>All clubs, players and matches in this prototype are fictional sample data.</Notice>
+        <Notice>Real 2026/27 StarTimes UPL results, squads and season stats. Live match events are logged by our own analysts.</Notice>
 
         {mine.data?.team && (
           <StatGrid>
@@ -96,6 +116,17 @@ export default function Home() {
           </SectionTitle>
           {fixtures.isLoading ? <Loading /> : fixtures.data?.length ? fixtures.data.map((f) => <FixtureRow key={f.id} f={f} />) : <Empty title="No fixtures" />}
         </Card>
+
+        {table.data ? (
+          <Card style={{ paddingHorizontal: 8 }}>
+            <View style={{ paddingHorizontal: 8 }}>
+              <SectionTitle action="Full table" onAction={() => router.push('/fixtures?view=table')}>
+                UPL table
+              </SectionTitle>
+            </View>
+            <LeagueTable rows={table.data.rows} limit={6} highlight={user?.favouriteClubId} />
+          </Card>
+        ) : null}
 
         <Card>
           <SectionTitle action="Leagues" onAction={() => router.push('/leagues')}>
@@ -149,6 +180,7 @@ const styles = StyleSheet.create({
   deadlineLabel: { color: 'rgba(255,255,255,.65)', fontSize: 11, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
   deadlineValue: { color: colors.white, fontSize: 30, fontWeight: '800', marginTop: 2 },
   deadlineDate: { color: 'rgba(255,255,255,.6)', fontSize: 12 },
+  clubChip: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.white, borderRadius: 999, paddingVertical: 5, paddingLeft: 5, paddingRight: 12, borderWidth: 1, borderColor: colors.line },
   leaderRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 7 },
   rank: { width: 20, textAlign: 'center', fontWeight: '800', color: colors.muted },
   points: { fontSize: 17, fontWeight: '800', color: colors.ink, fontVariant: ['tabular-nums'] },

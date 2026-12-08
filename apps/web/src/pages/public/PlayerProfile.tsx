@@ -1,5 +1,6 @@
 import { PLAYER_STATUS_LABEL } from '@kiwanja/core';
 import { AvailabilityBanner } from '../../components/Availability';
+import { FollowButton } from '../../components/season';
 import { useQuery } from '@tanstack/react-query';
 import { POSITION_LABELS } from '@kiwanja/core';
 import { Link, useParams } from 'react-router-dom';
@@ -31,7 +32,11 @@ export function PlayerPage() {
           </div>
           <div className="flex-1">
             <div className="flex items-center gap-2 text-sm text-white/70">
-              <ClubCrest club={p.club} size={22} /> {p.club.name} · #{p.shirtNumber ?? '-'}
+              <Link to={`/clubs/${p.club.id}`} className="flex items-center gap-2 hover:text-white">
+                <ClubCrest club={p.club} size={22} /> {p.club.name}
+              </Link>
+              · #{p.shirtNumber ?? '-'}
+              <FollowButton kind="player" id={p.id} light className="ml-auto" />
             </div>
             <h1 className="mt-1 font-display text-3xl font-extrabold">
               {p.firstName} {p.lastName}

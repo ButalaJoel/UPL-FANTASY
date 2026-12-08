@@ -110,6 +110,8 @@ export interface Me {
   avatarColor: string;
   avatarUrl: string | null;
   favouriteClubId: string | null;
+  followedClubIds: string[];
+  followedPlayerIds: string[];
   notifyGoals: boolean;
   notifyDeadlines: boolean;
   canAccessOps: boolean;
@@ -390,3 +392,47 @@ export interface MatchStateResponse {
     confirmedBreakdown: PointsLine[];
   }[];
 }
+
+// ---------------------------------------------------------------------------------------
+// League table, club pages, season stats
+
+export type FormResult = 'W' | 'D' | 'L';
+export interface TableRow {
+  position: number;
+  clubId: string;
+  club: Club;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+  points: number;
+  form: FormResult[];
+}
+export interface TableResponse {
+  season: string;
+  rows: TableRow[];
+}
+export interface ClubLeader {
+  id: string;
+  firstName: string;
+  lastName: string;
+  position: Position;
+  value: number;
+}
+export interface ClubResponse {
+  club: Club & { fans: number; followers: number };
+  standing: TableRow | null;
+  table: TableRow[];
+  live: Fixture | null;
+  nextFixture: Fixture | null;
+  recent: Fixture[];
+  upcoming: Fixture[];
+  fixtures: Fixture[];
+  squad: Player[];
+  leaders: { goals: ClubLeader[]; assists: ClubLeader[]; appearances: ClubLeader[]; yellowCards: ClubLeader[] };
+  totals: { goalsFor: number; goalsAgainst: number; cleanSheets: number; yellowCards: number; redCards: number; squadSize: number };
+}
+export type SeasonStatsRow = Pick<Player, 'id' | 'firstName' | 'lastName' | 'position' | 'price' | 'status' | 'club'> & { seasonStats: NonNullable<Player['seasonStats']> };

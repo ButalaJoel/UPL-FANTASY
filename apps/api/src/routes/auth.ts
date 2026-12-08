@@ -13,7 +13,7 @@ import { resetSchema } from '@kiwanja/core';
 export const authRouter = Router();
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: config.isTest ? 10_000 : 50, standardHeaders: true, legacyHeaders: false });
 
-const publicUser = (u: { id: string; email: string; displayName: string; role: string; avatarColor: string; avatarUrl: string | null; favouriteClubId: string | null; notifyGoals: boolean; notifyDeadlines: boolean; createdAt: Date }) => ({
+const publicUser = (u: { id: string; email: string; displayName: string; role: string; avatarColor: string; avatarUrl: string | null; favouriteClubId: string | null; followedClubIds?: string[]; followedPlayerIds?: string[]; notifyGoals: boolean; notifyDeadlines: boolean; createdAt: Date }) => ({
   id: u.id,
   email: u.email,
   displayName: u.displayName,
@@ -21,6 +21,8 @@ const publicUser = (u: { id: string; email: string; displayName: string; role: s
   avatarColor: u.avatarColor,
   avatarUrl: u.avatarUrl,
   favouriteClubId: u.favouriteClubId,
+  followedClubIds: u.followedClubIds ?? [],
+  followedPlayerIds: u.followedPlayerIds ?? [],
   notifyGoals: u.notifyGoals,
   notifyDeadlines: u.notifyDeadlines,
   createdAt: u.createdAt,
@@ -69,6 +71,27 @@ authRouter.patch(
     const body = parse(profileSchema, req.body);
     const user = await prisma.user.update({ where: { id: req.user!.id }, data: body });
     res.json({ user: publicUser(user) });
+  }),
+);
+
+/** Follow or unfollow a club or player. */
+authRouter.post(
+  '/me/follow',
+  requireAuth,
+  ah(async (req, res) => {
+    const kind = req.body?.kind === 'player' ? 'player' : req.body?.kind === 'club' ? 'club' : null;
+    const id = typeof req.body?.id === 'string' ? req.body.id : '';
+    if (!kind || !id) throw badRequest('Send kind (club or player) and id');
+    const exists = kind === 'club' ? await prisma.club.findUnique({ where: { id }, select: { id: true } }) : await prisma.player.findUnique({ where: { id }, select: { id: true } });
+    if (!exists) throw badRequest(`Unknown ${kind}`);
+    const user = await prisma.user.findUniqueOrThrow({ where: { id: req.user!.id } });
+    const field = kind === 'club' ? 'followedClubIds' : 'followedPlayerIds';
+    const current = new Set(user[field]);
+    const follow = req.body?.follow !== false;
+    if (follow) current.add(id);
+    else current.delete(id);
+    const updated = await prisma.user.update({ where: { id: user.id }, data: { [field]: [...current] } });
+    res.json({ user: publicUser(updated) });
   }),
 );
 

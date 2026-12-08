@@ -4,6 +4,7 @@ import { AvailabilityBanner } from '@/components/Availability';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ClubCrest, Shirt } from '@/components/brand';
+import { FollowButton } from '@/components/Season';
 import { Card, Chip, ErrorView, Loading, OriginChip, Row, Screen, SectionTitle, Stat, StatGrid, type } from '@/components/ui';
 
 export default function PlayerScreen() {
@@ -19,12 +20,14 @@ export default function PlayerScreen() {
         <View style={styles.heroShade} />
         <Shirt primary={p.club.primaryColor} secondary={p.club.secondaryColor} gk={p.position === 'GK'} size={72} />
         <View style={{ flex: 1, gap: 4 }}>
-          <Row>
-            <ClubCrest club={p.club} size={18} />
-            <Text style={styles.heroSub}>
-              {p.club.name} · #{p.shirtNumber ?? '-'}
-            </Text>
-          </Row>
+          <Pressable onPress={() => router.push(`/club/${p.club.id}`)}>
+            <Row>
+              <ClubCrest club={p.club} size={18} />
+              <Text style={styles.heroSub}>
+                {p.club.name} · #{p.shirtNumber ?? '-'}
+              </Text>
+            </Row>
+          </Pressable>
           <Text style={styles.heroName}>
             {p.firstName} {p.lastName}
           </Text>
@@ -35,6 +38,9 @@ export default function PlayerScreen() {
             <OriginChip origin={p.origin} />
           </Row>
           <AvailabilityBanner player={p} />
+          <View style={{ alignSelf: 'flex-start', marginTop: 4 }}>
+            <FollowButton kind="player" id={p.id} light />
+          </View>
         </View>
       </View>
       <StatGrid>

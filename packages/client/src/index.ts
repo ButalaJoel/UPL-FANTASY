@@ -8,3 +8,4 @@ export * from './match';
 export * from './queries';
 export * from './theme';
 export * from './types';
+export * from './news';

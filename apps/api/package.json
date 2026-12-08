@@ -15,6 +15,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:reset": "prisma migrate reset --force --skip-seed && tsx prisma/seed.ts",
     "db:seed:sample": "tsx prisma/seed.ts --sample",
+    "db:sync-upl": "tsx prisma/sync-upl.ts",
     "db:import-upl": "prisma migrate reset --force --skip-seed && tsx prisma/seed.ts",
     "db:reset:sample": "prisma migrate reset --force --skip-seed && tsx prisma/seed.ts --sample"
   },

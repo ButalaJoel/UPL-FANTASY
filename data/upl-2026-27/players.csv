@@ -1,1 +1,427 @@
 club,first_name,last_name,position,shirt_number,nationality,price,source
+BUL FC,John,Okurut,GK,1,,,upl.co.ug match sheet
+BUL FC,Emmanuel,Shikanga,DEF,3,,,upl.co.ug match sheet
+BUL FC,Walter,Ochora,DEF,4,,,upl.co.ug match sheet
+BUL FC,Ronald,Madoi,DEF,5,,,upl.co.ug match sheet
+BUL FC,George,Kasonko,MID,6,,,upl.co.ug match sheet
+BUL FC,Frank,Katongole,MID,8,,,upl.co.ug match sheet
+BUL FC,Derick,Byabacwezi,FWD,9,,,upl.co.ug match sheet
+BUL FC,Umar,Lutalo,MID,10,,,upl.co.ug match sheet
+BUL FC,Lawrence,Olaboro,FWD,11,,,upl.co.ug match sheet
+BUL FC,Faizo,Matovu,DEF,12,,,upl.co.ug match sheet
+BUL FC,Edward,Satulo,DEF,13,,,upl.co.ug match sheet
+BUL FC,George,Masembe,MID,14,,,upl.co.ug match sheet
+BUL FC,Cyrus,Kibande,DEF,15,,,upl.co.ug match sheet
+BUL FC,Pascal,Ngobi,MID,16,,,upl.co.ug match sheet
+BUL FC,Yawe Farouk,Sebanjja,GK,18,,,upl.co.ug match sheet
+BUL FC,Isaac,Musiima,MID,19,,,upl.co.ug match sheet
+BUL FC,Daniel Joseph,Batholomew,FWD,20,,,upl.co.ug match sheet
+BUL FC,George,Kaddu,DEF,21,,,upl.co.ug match sheet
+BUL FC,Reagan,Kalyowa,FWD,22,,,upl.co.ug match sheet
+BUL FC,Jeans Braddy,Wokorach,GK,24,,,upl.co.ug match sheet
+BUL FC,Benon,Niyonzima,MID,25,,,"upl.co.ug match sheet (position not listed, set to MID)"
+BUL FC,Lawrence,Kambugu,FWD,31,,,upl.co.ug match sheet
+BUL FC,David,Mugalu,MID,32,,,"upl.co.ug match sheet (position not listed, set to MID)"
+BUL FC,Richard,Okello,MID,37,,,upl.co.ug match sheet
+BUL FC,Swabir,Mpasa,MID,38,,,upl.co.ug match sheet
+BUL FC,Simon,Achidi,MID,39,,,upl.co.ug match sheet
+BUL FC,Lwenda,Sowedi,MID,41,,,upl.co.ug match sheet
+BUL FC,Innocent Odong,Rwothomiyo,FWD,42,,,upl.co.ug match sheet
+BUL FC,Denis,Ssewagudde,DEF,43,,,upl.co.ug match sheet
+BUL FC,Tom,Babalanda,MID,52,,,upl.co.ug match sheet
+BUL FC,Yabil Busingye,Amis,MID,54,,,upl.co.ug match sheet
+Blacks Power FC,Martin Kalanda,Ssenkooto,GK,1,,,upl.co.ug match sheet
+Blacks Power FC,Bashir,Asiku,DEF,5,,,upl.co.ug match sheet
+Blacks Power FC,Joseph,Kiiza,MID,6,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Blacks Power FC,Emmanuel,Wabulo,MID,7,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Blacks Power FC,Yakin,Rashid,DEF,8,,,upl.co.ug match sheet
+Blacks Power FC,Innocent,Maduka,FWD,10,,,upl.co.ug match sheet
+Blacks Power FC,Simon Misaki,Opio,MID,13,,,upl.co.ug match sheet
+Blacks Power FC,Nathan,Oloro,MID,14,,,upl.co.ug match sheet
+Blacks Power FC,Bernard,Ndifuna,DEF,16,,,upl.co.ug match sheet
+Blacks Power FC,Micheal Siwu,Baggio,MID,17,,,upl.co.ug match sheet
+Blacks Power FC,John Paul,Acire,DEF,19,,,upl.co.ug match sheet
+Blacks Power FC,Elias Paul Emokori,Oonyu,MID,20,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Blacks Power FC,Wycliffe,Ahumuza,MID,22,,,upl.co.ug match sheet
+Blacks Power FC,Isaac,Okello,DEF,24,,,upl.co.ug match sheet
+Blacks Power FC,Rajab,Fazil,MID,25,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Blacks Power FC,Emmanuel Janan,Okech,MID,27,,,upl.co.ug match sheet
+Blacks Power FC,Moses,Ocoman,MID,29,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Blacks Power FC,Andrea Noll,Ogwal,MID,32,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Blacks Power FC,Michael,Okiria,DEF,35,,,upl.co.ug match sheet
+Blacks Power FC,Richard Oscar,Otim,MID,37,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Entebbe UPPC FC,Thomas,Ochungo,DEF,3,,,upl.co.ug match sheet
+Entebbe UPPC FC,Tah Barni,Kelvin,DEF,4,,,upl.co.ug match sheet
+Entebbe UPPC FC,Ahmed,Amayo,DEF,5,,,upl.co.ug match sheet
+Entebbe UPPC FC,Ronald,Kayondo,MID,6,,,upl.co.ug match sheet
+Entebbe UPPC FC,Julius,Poloto,MID,7,,,upl.co.ug match sheet
+Entebbe UPPC FC,Steven,Munguchi,MID,8,,,upl.co.ug match sheet
+Entebbe UPPC FC,Anwar Mustafa,Ntege,FWD,9,,,upl.co.ug match sheet
+Entebbe UPPC FC,Ibrahim,Mugulusi,MID,10,,,upl.co.ug match sheet
+Entebbe UPPC FC,Noordin Saddic,Bunjo,MID,11,,,upl.co.ug match sheet
+Entebbe UPPC FC,Jonathan Gift,Odongo,DEF,13,,,upl.co.ug match sheet
+Entebbe UPPC FC,Denis,Otim,GK,14,,,upl.co.ug match sheet
+Entebbe UPPC FC,Grant,Matsiko,DEF,15,,,upl.co.ug match sheet
+Entebbe UPPC FC,Issa,Bugembe,FWD,17,,,upl.co.ug match sheet
+Entebbe UPPC FC,Ambrose,Kigozi,FWD,19,,,upl.co.ug match sheet
+Entebbe UPPC FC,Reich Triomphe,Kokolo,MID,20,,,upl.co.ug match sheet
+Entebbe UPPC FC,Ibrahim,Orit,MID,21,,,upl.co.ug match sheet
+Entebbe UPPC FC,Swadik,Moro,FWD,22,,,upl.co.ug match sheet
+Entebbe UPPC FC,Isa,Mubiru,DEF,23,,,upl.co.ug match sheet
+Entebbe UPPC FC,George,Kiryowa,DEF,25,,,upl.co.ug match sheet
+Entebbe UPPC FC,Reagan,Isabirye,DEF,27,,,upl.co.ug match sheet
+Entebbe UPPC FC,Mitrail-ndza Sam Rutherford,Yannick,DEF,29,,,upl.co.ug match sheet
+Entebbe UPPC FC,Calvin Peter,Emayu,MID,30,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Entebbe UPPC FC,Sharifu,Ssengendo,DEF,38,,,upl.co.ug match sheet
+Express FC,Peter,Onzima,DEF,2,,,upl.co.ug match sheet
+Express FC,Rogers,Atube,DEF,4,,,upl.co.ug match sheet
+Express FC,Andrew,Kyambadde,DEF,5,,,upl.co.ug match sheet
+Express FC,Alpha Thierry,Ssali,MID,7,,,upl.co.ug match sheet
+Express FC,Aaron,Mutebi,MID,8,,,upl.co.ug match sheet
+Express FC,Derrick,Ddungu,MID,9,,,upl.co.ug match sheet
+Express FC,Ezekiel Duncan,Sseninde,FWD,10,,,upl.co.ug match sheet
+Express FC,Isaac,Wagoina,FWD,11,,,upl.co.ug match sheet
+Express FC,Amisi,Bwangani,DEF,12,,,upl.co.ug match sheet
+Express FC,Moses,Sseruyidde,FWD,14,,,upl.co.ug match sheet
+Express FC,Abasi,Muluya,FWD,15,,,upl.co.ug match sheet
+Express FC,John,Kiseka,FWD,17,,,upl.co.ug match sheet
+Express FC,Mathias,Kigonya,GK,18,,,upl.co.ug match sheet
+Express FC,Douglas Hanncient,Rwotngeyo,DEF,19,,,upl.co.ug match sheet
+Express FC,Henry,Wamala,MID,21,,,upl.co.ug match sheet
+Express FC,Yosia,Kisa,DEF,22,,,upl.co.ug match sheet
+Express FC,Vincent,Adriko,DEF,33,,,upl.co.ug match sheet
+Express FC,Marvin,Ssebirago,GK,36,,,upl.co.ug match sheet
+Express FC,Richard,Tumusiime,MID,38,,,upl.co.ug match sheet
+Express FC,Isa Glory,Kisuule,MID,40,,,upl.co.ug match sheet
+Express FC,Keiden King,Lubowa,FWD,43,,,upl.co.ug match sheet
+KCCA FC,Mutwalibi,Mugolofa,GK,1,,,upl.co.ug match sheet
+KCCA FC,Herbert,Achayi,DEF,2,,,upl.co.ug match sheet
+KCCA FC,Hassan,Muhamud,DEF,3,,,upl.co.ug match sheet
+KCCA FC,Saidi,Mayanja,MID,4,,,upl.co.ug match sheet
+KCCA FC,Yunusu,Sibira,MID,5,,,upl.co.ug match sheet
+KCCA FC,Elivis,Ngonde,MID,6,,,upl.co.ug match sheet
+KCCA FC,Ivan,Ahimbisibwe,FWD,7,,,upl.co.ug match sheet
+KCCA FC,Charles,Lwanga,FWD,9,,,upl.co.ug match sheet
+KCCA FC,Etienne Katenga,Openga,FWD,10,,,upl.co.ug match sheet
+KCCA FC,Sammy Raynald,Ssebaduka,DEF,11,,,upl.co.ug match sheet
+KCCA FC,Fillbert,Obenchan,DEF,16,,,upl.co.ug match sheet
+KCCA FC,Ashraf,Mugume,MID,17,,,upl.co.ug match sheet
+KCCA FC,Edrisah,Waibi,MID,18,,,"upl.co.ug match sheet (position not listed, set to MID)"
+KCCA FC,Shafik Nana,Kwikiriza,MID,19,,,upl.co.ug match sheet
+KCCA FC,Emmanuel,Anyama,FWD,20,,,upl.co.ug match sheet
+KCCA FC,Axel Mezui Me,Nkili,MID,23,,,upl.co.ug match sheet
+KCCA FC,James,Mubezi,DEF,26,,,upl.co.ug match sheet
+KCCA FC,Humphrey,Oyirwoth,GK,28,,,upl.co.ug match sheet
+KCCA FC,Ibrahim,Kasule,MID,31,,,upl.co.ug match sheet
+KCCA FC,Lazaro,Muhindo,DEF,37,,,upl.co.ug match sheet
+KCCA FC,Alfred,Ssebunya,MID,42,,,upl.co.ug match sheet
+KCCA FC,Derrick,Ssozi,MID,46,,,"upl.co.ug match sheet (position not listed, set to MID)"
+KCCA FC,Joseph Junior Jude,Kakooza,MID,57,,,"upl.co.ug match sheet (position not listed, set to MID)"
+KCCA FC,Thomas,Ogema,MID,63,,,"upl.co.ug match sheet (position not listed, set to MID)"
+KCCA FC,Shafique,Kasujja,MID,70,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Kataka FC,Chris Ronald,Nsubuga,GK,1,,,upl.co.ug match sheet
+Kataka FC,Abdurahuman,Maloba,DEF,2,,,upl.co.ug match sheet
+Kataka FC,Emmanuel Kenyi Kaka,Karachode,DEF,3,,,upl.co.ug match sheet
+Kataka FC,Ismail,Saadi,DEF,4,,,upl.co.ug match sheet
+Kataka FC,Isaac,Owiny,MID,6,,,upl.co.ug match sheet
+Kataka FC,Samuel,Watuwa,MID,8,,,upl.co.ug match sheet
+Kataka FC,Ali,Sentamu,FWD,9,,,upl.co.ug match sheet
+Kataka FC,Charles,Sebutinde,FWD,11,,,upl.co.ug match sheet
+Kataka FC,Martin,Wambi,MID,12,,,upl.co.ug match sheet
+Kataka FC,Latif,Ssenkubuge,FWD,14,,,upl.co.ug match sheet
+Kataka FC,Ismail,Tamubula,MID,16,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Kataka FC,Usama,Khayemba,FWD,19,,,upl.co.ug match sheet
+Kataka FC,Michael,Olinga,FWD,20,,,upl.co.ug match sheet
+Kataka FC,Francis,Odongo,MID,21,,,upl.co.ug match sheet
+Kataka FC,Solomon,Okello,GK,22,,,upl.co.ug match sheet
+Kataka FC,Francis Oketa-Yot,Ayella,DEF,23,,,upl.co.ug match sheet
+Kataka FC,Jamadah,Mulimira,FWD,26,,,upl.co.ug match sheet
+Kataka FC,Richard,Lampani,MID,38,,,upl.co.ug match sheet
+Kataka FC,Ivan,Bwanika,DEF,39,,,upl.co.ug match sheet
+Kataka FC,Paul Marko,Teny,FWD,41,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Akiram,Nahabwe,DEF,2,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Joel,Ogwang,DEF,3,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Eric Junior,Akol,MID,4,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Junior,Orombi,DEF,5,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Shakidu Luki,Mbaziira,MID,6,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Kigezi Homeboyz FC,Innocent,Ainebyona,MID,7,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Kemis,Rwothomio,MID,8,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Boris Nevez,Kwezi,FWD,9,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Aggrey,Atwongire,MID,12,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Kigezi Homeboyz FC,Denis,Alioni,MID,13,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Kigezi Homeboyz FC,Nicholas,Mawejje,MID,16,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Patrick,Kato,DEF,17,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Dominic,Abonga,FWD,19,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Timothy,Bainomugisha,DEF,22,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Mike,Walaga,MID,23,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Norman,Angufundri,GK,31,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Julius,Barasa,DEF,36,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Marvin,Ainamani,FWD,37,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Jonathan,Tahinduka,MID,38,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,James,Tukei,GK,39,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Osmani,Mayanja,MID,40,,,upl.co.ug match sheet
+Kigezi Homeboyz FC,Darius,Arinaitwe,MID,42,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Kigezi Homeboyz FC,Joseph,Jemba,MID,43,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Kitara FC,Samuel Kato,Nemeyimana,DEF,2,,,upl.co.ug match sheet
+Kitara FC,Henry Musisi,Muyomba,DEF,3,,,upl.co.ug match sheet
+Kitara FC,Frank,Tumwesigye,MID,4,,,upl.co.ug match sheet
+Kitara FC,Jasper Aheebwa,Baguma,DEF,6,,,upl.co.ug match sheet
+Kitara FC,John,Byamukama,DEF,7,,,upl.co.ug match sheet
+Kitara FC,George,Senkaaba,FWD,9,,,upl.co.ug match sheet
+Kitara FC,Living,Kabon,FWD,10,,,upl.co.ug match sheet
+Kitara FC,Wahab,Gadaffi,MID,11,,,upl.co.ug match sheet
+Kitara FC,Henry Patrick,Kaddu,FWD,12,,,upl.co.ug match sheet
+Kitara FC,Edson,Agondeze,FWD,13,,,upl.co.ug match sheet
+Kitara FC,Jeromy,Kirya,MID,16,,,upl.co.ug match sheet
+Kitara FC,Missi Diego,Semugera,MID,19,,,upl.co.ug match sheet
+Kitara FC,Chrispus,Asiki,FWD,20,,,upl.co.ug match sheet
+Kitara FC,Isaac Doka,Mweru,MID,22,,,upl.co.ug match sheet
+Kitara FC,Isa Muzeeyi,Lumu,DEF,23,,,upl.co.ug match sheet
+Kitara FC,Ivan,Akera,GK,25,,,upl.co.ug match sheet
+Kitara FC,Edward,Namaasa,DEF,26,,,upl.co.ug match sheet
+Kitara FC,Isaac,Amutuhaire,FWD,27,,,upl.co.ug match sheet
+Kitara FC,Bonney,Christopher,MID,28,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Kitara FC,John Bosco,Byaruhanga,FWD,30,,,upl.co.ug match sheet
+Kitara FC,Joel,Mutakubwa,GK,32,,,upl.co.ug match sheet
+Kitara FC,Martin,Kizza,DEF,33,,,upl.co.ug match sheet
+Kitara FC,Abdul Karim,Ndugwa,FWD,35,,,upl.co.ug match sheet
+Kitara FC,Travor Charles,Bbosa,MID,37,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Lugazi FC,Hamza,Mulambuzi,MID,2,,,upl.co.ug match sheet
+Lugazi FC,Livingstone,Mulondo,DEF,4,,,upl.co.ug match sheet
+Lugazi FC,Jamaldine Buchochera,Karenzi,DEF,5,,,upl.co.ug match sheet
+Lugazi FC,Yusuf,Mafabi,DEF,6,,,upl.co.ug match sheet
+Lugazi FC,Fahad,Jumbe,FWD,7,,,upl.co.ug match sheet
+Lugazi FC,Brian,Ade,FWD,9,,,upl.co.ug match sheet
+Lugazi FC,Moses Ojoaza,Buga,MID,10,,,upl.co.ug match sheet
+Lugazi FC,Jeremy,Matata,FWD,11,,,upl.co.ug match sheet
+Lugazi FC,Christopher,Birungi,MID,12,,,upl.co.ug match sheet
+Lugazi FC,John Kokas,Alou,MID,13,,,upl.co.ug match sheet
+Lugazi FC,Adam,Muteesasira,MID,14,,,upl.co.ug match sheet
+Lugazi FC,Musa,Ssali,DEF,15,,,upl.co.ug match sheet
+Lugazi FC,Frank,Mulimi,DEF,19,,,upl.co.ug match sheet
+Lugazi FC,Emmanuel,Munoobi,DEF,21,,,upl.co.ug match sheet
+Lugazi FC,Richard,Ayiko,DEF,24,,,upl.co.ug match sheet
+Lugazi FC,Alex,Akankwasa,DEF,25,,,upl.co.ug match sheet
+Lugazi FC,Cromwel Rwothomio,Abang,FWD,29,,,upl.co.ug match sheet
+Lugazi FC,Muhammad,Kakooza,GK,36,,,upl.co.ug match sheet
+Lugazi FC,Allan Batali,Igama,GK,38,,,upl.co.ug match sheet
+Lugazi FC,Alvin Twiine,Birungi,FWD,40,,,upl.co.ug match sheet
+Lugazi FC,Juma,Ssajjabi,DEF,42,,,upl.co.ug match sheet
+Lugazi FC,Amangu Louis,Anguti,DEF,44,,,upl.co.ug match sheet
+Maroons FC,Amir,Nalugoda,GK,1,,,upl.co.ug match sheet
+Maroons FC,Edward,Kabona,DEF,2,,,upl.co.ug match sheet
+Maroons FC,Fredrick Nicholas,Kigozi,DEF,3,,,upl.co.ug match sheet
+Maroons FC,Derrick,Basoga,DEF,4,,,upl.co.ug match sheet
+Maroons FC,Faizol,Mubiru,DEF,5,,,upl.co.ug match sheet
+Maroons FC,Innocent Kitamwe,Kitimbo,DEF,6,,,upl.co.ug match sheet
+Maroons FC,Mujahid,Ogama,FWD,7,,,upl.co.ug match sheet
+Maroons FC,Ronald,Orombi,MID,8,,,upl.co.ug match sheet
+Maroons FC,Dickson,Niwamanya,FWD,9,,,upl.co.ug match sheet
+Maroons FC,Abel Micheal,Eturude,MID,10,,,upl.co.ug match sheet
+Maroons FC,Jackson,Nunda,MID,12,,,upl.co.ug match sheet
+Maroons FC,Emmanuel,Obua,DEF,13,,,upl.co.ug match sheet
+Maroons FC,Muwadda,Mawejje,MID,14,,,upl.co.ug match sheet
+Maroons FC,Borris,Onegi,DEF,15,,,upl.co.ug match sheet
+Maroons FC,Fred,Amaku,FWD,16,,,upl.co.ug match sheet
+Maroons FC,Raymond,Walugembe,FWD,17,,,upl.co.ug match sheet
+Maroons FC,Emmanuel Derrick,Were,GK,18,,,upl.co.ug match sheet
+Maroons FC,Derrick,Ochan,GK,19,,,upl.co.ug match sheet
+Maroons FC,Patrick,Bayiga,DEF,20,,,upl.co.ug match sheet
+Maroons FC,Godwin Daniel,Kitagenda,DEF,21,,,upl.co.ug match sheet
+Maroons FC,Hilary,Adima,MID,23,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Maroons FC,Ronald Mawa,Andabati,MID,25,,,upl.co.ug match sheet
+Maroons FC,Innocent,Biyika,DEF,27,,,upl.co.ug match sheet
+Maroons FC,Aaryan,Badoni,DEF,28,,,upl.co.ug match sheet
+Maroons FC,Habibu,Kintu,MID,39,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Maroons FC,Jamal,Ssemwogerere,MID,40,,,upl.co.ug match sheet
+Maroons FC,Ashiraf,Kavuma,MID,41,,,upl.co.ug match sheet
+Mbarara City FC,Bashir Bravo,Ssekagya,GK,1,,,upl.co.ug match sheet
+Mbarara City FC,Karim,Ramathan,DEF,2,,,upl.co.ug match sheet
+Mbarara City FC,Innocent Wafula,Esimu,DEF,3,,,upl.co.ug match sheet
+Mbarara City FC,Solomon Ali,Okwalinga,MID,5,,,upl.co.ug match sheet
+Mbarara City FC,Ronald,Edwok,MID,7,,,upl.co.ug match sheet
+Mbarara City FC,Ian,Amanya,MID,8,,,upl.co.ug match sheet
+Mbarara City FC,Brian,Aheebwa,FWD,9,,,upl.co.ug match sheet
+Mbarara City FC,Clinton Davico,Kamugisha,FWD,10,,,upl.co.ug match sheet
+Mbarara City FC,Rashid,Mahad,MID,12,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Mbarara City FC,Reagan,Matege,DEF,15,,,upl.co.ug match sheet
+Mbarara City FC,Eric,Tumwine,DEF,16,,,upl.co.ug match sheet
+Mbarara City FC,Kenneth,Wanagoli,MID,17,,,upl.co.ug match sheet
+Mbarara City FC,Gabriel,Eragu,DEF,19,,,upl.co.ug match sheet
+Mbarara City FC,Faruku,Katongole,DEF,23,,,upl.co.ug match sheet
+Mbarara City FC,Rogers,Mugisha,FWD,25,,,upl.co.ug match sheet
+Mbarara City FC,Muhammed,Kanyike,MID,26,,,upl.co.ug match sheet
+Mbarara City FC,Fredrick,Ayebale,MID,27,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Mbarara City FC,Abudul Malik,Bironse,FWD,28,,,upl.co.ug match sheet
+Mbarara City FC,Thomas,Kakaire,MID,30,,,upl.co.ug match sheet
+Mbarara City FC,Stuart Hussein,Kafuluma,MID,36,,,upl.co.ug match sheet
+Mbarara City FC,Iran,Musinguzi,MID,41,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Mbarara City FC,Patrick,Abaho,MID,44,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Mbarara City FC,Ambrose,Arinda,DEF,45,,,upl.co.ug match sheet
+Mbarara City FC,Hassan,Akoragye,MID,50,,,"upl.co.ug match sheet (position not listed, set to MID)"
+NEC FC,Tonny,Atukunda,MID,4,,,upl.co.ug match sheet
+NEC FC,Daniel,Shabene,MID,5,,,upl.co.ug match sheet
+NEC FC,Ibrahim,Kiyemba,DEF,6,,,upl.co.ug match sheet
+NEC FC,Emmanuel,Ajo,FWD,7,,,upl.co.ug match sheet
+NEC FC,Marvin,Kavuma,MID,8,,,upl.co.ug match sheet
+NEC FC,Fahad Aziz,Bayo,FWD,9,,,upl.co.ug match sheet
+NEC FC,Shamiru,Kimwero,DEF,13,,,upl.co.ug match sheet
+NEC FC,Marvin,Oshaba,FWD,14,,,upl.co.ug match sheet
+NEC FC,Musitafa,Mujuzi,DEF,15,,,upl.co.ug match sheet
+NEC FC,Enock,Tumwesigye,MID,16,,,upl.co.ug match sheet
+NEC FC,Gideon,Odongo,DEF,17,,,upl.co.ug match sheet
+NEC FC,Hannington,Sebwalunyo,GK,19,,,upl.co.ug match sheet
+NEC FC,Richard,Basangwa,MID,20,,,upl.co.ug match sheet
+NEC FC,Muhammed Kagawa,Ssenoga,MID,21,,,upl.co.ug match sheet
+NEC FC,Pius,Obuya,MID,22,,,upl.co.ug match sheet
+NEC FC,Dina Dinanga,Makenga,FWD,24,,,upl.co.ug match sheet
+NEC FC,Juma,Mutebi,GK,25,,,upl.co.ug match sheet
+NEC FC,James,Jarieko,FWD,27,,,upl.co.ug match sheet
+NEC FC,Ronald Media,Innocent,FWD,29,,,upl.co.ug match sheet
+NEC FC,Gilbert,Mazige,GK,36,,,upl.co.ug match sheet
+NEC FC,Emmanuel,Kulanga,MID,38,,,upl.co.ug match sheet
+NEC FC,Hakim,Wandera,DEF,40,,,upl.co.ug match sheet
+NEC FC,Ibrahim,Musa,DEF,41,,,upl.co.ug match sheet
+NEC FC,Enrique,Lubwama,MID,42,,,upl.co.ug match sheet
+NEC FC,Hakim,Kawuki,MID,43,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Ntugasaze FC,Richard,Afayo,GK,1,,,upl.co.ug match sheet
+Ntugasaze FC,Godfrey,Kakooza,DEF,2,,,upl.co.ug match sheet
+Ntugasaze FC,Joseph,Kafumbe,DEF,3,,,upl.co.ug match sheet
+Ntugasaze FC,Apollo,Kagogwe,DEF,5,,,upl.co.ug match sheet
+Ntugasaze FC,Isaac,Kiberu,MID,8,,,upl.co.ug match sheet
+Ntugasaze FC,Tevin Kevin,Kyeyune,FWD,9,,,upl.co.ug match sheet
+Ntugasaze FC,Abdallah,Kawanguzi,MID,10,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Ntugasaze FC,Jacob,Opar,MID,11,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Ntugasaze FC,Fahad,Nsamba,MID,12,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Ntugasaze FC,Arafat,Kakonge,MID,13,,,upl.co.ug match sheet
+Ntugasaze FC,Shafik,Magogo,MID,17,,,upl.co.ug match sheet
+Ntugasaze FC,Shafick,Matovu,MID,19,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Ntugasaze FC,Jerome,Otim,MID,20,,,upl.co.ug match sheet
+Ntugasaze FC,Kenneth,Lukyamuzi,GK,23,,,upl.co.ug match sheet
+Ntugasaze FC,Sula,Mpanga,MID,24,,,upl.co.ug match sheet
+Ntugasaze FC,James,Tekakwo,MID,26,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Ntugasaze FC,Ronald,Kaye,FWD,30,,,upl.co.ug match sheet
+Ntugasaze FC,Jimmy,Ndalambi,DEF,32,,,upl.co.ug match sheet
+Ntugasaze FC,Charles Okello,Batiibwe,MID,35,,,upl.co.ug match sheet
+Ntugasaze FC,Mido Haikhan,Karutha,MID,37,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Ntugasaze FC,Mahadi,Mugerwa,MID,38,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Ntugasaze FC,Simon,Mukisa,DEF,39,,,upl.co.ug match sheet
+Ntugasaze FC,Kennedy,Muserero,FWD,41,,,upl.co.ug match sheet
+Police FC,Samon,Oloka,GK,1,,,upl.co.ug match sheet
+Police FC,Tabu,Oryem,DEF,2,,,upl.co.ug match sheet
+Police FC,Richard,Matovu,DEF,3,,,upl.co.ug match sheet
+Police FC,Benon,Tahomera,DEF,4,,,upl.co.ug match sheet
+Police FC,Daniel,Jakony,DEF,6,,,upl.co.ug match sheet
+Police FC,Rogers,Kiwanuka,DEF,7,,,upl.co.ug match sheet
+Police FC,Bedia Djuma,Ikamba,FWD,9,,,upl.co.ug match sheet
+Police FC,Ivan,Mayanja,MID,10,,,upl.co.ug match sheet
+Police FC,Lawrence,Tezikya,FWD,11,,,upl.co.ug match sheet
+Police FC,Denis Glosh,Ojara,DEF,12,,,upl.co.ug match sheet
+Police FC,Allan,Bukenya,DEF,14,,,upl.co.ug match sheet
+Police FC,Saidi,Kyeyune,MID,16,,,upl.co.ug match sheet
+Police FC,Charles,Bbaale,FWD,17,,,upl.co.ug match sheet
+Police FC,Najib,Fesali,DEF,21,,,upl.co.ug match sheet
+Police FC,Samuel Kayongo,Ssekamatte,FWD,23,,,upl.co.ug match sheet
+Police FC,Ali Arshavin,Bayo,MID,24,,,upl.co.ug match sheet
+Police FC,Mathias,Muwanga,GK,25,,,upl.co.ug match sheet
+Police FC,Ashiraf,Mulindi,MID,30,,,upl.co.ug match sheet
+Police FC,Muhammed,Biafulo,MID,33,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Police FC,Simon,Olele,GK,36,,,upl.co.ug match sheet
+Police FC,Abudshakur Ramsey,Jemba,MID,38,,,upl.co.ug match sheet
+Police FC,Stephen,Namaisi,DEF,41,,,upl.co.ug match sheet
+SC Villa,Hassan Muyomba,Matovu,GK,1,,,upl.co.ug match sheet
+SC Villa,Arnold,Odong,DEF,2,,,upl.co.ug match sheet
+SC Villa,Andrew,Okumu,DEF,3,,,upl.co.ug match sheet
+SC Villa,Geoffrey Lubanga,Kene,DEF,4,,,upl.co.ug match sheet
+SC Villa,Brian Kassim,Mato,DEF,5,,,upl.co.ug match sheet
+SC Villa,Simon Kato,Ssemayange,DEF,6,,,upl.co.ug match sheet
+SC Villa,Ibrahim,Kasinde,FWD,7,,,upl.co.ug match sheet
+SC Villa,Joel Derrick,Munanira,MID,8,,,"upl.co.ug match sheet (position not listed, set to MID)"
+SC Villa,Frank,Ssebuufu,FWD,9,,,upl.co.ug match sheet
+SC Villa,Patrick Jonah,Kakande,FWD,10,,,upl.co.ug match sheet
+SC Villa,Najib,Yiga,MID,17,,,upl.co.ug match sheet
+SC Villa,David,Lukwago,GK,18,,,upl.co.ug match sheet
+SC Villa,Geofrey,Gagganga,MID,20,,,upl.co.ug match sheet
+SC Villa,Andrew,Otim,FWD,21,,,upl.co.ug match sheet
+SC Villa,Aslam,Ssemakula,MID,22,,,upl.co.ug match sheet
+SC Villa,Isaac Mpagi,Kajubi,MID,24,,,upl.co.ug match sheet
+SC Villa,Tonny,Asiku,MID,29,,,"upl.co.ug match sheet (position not listed, set to MID)"
+SC Villa,Isaac,Gumperom,MID,32,,,"upl.co.ug match sheet (position not listed, set to MID)"
+SC Villa,Stewart,Matovu,MID,33,,,"upl.co.ug match sheet (position not listed, set to MID)"
+SC Villa,Raymond Barasa,Mangoli,DEF,37,,,upl.co.ug match sheet
+SC Villa,Gilbert Jimmy,Ogenrwot,MID,38,,,"upl.co.ug match sheet (position not listed, set to MID)"
+SC Villa,Steven,Mugisha,MID,39,,,"upl.co.ug match sheet (position not listed, set to MID)"
+SC Villa,John,Asiimwe,FWD,40,,,upl.co.ug match sheet
+SC Villa,Tonny Ssendi,Kiyaga,MID,41,,,"upl.co.ug match sheet (position not listed, set to MID)"
+SC Villa,Martin Mamer,Mabior,MID,52,,,upl.co.ug match sheet
+SC Villa,Ibrahim,Mubiru,MID,53,,,"upl.co.ug match sheet (position not listed, set to MID)"
+SC Villa,Ukasha,Kato,MID,55,,,"upl.co.ug match sheet (position not listed, set to MID)"
+SC Villa,Jonathan,Sausa,MID,77,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Sulaiman,Kibalama,GK,1,,,upl.co.ug match sheet
+UPDF FC,Steven,Kawuka,DEF,3,,,upl.co.ug match sheet
+UPDF FC,Denis,Ssekitoleko,DEF,4,,,upl.co.ug match sheet
+UPDF FC,Samson,Kasozi,DEF,5,,,upl.co.ug match sheet
+UPDF FC,Abasi Faizal,Kiberu,MID,6,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Emmanuel Manu,Ochen,MID,7,,,upl.co.ug match sheet
+UPDF FC,Musa,Matovu,FWD,8,,,upl.co.ug match sheet
+UPDF FC,Amos,Muwonge,FWD,9,,,upl.co.ug match sheet
+UPDF FC,Shafic,Kakande,FWD,11,,,upl.co.ug match sheet
+UPDF FC,Swaibu Kasujja,Kalule,DEF,15,,,upl.co.ug match sheet
+UPDF FC,Aggrey,Kiirya,DEF,16,,,upl.co.ug match sheet
+UPDF FC,Christopher,Kamagu,DEF,17,,,upl.co.ug match sheet
+UPDF FC,Innocent,Ongurucho,MID,19,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Derrick,Kato,MID,20,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Frank Gladison,Mugisa,MID,22,,,upl.co.ug match sheet
+UPDF FC,Robert,Kitabalwa,MID,23,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Julius Mukwaya,Wasswa,MID,24,,,upl.co.ug match sheet
+UPDF FC,Ibrahim,Makumbi,DEF,25,,,upl.co.ug match sheet
+UPDF FC,Rashid,Bahanga,MID,26,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Shamulan,Kamya,GK,27,,,upl.co.ug match sheet
+UPDF FC,Herbert,Kibirango,MID,28,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Asaph,Ssegujja,MID,30,,,upl.co.ug match sheet
+UPDF FC,Arode,Ayesiga,MID,37,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Jonathan,Poro,MID,41,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Joel,Kigenyi,MID,42,,,"upl.co.ug match sheet (position not listed, set to MID)"
+UPDF FC,Stephen Edema,Kandaruku,MID,43,,,"upl.co.ug match sheet (position not listed, set to MID)"
+URA FC,Khassim,Hafizi,GK,1,,,upl.co.ug match sheet
+URA FC,James Penz,Begisa,DEF,2,,,upl.co.ug match sheet
+URA FC,Marvin Praise,Wambuga,DEF,3,,,upl.co.ug match sheet
+URA FC,Norman,Namanya,MID,4,,,upl.co.ug match sheet
+URA FC,Ronald,Otti,DEF,5,,,upl.co.ug match sheet
+URA FC,Marvin,Nyanzi,MID,6,,,upl.co.ug match sheet
+URA FC,Moses Aliro,Okabo,FWD,7,,,upl.co.ug match sheet
+URA FC,Eric,Okutu,FWD,9,,,upl.co.ug match sheet
+URA FC,Laban,Tibiita,MID,10,,,upl.co.ug match sheet
+URA FC,Nelson,Senkatuka,FWD,11,,,upl.co.ug match sheet
+URA FC,Dissan,Galiwango,DEF,12,,,upl.co.ug match sheet
+URA FC,Arthur,Kiggundu,DEF,17,,,upl.co.ug match sheet
+URA FC,Crispas,Kusiima,GK,18,,,upl.co.ug match sheet
+URA FC,Ibrahim,Wamannah,MID,20,,,upl.co.ug match sheet
+URA FC,Mikidadi,Ssenyonga,FWD,22,,,upl.co.ug match sheet
+URA FC,Moses Waiswa,Ndhondhi,MID,23,,,upl.co.ug match sheet
+URA FC,Denis Luzige,Kisiriko,FWD,28,,,upl.co.ug match sheet
+URA FC,Godfrey,Sekibengo,MID,30,,,upl.co.ug match sheet
+URA FC,Muhammad,Ssekkeba,GK,32,,,upl.co.ug match sheet
+URA FC,Fred Junior,Muhanguzi,MID,53,,,"upl.co.ug match sheet (position not listed, set to MID)"
+Vipers SC,Loyce Mbaba,Marius,GK,1,,,upl.co.ug match sheet
+Vipers SC,Jacques Mangoba,Iyadi,DEF,2,,,upl.co.ug match sheet
+Vipers SC,Derrick,Ndahiro,DEF,3,,,upl.co.ug match sheet
+Vipers SC,Princewill Biweribo,Tarabina,DEF,4,,,upl.co.ug match sheet
+Vipers SC,Bady Kevin,Dasylva,DEF,5,,,upl.co.ug match sheet
+Vipers SC,Chukwuma,Odili,MID,7,,,upl.co.ug match sheet
+Vipers SC,Cesar Lobi,Manzoki,FWD,9,,,upl.co.ug match sheet
+Vipers SC,Faruku,Miya,MID,10,,,upl.co.ug match sheet
+Vipers SC,Yunus Junior,Ssentamu,FWD,12,,,upl.co.ug match sheet
+Vipers SC,Nicholas,Mwere,DEF,13,,,upl.co.ug match sheet
+Vipers SC,Hilary Panuel,Mukundane,DEF,16,,,upl.co.ug match sheet
+Vipers SC,Isaac,Ogwang,FWD,17,,,upl.co.ug match sheet
+Vipers SC,Paul Patrick,Mbowa,MID,18,,,upl.co.ug match sheet
+Vipers SC,Jack,Komakech,GK,19,,,upl.co.ug match sheet
+Vipers SC,Denis,Kiggundu,GK,20,,,upl.co.ug match sheet
+Vipers SC,Marvin Joseph,Youngman,MID,22,,,upl.co.ug match sheet
+Vipers SC,AbdulKarim,Watambala,MID,25,,,upl.co.ug match sheet
+Vipers SC,Kenneth,Kimera,FWD,26,,,upl.co.ug match sheet
+Vipers SC,Amour,Munogera,MID,34,,,upl.co.ug match sheet
+Vipers SC,George,Kato,FWD,36,,,upl.co.ug match sheet
+Vipers SC,George,Isingoma,FWD,37,,,upl.co.ug match sheet
+Vipers SC,Abubakali,Walusimbi,MID,77,,,upl.co.ug match sheet

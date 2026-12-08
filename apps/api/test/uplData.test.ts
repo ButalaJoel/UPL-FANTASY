@@ -21,9 +21,9 @@ describe('UPL season data files', () => {
     }
   });
 
-  it('results add up to the published table (NEC FC top on 29 points)', () => {
+  it('results to 28 Nov add up to the table published then (NEC FC top on 29 points)', () => {
     const pts = new Map<string, number>();
-    for (const f of csv('fixtures.csv').filter((x) => x.status === 'played')) {
+    for (const f of csv('fixtures.csv').filter((x) => x.status === 'played' && x.date <= '2026-11-28')) {
       const [h, a] = [Number(f.home_goals), Number(f.away_goals)];
       pts.set(f.home, (pts.get(f.home) ?? 0) + (h > a ? 3 : h === a ? 1 : 0));
       pts.set(f.away, (pts.get(f.away) ?? 0) + (a > h ? 3 : h === a ? 1 : 0));

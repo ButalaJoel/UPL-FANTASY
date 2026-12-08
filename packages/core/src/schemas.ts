@@ -40,8 +40,11 @@ export const playerSchema = z.object({
   position: z.enum(POSITIONS),
   shirtNumber: z.number().int().min(1).max(99).nullable().optional(),
   price: z.number().int().min(10).max(200),
-  status: z.enum(['AVAILABLE', 'DOUBTFUL', 'INJURED', 'SUSPENDED', 'UNAVAILABLE']).default('AVAILABLE'),
+  status: z.enum(['AVAILABLE', 'DOUBTFUL', 'INJURED', 'ILL', 'SUSPENDED', 'UNAVAILABLE']).default('AVAILABLE'),
   statusNote: z.string().max(140).nullable().optional(),
+  chanceOfPlaying: z.number().int().min(0).max(100).nullable().optional(),
+  expectedReturn: z.coerce.date().nullable().optional(),
+  suspensionMatches: z.number().int().min(0).max(20).optional(),
   nationality: z.string().max(40).nullable().optional(),
   origin: z.enum(RECORD_ORIGINS).default('MANUAL'),
 });

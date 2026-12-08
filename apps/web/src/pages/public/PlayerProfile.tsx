@@ -1,3 +1,5 @@
+import { PLAYER_STATUS_LABEL } from '@kiwanja/core';
+import { AvailabilityBanner } from '../../components/Availability';
 import { useQuery } from '@tanstack/react-query';
 import { POSITION_LABELS } from '@kiwanja/core';
 import { Link, useParams } from 'react-router-dom';
@@ -37,10 +39,10 @@ export function PlayerPage() {
             <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
               <span className="chip bg-white/15 text-white">{POSITION_LABELS[p.position]}</span>
               <span className="chip bg-gold text-ink">{price(p.price)}</span>
-              <span className={`chip ${p.status === 'AVAILABLE' ? 'bg-pitch text-white' : 'bg-clay text-white'}`}>{p.status.toLowerCase()}</span>
+              <span className={`chip ${p.status === 'AVAILABLE' ? 'bg-pitch text-white' : 'bg-clay text-white'}`}>{PLAYER_STATUS_LABEL[p.status as keyof typeof PLAYER_STATUS_LABEL] ?? p.status}</span>
               <OriginBadge origin={p.origin} />
             </div>
-            {p.statusNote && <p className="mt-2 text-sm text-white/80">{p.statusNote}</p>}
+            <AvailabilityBanner player={p} className="mt-3 max-w-xl" />
           </div>
         </div>
       </div>
@@ -56,6 +58,20 @@ export function PlayerPage() {
         <Stat label="Shots on target" value={s.shotsOnTarget} />
         <Stat label="Selected by" value={`${s.selectedByPct}%`} />
       </div>
+      {p.seasonStats && (
+        <section className="card p-4">
+          <h2 className="font-display text-lg font-bold">This season on the official UPL site</h2>
+          <p className="mb-3 text-xs text-ink/50">All 2026/27 matches, including those played before we started tracking.{p.seasonStats.url && <> <a className="underline" href={p.seasonStats.url} target="_blank" rel="noreferrer">Source</a></>}</p>
+          <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
+            <Stat label="Appearances" value={p.seasonStats.appearances} />
+            <Stat label="Goals" value={p.seasonStats.goals} />
+            <Stat label="Assists" value={p.seasonStats.assists} />
+            <Stat label="Yellow / red" value={`${p.seasonStats.yellowCards} / ${p.seasonStats.redCards}`} />
+            <Stat label="Won" value={`${Math.round(p.seasonStats.winPct ?? 0)}%`} hint="of matches played" />
+            <Stat label="Own goals" value={p.seasonStats.ownGoals ?? 0} />
+          </div>
+        </section>
+      )}
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
         <section className="card overflow-x-auto p-4">
           <h2 className="mb-2 font-display text-lg font-bold">Match history</h2>

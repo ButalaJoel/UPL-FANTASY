@@ -7,4 +7,5 @@ export * from './teamScore.js';
 export * from './competitions.js';
 export * from './permissions.js';
 export * from './schemas.js';
+export * from './availability.js';
 export * from './news.js';

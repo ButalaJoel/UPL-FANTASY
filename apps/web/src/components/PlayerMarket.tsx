@@ -1,3 +1,5 @@
+import { availabilityText } from '@kiwanja/core';
+import { AvailabilityFlag } from './Availability';
 import clsx from 'clsx';
 import { Search } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -77,8 +79,9 @@ export function PlayerMarket({ action, lockedPosition, initial, compact, rowClas
               <div className="min-w-0 flex-1">
                 <Link to={`/players/${p.id}`} className="block truncate text-sm font-semibold hover:text-pitch">
                   {p.firstName} {p.lastName}
-                  {p.status !== 'AVAILABLE' && <span className="ml-1.5 chip bg-clay-50 text-clay-600">{p.status.toLowerCase()}</span>}
+                  <AvailabilityFlag player={p} className="ml-1.5 align-middle" />
                 </Link>
+                {availabilityText(p) && <div className="truncate text-xs text-clay-600">{availabilityText(p)}</div>}
                 <div className="flex items-center gap-2 text-xs text-ink/50">
                   <PosChip pos={p.position} />
                   <span>{p.club.shortName}</span>

@@ -69,7 +69,10 @@ footballRouter.put(
     const before = await prisma.player.findUnique({ where: { id: req.params.id } });
     if (!before) throw notFound('Player');
     const active = typeof req.body.active === 'boolean' ? req.body.active : undefined;
-    const p = await prisma.player.update({ where: { id: req.params.id }, data: { ...body, active } });
+    const availabilityChanged = ['status', 'statusNote', 'chanceOfPlaying', 'expectedReturn'].some((k) => k in body && JSON.stringify((body as Record<string, unknown>)[k]) !== JSON.stringify((before as Record<string, unknown>)[k]));
+    // Back to available: clear the doubt, the return date and any suspension left.
+    const cleared = body.status === 'AVAILABLE' && before.status !== 'AVAILABLE' ? { chanceOfPlaying: null, expectedReturn: null, suspensionMatches: 0 } : {};
+    const p = await prisma.player.update({ where: { id: req.params.id }, data: { ...body, ...cleared, active, ...(availabilityChanged ? { statusUpdatedAt: new Date() } : {}) } });
     if (body.price != null && body.price !== before.price) await prisma.playerPriceChange.create({ data: { playerId: p.id, oldPrice: before.price, newPrice: p.price, reason: `Manual change by ${req.user!.displayName}` } });
     await audit(req.user!.id, 'player.update', 'player', p.id, { before, after: p });
     res.json(p);

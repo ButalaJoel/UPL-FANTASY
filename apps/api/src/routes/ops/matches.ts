@@ -1,3 +1,4 @@
+import { applyDiscipline } from '../../services/discipline.js';
 import { Router } from 'express';
 import { z } from 'zod';
 import { correctionSchema, eventBatchSchema, eventInputSchema, matchMinute, resolveSchema, verifySchema, type MatchStatus } from '@kiwanja/core';
@@ -193,6 +194,7 @@ matchesRouter.post(
     await prisma.fixture.update({ where: { id: f.id }, data: { status: 'PUBLISHED', publishedAt: new Date() } });
     await audit(req.user!.id, 'match.publish', 'fixture', f.id);
     await recomputeFixture(f.id);
+    await applyDiscipline(f.id, req.user!.id);
     if (f.gameweekId) await maybeFinishGameweek(f.gameweekId);
     res.json(await broadcast(f.id));
   }),

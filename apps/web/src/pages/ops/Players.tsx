@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Pencil, Plus } from 'lucide-react';
 import { useState } from 'react';
+import { CHANCE_OF_PLAYING, PLAYER_STATUSES, PLAYER_STATUS_LABEL, availabilityText, chanceOf } from '@kiwanja/core';
+import { AvailabilityFlag } from '../../components/Availability';
 import { ErrorBox, Field, Loading, Modal, OriginBadge, PageHeader, PosChip } from '../../components/ui';
 import { useAuth } from '../../hooks/auth';
 import { useClubs } from '../../hooks/data';
@@ -17,12 +19,15 @@ interface OpsPlayer {
   price: number;
   status: string;
   statusNote: string | null;
+  chanceOfPlaying: number | null;
+  expectedReturn: string | null;
+  suspensionMatches: number;
   nationality: string | null;
   origin: string;
   active: boolean;
   club: { shortName: string };
 }
-const blank = { firstName: '', lastName: '', clubId: '', position: 'MID' as OpsPlayer['position'], shirtNumber: null as number | null, price: 50, status: 'AVAILABLE', statusNote: '', nationality: 'Uganda', origin: 'MANUAL', active: true };
+const blank = { firstName: '', lastName: '', clubId: '', position: 'MID' as OpsPlayer['position'], shirtNumber: null as number | null, price: 50, status: 'AVAILABLE', statusNote: '', chanceOfPlaying: null as number | null, expectedReturn: '', suspensionMatches: 0, nationality: 'Uganda', origin: 'MANUAL', active: true };
 
 export function OpsPlayersPage() {
   const { can } = useAuth();
@@ -34,7 +39,7 @@ export function OpsPlayersPage() {
   const [edit, setEdit] = useState<(typeof blank & { id?: string }) | null>(null);
   const save = useMutation({
     mutationFn: () => {
-      const body = { ...edit!, statusNote: edit!.statusNote || null };
+      const body = { ...edit!, statusNote: edit!.statusNote || null, expectedReturn: edit!.expectedReturn || null };
       return edit!.id ? api(`/ops/football/players/${edit!.id}`, { method: 'PUT', body }) : api('/ops/football/players', { body });
     },
     onSuccess: () => {
@@ -86,13 +91,16 @@ export function OpsPlayersPage() {
                     <PosChip pos={p.position} />
                   </td>
                   <td className="text-right tabular-nums">{price(p.price)}</td>
-                  <td className="text-xs">{p.status.toLowerCase()}</td>
+                  <td className="max-w-56 text-xs" title={availabilityText(p) ?? ''}>
+                    <AvailabilityFlag player={p} /> {PLAYER_STATUS_LABEL[p.status as keyof typeof PLAYER_STATUS_LABEL] ?? p.status}
+                    {p.status !== 'AVAILABLE' && <span className="text-ink/50"> · {chanceOf(p)}%</span>}
+                  </td>
                   <td>
                     <OriginBadge origin={p.origin} />
                   </td>
                   <td>
                     {can('football.manage') && (
-                      <button onClick={() => setEdit({ ...blank, ...p, statusNote: p.statusNote ?? '', nationality: p.nationality ?? '' })} aria-label="Edit">
+                      <button onClick={() => setEdit({ ...blank, ...p, statusNote: p.statusNote ?? '', expectedReturn: p.expectedReturn?.slice(0, 10) ?? '', nationality: p.nationality ?? '' })} aria-label="Edit">
                         <Pencil className="h-4 w-4 text-ink/50" />
                       </button>
                     )}
@@ -137,10 +145,28 @@ export function OpsPlayersPage() {
               </Field>
               <Field label="Availability">
                 <select className="input" value={edit.status} onChange={(e) => setEdit({ ...edit, status: e.target.value })}>
-                  {['AVAILABLE', 'DOUBTFUL', 'INJURED', 'SUSPENDED', 'UNAVAILABLE'].map((s) => (
-                    <option key={s}>{s}</option>
+                  {PLAYER_STATUSES.map((s) => (
+                    <option key={s} value={s}>
+                      {PLAYER_STATUS_LABEL[s]}
+                    </option>
                   ))}
                 </select>
+              </Field>
+              <Field label="Chance of playing next match">
+                <select className="input" value={edit.chanceOfPlaying ?? ''} onChange={(e) => setEdit({ ...edit, chanceOfPlaying: e.target.value === '' ? null : Number(e.target.value) })}>
+                  <option value="">Not set ({edit.status === 'AVAILABLE' ? '100' : edit.status === 'DOUBTFUL' ? '50' : '0'}%)</option>
+                  {CHANCE_OF_PLAYING.map((c) => (
+                    <option key={c} value={c}>
+                      {c}%
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Expected back">
+                <input type="date" className="input" value={edit.expectedReturn} onChange={(e) => setEdit({ ...edit, expectedReturn: e.target.value })} />
+              </Field>
+              <Field label="Matches left to serve (ban)">
+                <input type="number" min={0} className="input" value={edit.suspensionMatches} onChange={(e) => setEdit({ ...edit, suspensionMatches: Number(e.target.value) || 0 })} />
               </Field>
               <Field label="Origin">
                 <select className="input" value={edit.origin} onChange={(e) => setEdit({ ...edit, origin: e.target.value })}>
@@ -153,6 +179,7 @@ export function OpsPlayersPage() {
             <Field label="Status note">
               <input className="input" value={edit.statusNote} onChange={(e) => setEdit({ ...edit, statusNote: e.target.value })} placeholder="e.g. Hamstring, back in 2 weeks" />
             </Field>
+            {edit.status !== 'AVAILABLE' && <p className="text-xs text-ink/60">Fans see: {availabilityText(edit)}</p>}
             {edit.id && (
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" className="h-4 w-4 accent-pitch" checked={edit.active} onChange={(e) => setEdit({ ...edit, active: e.target.checked })} /> Active (selectable in the fantasy game)

@@ -26,7 +26,8 @@ export function createApp() {
   app.disable('x-powered-by');
   // Hosted behind a proxy (Render): trust it so rate limits see each visitor's real address.
   if (config.isProd) app.set('trust proxy', 1);
-  app.use(helmet());
+  // News pictures can come from the official websites (upl.co.ug, fufa.co.ug) or any https link.
+  app.use(helmet({ contentSecurityPolicy: { directives: { 'img-src': ["'self'", 'data:', 'https:'] } } }));
   app.use(cors({ origin: config.webOrigin, credentials: true }));
   // 3 MB leaves room for a news picture sent as a data URL (pictures themselves are capped at 1.5 MB).
   app.use(express.json({ limit: '3mb' }));

@@ -1,4 +1,4 @@
-import { useNewsFeed, useNewsStories } from '@kiwanja/client';
+import { useAuth, useClubs, useNewsFeed, useNewsStories } from '@kiwanja/client';
 import { NEWS_CATEGORIES } from '@kiwanja/core';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -9,10 +9,14 @@ import { colors } from '@kiwanja/client';
 /** The "Latest" tab: stories along the top, the lead story, then the rest of the news. */
 export default function NewsTab() {
   const stories = useNewsStories();
+  const { user } = useAuth();
+  const clubs = useClubs();
+  const myClub = clubs.data?.find((c) => c.id === user?.favouriteClubId);
   const [category, setCategory] = useState('');
-  const feed = useNewsFeed(category || undefined);
+  const [club, setClub] = useState('');
+  const feed = useNewsFeed(category || undefined, 20, club || undefined);
   const items = feed.data?.pages.flatMap((p) => p.items) ?? [];
-  const featured = !category ? feed.data?.pages[0]?.featured : null;
+  const featured = !category && !club ? feed.data?.pages[0]?.featured : null;
   const rest = items.filter((a) => a.id !== featured?.id);
   const tiles = rest.slice(0, 4);
   const list = rest.slice(4);
@@ -28,6 +32,11 @@ export default function NewsTab() {
     >
       <StoryCarousel stories={stories.data} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
+        {myClub ? (
+          <Pressable onPress={() => setClub(club ? '' : myClub.id)} style={[styles.pill, !!club && styles.pillOn]} accessibilityState={{ selected: !!club }}>
+            <Text style={[styles.pillText, !!club && { color: colors.white }]}>★ {myClub.shortName}</Text>
+          </Pressable>
+        ) : null}
         {['', ...NEWS_CATEGORIES].map((c) => {
           const on = c === category;
           return (

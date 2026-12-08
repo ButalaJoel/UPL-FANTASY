@@ -12,6 +12,7 @@ describe('news helpers', () => {
   });
   it('makes slugs and reading times', () => {
     expect(slugify('Okéllo wins Player of the Week! 🌟')).toBe('okello-wins-player-of-the-week');
+    expect(slugify('Villa end NEC’s run')).toBe('villa-end-necs-run');
     expect(readingMinutes('word '.repeat(450))).toBe(2);
   });
   it('accepts only uploaded or https pictures', () => {

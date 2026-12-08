@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 /** Sections of the news feed. The first ones mirror the Premier League app's regular features. */
-export const NEWS_CATEGORIES = ['News', 'Player of the Week', 'Team of the Week', 'Match Report', 'Preview', 'Transfers', 'Fantasy Tips', 'Interview', 'Club News'] as const;
+export const NEWS_CATEGORIES = ['News', 'Player of the Week', 'Team of the Week', 'Match Report', 'Preview', 'Transfers', 'Fantasy Tips', 'Interview', 'Club News', 'FUFA'] as const;
 export type NewsCategory = (typeof NEWS_CATEGORIES)[number];
 
 /** A picture URL: either one uploaded to this server (/api/news/images/...) or a full https link. */
@@ -22,6 +22,8 @@ export const newsArticleSchema = z.object({
   storyLabel: z.string().trim().max(40).optional().nullable(),
   /** Pinned to the big slot at the top of the feed. */
   featured: z.boolean().default(false),
+  /** Clubs the article is about. */
+  clubIds: z.array(z.string().max(40)).max(18).default([]),
 });
 export type NewsArticleInput = z.infer<typeof newsArticleSchema>;
 
@@ -61,7 +63,8 @@ export const slugify = (s: string) =>
   s
     .toLowerCase()
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['\u2018\u2019]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 80) || 'article';

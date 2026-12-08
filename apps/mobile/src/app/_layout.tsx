@@ -91,6 +91,7 @@ export default function RootLayout() {
           <Stack.Screen name="cup/[id]" options={{ title: 'Cup' }} />
           <Stack.Screen name="team/[id]" options={{ title: 'Team' }} />
           <Stack.Screen name="notifications" options={{ title: 'Notifications' }} />
+          <Stack.Screen name="news/[slug]" options={{ title: 'News' }} />
           <Stack.Screen name="history" options={{ title: 'Season history' }} />
         </Stack>
         <LiveBanner />

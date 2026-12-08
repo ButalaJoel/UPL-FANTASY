@@ -1,9 +1,11 @@
+import { useNewsFeed, useNewsStories } from '@kiwanja/client';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Radio, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Avatar, ClubCrest } from '../../components/brand';
 import { FixtureRow } from '../../components/FixtureRow';
 import { DataNotice } from '../../components/layouts';
+import { NewsTile, StoryCarousel } from '../../components/news';
 import { Countdown, Empty, Loading, Stat } from '../../components/ui';
 import { useAuth } from '../../hooks/auth';
 import { useGameweeks, useMeta, type Fixture, type Player } from '../../hooks/data';
@@ -27,11 +29,16 @@ export function HomePage() {
   const board = useQuery({ queryKey: ['leagues', 'overall', 'top'], queryFn: () => api<Standings>('/leagues/overall?limit=5') });
   const mine = useQuery({ queryKey: ['fantasy', 'me'], queryFn: () => api<{ team: { id: string; name: string; totalPoints: number } | null; rank: number; live: { score: { net: number; confirmed: number } | null } | null }>('/fantasy/me'), enabled: !!user });
   const leaders = useQuery({ queryKey: ['stats', 'leaders'], queryFn: () => api<{ points: (Player & { stats: { totalPoints: number } })[] }>('/stats/leaders') });
+  const stories = useNewsStories();
+  const news = useNewsFeed(undefined, 6);
+  const latest = news.data?.pages[0]?.items ?? [];
   const gwInfo = gws.data?.find((g) => g.id === current?.id);
   const liveFixtures = fixtures.data?.filter((f) => isLive(f.status)) ?? [];
 
   return (
     <div className="space-y-6">
+      <StoryCarousel stories={stories.data} />
+
       <section className="pitch-bg relative overflow-hidden rounded-3xl p-5 text-white shadow-card md:p-8">
         <div className="relative z-10 grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-end">
           <div>
@@ -61,6 +68,22 @@ export function HomePage() {
       </section>
 
       <DataNotice />
+
+      {latest.length > 0 && (
+        <section>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="font-display text-xl font-bold">Latest news</h2>
+            <Link to="/news" className="text-sm font-semibold text-pitch">
+              All news
+            </Link>
+          </div>
+          <div className="scrollbar-none -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
+            {latest.map((a) => (
+              <NewsTile key={a.id} a={a} className="w-[62vw] max-w-[240px] shrink-0 snap-start" />
+            ))}
+          </div>
+        </section>
+      )}
 
       {mine.data?.team && (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

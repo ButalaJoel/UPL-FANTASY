@@ -1,10 +1,11 @@
-import { colors, dateTime, isLive, price, useAuth, useFixtures, useGameweeks, useLeaders, useMeta, useMyTeam, useOverall } from '@kiwanja/client';
+import { colors, dateTime, isLive, price, useAuth, useNewsFeed, useNewsStories, useFixtures, useGameweeks, useLeaders, useMeta, useMyTeam, useOverall } from '@kiwanja/client';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar, ClubCrest, Logo } from '@/components/brand';
 import { Countdown } from '@/components/Countdown';
 import { FixtureRow } from '@/components/FixtureRow';
+import { NewsTile, StoryCarousel } from '@/components/News';
 import { Button, Card, Empty, Ionicons, Loading, Notice, Screen, SectionTitle, Stat, StatGrid, type } from '@/components/ui';
 
 export default function Home() {
@@ -18,6 +19,9 @@ export default function Home() {
   const mine = useMyTeam(!!user);
   const board = useOverall(5);
   const leaders = useLeaders();
+  const stories = useNewsStories();
+  const news = useNewsFeed(undefined, 6);
+  const latest = news.data?.pages[0]?.items ?? [];
   const gwInfo = gws.data?.find((g) => g.id === current?.id);
   const live = fixtures.data?.some((f) => isLive(f.status));
   const refreshing = meta.isRefetching || fixtures.isRefetching;
@@ -25,6 +29,8 @@ export default function Home() {
     meta.refetch();
     fixtures.refetch();
     board.refetch();
+    stories.refetch();
+    news.refetch();
     if (user) mine.refetch();
   };
 
@@ -49,6 +55,27 @@ export default function Home() {
           <Button variant="gold" title="Pick your squad" icon="arrow-forward" onPress={() => router.push('/create-team')} />
         ) : null}
       </View>
+
+      {stories.data?.length ? (
+        <View style={{ marginTop: -4 }}>
+          <StoryCarousel stories={stories.data} />
+        </View>
+      ) : null}
+
+      {latest.length ? (
+        <View style={{ gap: 8 }}>
+          <View style={{ paddingHorizontal: 16 }}>
+            <SectionTitle action="All news" onAction={() => router.push('/news')}>
+              Latest news
+            </SectionTitle>
+          </View>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: 16 }}>
+            {latest.map((a) => (
+              <NewsTile key={a.id} a={a} width={200} />
+            ))}
+          </ScrollView>
+        </View>
+      ) : null}
 
       <View style={{ paddingHorizontal: 16, gap: 16 }}>
         <Notice>All clubs, players and matches in this prototype are fictional sample data.</Notice>

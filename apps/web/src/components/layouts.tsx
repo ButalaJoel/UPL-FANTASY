@@ -13,6 +13,7 @@ import {
   ListChecks,
   LogOut,
   Menu,
+  Newspaper,
   Radio,
   Settings,
   Shield,
@@ -32,6 +33,7 @@ import { Avatar, Logo } from './brand';
 
 const PUBLIC_NAV = [
   { to: '/', label: 'Home', icon: Home, end: true },
+  { to: '/news', label: 'News', icon: Newspaper },
   { to: '/my-team', label: 'My Team', icon: ShirtIcon },
   { to: '/players', label: 'Players', icon: Users },
   { to: '/fixtures', label: 'Fixtures', icon: CalendarDays },
@@ -121,9 +123,9 @@ export function PublicLayout() {
         {BRAND.name}: {BRAND.disclaimer}
       </footer>
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 backdrop-blur md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <div className="grid grid-cols-6">
+        <div className="grid grid-cols-7">
           {PUBLIC_NAV.filter((n) => n.to !== '/stats').map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => clsx('flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold', isActive ? 'text-pitch' : 'text-ink/50')}>
+            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => clsx('flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold tracking-tight', isActive ? 'text-pitch' : 'text-ink/50')}>
               <n.icon className="h-5 w-5" />
               {n.label}
             </NavLink>
@@ -143,6 +145,7 @@ const OPS_NAV: { to: string; label: string; icon: typeof Home; end?: boolean; pe
   { to: '/ops/players', label: 'Players', icon: Users },
   { to: '/ops/statistics', label: 'Statistics', icon: BarChart3 },
   { to: '/ops/fantasy', label: 'Fantasy Management', icon: Wand2, perm: 'fantasy.manage' },
+  { to: '/ops/news', label: 'News', icon: Newspaper, perm: 'news.manage' },
   { to: '/ops/users', label: 'Users', icon: ListChecks, perm: 'users.manage' },
   { to: '/ops/settings', label: 'Settings', icon: Settings, perm: 'audit.view' },
 ];

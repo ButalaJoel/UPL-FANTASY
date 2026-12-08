@@ -20,6 +20,7 @@ export const PERMISSIONS = [
   'fantasy.manage', // gameweeks, scoring rules, game rules, leagues, cups, prices
   'users.manage', // users and roles
   'settings.manage', // data sources, event types, app settings
+  'news.manage', // write, publish and delete news articles and stories
   'audit.view',
   'data.export',
 ] as const;
@@ -28,7 +29,7 @@ export type Permission = (typeof PERMISSIONS)[number];
 const ALL = [...PERMISSIONS];
 export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
   SUPER_ADMIN: ALL,
-  COMPETITION_ADMIN: ['ops.access', 'events.log', 'events.verify', 'events.resolve', 'matches.control', 'matches.publish', 'football.manage', 'fantasy.manage', 'audit.view', 'data.export'],
+  COMPETITION_ADMIN: ['ops.access', 'events.log', 'events.verify', 'events.resolve', 'matches.control', 'matches.publish', 'football.manage', 'fantasy.manage', 'news.manage', 'audit.view', 'data.export'],
   MATCH_SUPERVISOR: ['ops.access', 'events.log', 'events.verify', 'events.resolve', 'matches.control', 'matches.publish', 'audit.view', 'data.export'],
   MATCH_ANALYST: ['ops.access', 'events.log', 'events.verify', 'matches.control'],
   FANTASY_USER: [],

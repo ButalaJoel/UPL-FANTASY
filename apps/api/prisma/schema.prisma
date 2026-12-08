@@ -26,6 +26,11 @@ enum Role {
   FANTASY_USER
 }
 
+enum NewsStatus {
+  DRAFT
+  PUBLISHED
+}
+
 enum Position {
   GK
   DEF
@@ -162,6 +167,8 @@ model User {
   notifications  Notification[]
   auditLogs      AuditLog[]
   leaguesOwned   FantasyLeague[]
+  newsArticles   NewsArticle[]
+  newsImages     NewsImage[]
   syncLogs       SyncLog[]
 
   @@map("users")
@@ -863,4 +870,45 @@ model CupFixture {
 
   @@unique([cupId, round, slot])
   @@map("cup_fixtures")
+}
+
+// ---------- news ----------
+
+/// News articles and stories, written and published by admins in Data Ops (/ops/news).
+model NewsArticle {
+  id            String     @id @default(cuid())
+  slug          String     @unique
+  title         String
+  summary       String?
+  /// Plain text: blank line = new paragraph, "## " = heading, "![caption](url)" = picture.
+  body          String     @default("")
+  category      String     @default("News")
+  coverImageUrl String?
+  /// Shown as a circle in the story carousel at the top of the feed.
+  isStory       Boolean    @default(false)
+  storyLabel    String?
+  featured      Boolean    @default(false)
+  status        NewsStatus @default(DRAFT)
+  publishedAt   DateTime?
+  authorId      String?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  author        User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
+  @@map("news_articles")
+}
+
+/// Pictures uploaded for news. Kept in the database because the free web server's disk is wiped
+/// on every deploy. The admin screen shrinks pictures before upload, so each is small.
+model NewsImage {
+  id           String   @id @default(cuid())
+  mimeType     String
+  data         Bytes
+  bytes        Int
+  uploadedById String?
+  createdAt    DateTime @default(now())
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@map("news_images")
 }

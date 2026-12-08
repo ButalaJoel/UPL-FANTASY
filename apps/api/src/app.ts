@@ -12,10 +12,12 @@ import { authRouter } from './routes/auth.js';
 import { fantasyRouter } from './routes/fantasy.js';
 import { ingestRouter } from './routes/ingest.js';
 import { leaguesRouter } from './routes/leagues.js';
+import { newsRouter } from './routes/news.js';
 import { notificationsRouter } from './routes/notifications.js';
 import { fantasyAdminRouter } from './routes/ops/fantasyAdmin.js';
 import { footballRouter } from './routes/ops/football.js';
 import { matchesRouter } from './routes/ops/matches.js';
+import { newsAdminRouter } from './routes/ops/news.js';
 import { systemRouter } from './routes/ops/system.js';
 import { publicRouter } from './routes/public.js';
 
@@ -26,7 +28,8 @@ export function createApp() {
   if (config.isProd) app.set('trust proxy', 1);
   app.use(helmet());
   app.use(cors({ origin: config.webOrigin, credentials: true }));
-  app.use(express.json({ limit: '2mb' }));
+  // 3 MB leaves room for a news picture sent as a data URL (pictures themselves are capped at 1.5 MB).
+  app.use(express.json({ limit: '3mb' }));
 
   // Used by the mobile app's connection test and by deploy checks. Never throws: a missing
   // database is reported as 503 instead of crashing the server.
@@ -46,10 +49,12 @@ export function createApp() {
   app.use('/api/fantasy', fantasyRouter);
   app.use('/api/leagues', leaguesRouter);
   app.use('/api/notifications', notificationsRouter);
+  app.use('/api/news', newsRouter);
   // Data operations platform (role-restricted)
   app.use('/api/ops/football', footballRouter);
   app.use('/api/ops/matches', matchesRouter);
   app.use('/api/ops/fantasy', fantasyAdminRouter);
+  app.use('/api/ops/news', newsAdminRouter);
   app.use('/api/ops', systemRouter);
 
   app.use('/api', (_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'No such endpoint' } }));

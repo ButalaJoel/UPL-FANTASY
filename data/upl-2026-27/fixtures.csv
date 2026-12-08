@@ -101,37 +101,38 @@ date,kickoff_eat,home,away,home_goals,away_goals,status,venue,source
 2026-11-26,16:00,KCCA FC,BUL FC,0,0,played,,thefishy
 2026-11-26,19:00,URA FC,Kigezi Homeboyz FC,2,0,played,,thefishy
 2026-11-28,16:00,Kitara FC,Ntugasaze FC,2,1,played,,thefishy
-2026-12-01,16:00,BUL FC,Kigezi Homeboyz FC,,,scheduled,"FUFA Technical Centre, Njeru",thefishy+championsport-ug
-2026-12-01,16:00,Kitara FC,Maroons FC,,,scheduled,"Rwamwanja Stadium, Kamwenge",thefishy+championsport-ug
-2026-12-01,16:00,Lugazi FC,URA FC,,,scheduled,"Lugazi FC Stadium, Najjembe",thefishy+championsport-ug
-2026-12-01,16:00,UPDF FC,Vipers SC,,,scheduled,"Hamz Stadium, Nakivubo",thefishy+championsport-ug
-2026-12-02,16:00,Kataka FC,Mbarara City FC,,,scheduled,"BCS Sports Complex, Bukedea",thefishy+championsport-ug
-2026-12-02,16:00,NEC FC,Police FC,,,scheduled,"MTN Omondi Stadium, Lugogo",thefishy+championsport-ug
-2026-12-02,16:00,Ntugasaze FC,SC Villa,,,scheduled,"Kira Police Arena, Kamwokya",thefishy+championsport-ug
-2026-12-03,16:00,KCCA FC,Blacks Power FC,,,scheduled,,thefishy
-2026-12-03,19:00,Entebbe UPPC FC,Express FC,,,scheduled,,thefishy
-2026-12-04,16:00,Kitara FC,BUL FC,,,scheduled,,thefishy
-2026-12-04,16:00,Maroons FC,Kigezi Homeboyz FC,,,scheduled,,thefishy
+2026-12-01,16:00,BUL FC,Kigezi Homeboyz FC,3,2,played,"FUFA Technical Centre, Njeru",thefishy+championsport-ug+upl.co.ug
+2026-12-01,16:00,Kitara FC,Maroons FC,4,1,played,"Rwamwanja Stadium, Kamwenge",thefishy+championsport-ug+upl.co.ug
+2026-12-01,16:00,Lugazi FC,URA FC,1,1,played,"Lugazi FC Stadium, Najjembe",thefishy+championsport-ug+upl.co.ug
+2026-12-01,16:00,UPDF FC,Vipers SC,0,1,played,"Hamz Stadium, Nakivubo",thefishy+championsport-ug+upl.co.ug
+2026-12-02,16:00,Kataka FC,Mbarara City FC,2,0,played,"BCS Sports Complex, Bukedea",thefishy+championsport-ug+upl.co.ug
+2026-12-02,16:00,NEC FC,Police FC,1,0,played,"MTN Omondi Stadium, Lugogo",thefishy+championsport-ug+upl.co.ug
+2026-12-02,16:00,Ntugasaze FC,SC Villa,1,2,played,"Kira Police Arena, Kamwokya",thefishy+championsport-ug+upl.co.ug
+2026-12-03,16:00,KCCA FC,Blacks Power FC,5,1,played,,thefishy+upl.co.ug
+2026-12-03,19:00,Entebbe UPPC FC,Express FC,0,1,played,,thefishy+upl.co.ug
+2026-12-04,16:00,Kitara FC,BUL FC,0,1,played,,thefishy+upl.co.ug
+2026-12-04,16:00,Maroons FC,Kigezi Homeboyz FC,0,0,played,,thefishy+upl.co.ug
+2026-12-07,16:00,Kitara FC,Mbarara City FC,1,1,played,,upl.co.ug
 2026-12-08,16:00,Kigezi Homeboyz FC,Ntugasaze FC,,,scheduled,,thefishy
 2026-12-08,16:00,SC Villa,NEC FC,,,scheduled,,thefishy
+2026-12-09,16:00,Mbarara City FC,Express FC,,,scheduled,,upl.co.ug
 2026-12-09,16:00,Police FC,Maroons FC,,,scheduled,,thefishy
-2026-12-09,16:00,URA FC,BUL FC,,,scheduled,,thefishy
+2026-12-09,20:00,URA FC,BUL FC,,,scheduled,,upl.co.ug
 2026-12-10,16:00,Blacks Power FC,Kataka FC,,,scheduled,,thefishy
-2026-12-10,16:00,Entebbe UPPC FC,Kitara FC,,,scheduled,,thefishy
 2026-12-10,16:00,Lugazi FC,UPDF FC,,,scheduled,,thefishy
-2026-12-10,16:00,Mbarara City FC,Express FC,,,scheduled,,thefishy
 2026-12-10,20:00,Vipers SC,KCCA FC,,,scheduled,,thefishy
+2026-12-11,20:00,Entebbe UPPC FC,Kitara FC,,,scheduled,,upl.co.ug
 2026-12-13,16:00,Blacks Power FC,Lugazi FC,,,scheduled,,thefishy
 2026-12-13,16:00,Maroons FC,Mbarara City FC,,,scheduled,,thefishy
+2026-12-14,16:00,KCCA FC,Entebbe UPPC FC,,,scheduled,,upl.co.ug
 2026-12-14,16:00,Kataka FC,Ntugasaze FC,,,scheduled,,thefishy
 2026-12-14,16:00,Police FC,BUL FC,,,scheduled,,thefishy
-2026-12-14,20:00,KCCA FC,Entebbe UPPC FC,,,scheduled,,thefishy
+2026-12-15,16:00,Kitara FC,NEC FC,,,scheduled,,upl.co.ug
 2026-12-15,17:00,UPDF FC,Kigezi Homeboyz FC,,,scheduled,,thefishy
 2026-12-15,20:00,Express FC,URA FC,,,scheduled,,thefishy
-2026-12-16,16:00,Kitara FC,NEC FC,,,scheduled,,thefishy
 2026-12-16,20:00,Vipers SC,SC Villa,,,scheduled,,thefishy
 2026-12-17,16:00,BUL FC,Maroons FC,,,scheduled,,thefishy
-2026-12-17,17:00,Ntugasaze FC,Lugazi FC,,,scheduled,,thefishy
+2026-12-17,16:00,Ntugasaze FC,Lugazi FC,,,scheduled,,upl.co.ug
 2026-12-18,16:00,Express FC,Police FC,,,scheduled,,thefishy
 2026-12-18,16:00,Kataka FC,Kigezi Homeboyz FC,,,scheduled,,thefishy
 2026-12-18,16:00,NEC FC,Entebbe UPPC FC,,,scheduled,,thefishy

@@ -199,7 +199,9 @@ async function main() {
   const openFixtures = await prisma.fixture.findMany({ where: { gameweekId: gameweeks[firstOpen].id } });
   await prisma.analystAssignment.createMany({ data: openFixtures.flatMap((f) => [{ fixtureId: f.id, userId: analystA.id, role: 'PRIMARY' as const }, { fixtureId: f.id, userId: analystB.id, role: 'VERIFIER' as const }]) });
 
-  if (gameweeks.length > firstOpen + 1) await createCup({ name: 'UPL Fantasy Knockout Cup', startGameweek: startGw + 1, maxEntrants: 16, method: 'SEEDED' });
+  // Only when enough published gameweeks are left for every cup round.
+  if (gameweeks.length > firstOpen + 1)
+    await createCup({ name: 'UPL Fantasy Knockout Cup', startGameweek: startGw + 1, maxEntrants: 16, method: 'SEEDED' }).catch((e) => console.log(`  No cup yet: ${e.message}`));
 
   console.log(SAMPLE ? '\nSeed complete. All data is fictional (origin SAMPLE).' : `\nUPL season loaded. Fantasy starts at ${gameweeks[firstOpen].name}.`);
   console.log(`Sign in with any of these (password: ${process.env.DEMO_PASSWORD ? 'the DEMO_PASSWORD you set' : DEMO_PASSWORD}):`);

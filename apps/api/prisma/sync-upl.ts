@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Position } from '@kiwanja/core';
+import { startingPrices, type Position, type SeasonStats } from '@kiwanja/core';
 import { PrismaClient } from '@prisma/client';
 import { parseCsv } from './upl.js';
 
@@ -30,6 +30,12 @@ const eatToUtc = (date: string, time: string) => {
   return new Date(Date.UTC(y, m - 1, d, hh - 3, mm || 0));
 };
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
+/** Season totals from the official site, when players.csv has them (blank = not on the official list). */
+const statsOf = (r: Record<string, string>) => {
+  if (r.appearances === undefined || r.appearances === '') return null;
+  const n = (k: string) => Number(r[k] || 0);
+  return { goals: n('goals'), assists: n('assists'), yellowCards: n('yellow_cards'), redCards: n('red_cards'), appearances: n('appearances'), winPct: n('win_pct'), drawPct: n('draw_pct'), lossPct: n('loss_pct'), ownGoals: n('own_goals'), url: r.upl_url || null };
+};
 
 const prisma = new PrismaClient();
 
@@ -76,11 +82,14 @@ async function main() {
       const firstName = r.first_name ?? '';
       const lastName = r.last_name;
       const same = real.find((p) => norm(`${p.firstName} ${p.lastName}`) === norm(`${firstName} ${lastName}`));
+      const seasonStats = statsOf(r);
       if (same) {
-        if (same.shirtNumber !== shirtNumber || same.position !== position) {
+        const statsChanged = seasonStats && JSON.stringify(same.seasonStats) !== JSON.stringify(seasonStats);
+        if (same.shirtNumber !== shirtNumber || same.position !== position || statsChanged) {
           // Position only changes while nobody holds the player, so squads stay valid.
-          const held = await prisma.fantasySquadPlayer.count({ where: { playerId: same.id } });
-          await prisma.player.update({ where: { id: same.id }, data: { shirtNumber, ...(held ? {} : { position }) } });
+          const held = same.position !== position ? await prisma.fantasySquadPlayer.count({ where: { playerId: same.id } }) : 0;
+          if (held) console.log(`sync-upl: ${firstName} ${lastName} stays ${same.position} (in a fantasy team), the official list says ${position}`);
+          await prisma.player.update({ where: { id: same.id }, data: { shirtNumber, ...(held ? {} : { position }), ...(statsChanged ? { seasonStats } : {}) } });
           updated++;
         }
         continue;
@@ -90,7 +99,7 @@ async function main() {
         const [ph] = placeholders.splice(i, 1);
         await prisma.player.update({
           where: { id: ph.id },
-          data: { firstName, lastName, shirtNumber, nationality: r.nationality || null, origin: 'IMPORTED', sourceId: source?.id ?? ph.sourceId, status: 'AVAILABLE', statusNote: null, active: true },
+          data: { firstName, lastName, shirtNumber, nationality: r.nationality || null, origin: 'IMPORTED', sourceId: source?.id ?? ph.sourceId, status: 'AVAILABLE', statusNote: null, active: true, ...(seasonStats ? { seasonStats } : {}) },
         });
         real.push({ ...ph, firstName, lastName });
         renamed++;
@@ -99,7 +108,7 @@ async function main() {
       const [lo, hi] = PRICE_RANGE[position];
       const price = r.price ? Math.round(Number(r.price) * 10) : Math.round((lo + (hi - lo) * 0.25) / 5) * 5;
       const p = await prisma.player.create({
-        data: { firstName, lastName, clubId, position, shirtNumber, price, nationality: r.nationality || null, origin: 'IMPORTED', sourceId: source?.id ?? null },
+        data: { firstName, lastName, clubId, position, shirtNumber, price, nationality: r.nationality || null, origin: 'IMPORTED', sourceId: source?.id ?? null, ...(seasonStats ? { seasonStats } : {}) },
       });
       real.push(p);
       created++;
@@ -187,6 +196,40 @@ async function main() {
     }
   }
   console.log(`sync-upl: fixtures: ${results} results stored, ${moved} kick-off times corrected, ${added} matches added`);
+
+  // Starting prices, once (FPL style, from this season's official stats). Later changes come from
+  // transfers and from admins in Data Ops, so this never runs again unless the setting is deleted.
+  const PRICING_KEY = 'upl.startingPrices.2026-27';
+  if (!(await prisma.appSetting.findUnique({ where: { key: PRICING_KEY } }))) {
+    const published = await prisma.fixture.findMany({ where: { seasonId: season.id, status: 'PUBLISHED' } });
+    const club = new Map<string, { m: number; cs: number; w: number }>();
+    for (const f of published) {
+      for (const [id, gf, ga] of [[f.homeClubId, f.homeScore, f.awayScore], [f.awayClubId, f.awayScore, f.homeScore]] as const) {
+        const c = club.get(id) ?? { m: 0, cs: 0, w: 0 };
+        c.m++;
+        if (ga === 0) c.cs++;
+        if (gf > ga) c.w++;
+        club.set(id, c);
+      }
+    }
+    const all = await prisma.player.findMany({ where: { active: true, origin: 'IMPORTED' } });
+    const prices = startingPrices(
+      all.map((p) => {
+        const c = club.get(p.clubId) ?? { m: 0, cs: 0, w: 0 };
+        return { id: p.id, position: p.position as Position, stats: (p.seasonStats as SeasonStats | null) ?? null, clubMatches: c.m, clubCleanSheetRate: c.m ? c.cs / c.m : 0.25, clubWinRate: c.m ? c.w / c.m : 0.33 };
+      }),
+    );
+    let changed = 0;
+    for (const p of all) {
+      const price = prices.get(p.id);
+      if (price == null || price === p.price) continue;
+      await prisma.player.update({ where: { id: p.id }, data: { price } });
+      await prisma.playerPriceChange.create({ data: { playerId: p.id, oldPrice: p.price, newPrice: price, reason: 'Starting price from 2026/27 season stats' } });
+      changed++;
+    }
+    await prisma.appSetting.create({ data: { key: PRICING_KEY, value: { at: new Date().toISOString(), players: all.length, changed } } });
+    console.log(`sync-upl: starting prices set for ${all.length} players (${changed} changed)`);
+  }
 
   // 3. Gameweeks ---------------------------------------------------------------------------
   const { startGameweek, maybeFinishGameweek } = await import('../src/services/gameweeks.js');

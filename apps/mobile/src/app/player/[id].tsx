@@ -1,5 +1,6 @@
 import { colors, date, dateTime, price, usePlayer } from '@kiwanja/client';
-import { POSITION_LABELS } from '@kiwanja/core';
+import { PLAYER_STATUS_LABEL, POSITION_LABELS } from '@kiwanja/core';
+import { AvailabilityBanner } from '@/components/Availability';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ClubCrest, Shirt } from '@/components/brand';
@@ -30,10 +31,10 @@ export default function PlayerScreen() {
           <Row style={{ flexWrap: 'wrap' }}>
             <Chip label={POSITION_LABELS[p.position]} color="rgba(255,255,255,.18)" textColor={colors.white} />
             <Chip label={price(p.price)} color={colors.gold} />
-            <Chip label={p.status.toLowerCase()} color={p.status === 'AVAILABLE' ? colors.pitch : colors.clay} textColor={colors.white} />
+            <Chip label={PLAYER_STATUS_LABEL[p.status as keyof typeof PLAYER_STATUS_LABEL] ?? p.status} color={p.status === 'AVAILABLE' ? colors.pitch : colors.clay} textColor={colors.white} />
             <OriginChip origin={p.origin} />
           </Row>
-          {p.statusNote ? <Text style={styles.heroSub}>{p.statusNote}</Text> : null}
+          <AvailabilityBanner player={p} />
         </View>
       </View>
       <StatGrid>
@@ -46,6 +47,18 @@ export default function PlayerScreen() {
         <Stat label="Saves" value={s.saves} />
         <Stat label="Cards" value={`${s.yellowCards}🟨 ${s.redCards}🟥`} />
       </StatGrid>
+      {p.seasonStats ? (
+        <Card>
+          <SectionTitle>This season on the official UPL site</SectionTitle>
+          <Text style={type.small}>All 2026/27 matches, including those before we started tracking.</Text>
+          <StatGrid>
+            <Stat label="Appearances" value={p.seasonStats.appearances} />
+            <Stat label="Goals / assists" value={`${p.seasonStats.goals} / ${p.seasonStats.assists}`} />
+            <Stat label="Cards" value={`${p.seasonStats.yellowCards}🟨 ${p.seasonStats.redCards}🟥`} />
+            <Stat label="Won" value={`${Math.round(p.seasonStats.winPct ?? 0)}%`} hint="of matches played" />
+          </StatGrid>
+        </Card>
+      ) : null}
       <Card>
         <SectionTitle>Match history</SectionTitle>
         {data.history.length === 0 && <Text style={type.small}>No appearances yet.</Text>}

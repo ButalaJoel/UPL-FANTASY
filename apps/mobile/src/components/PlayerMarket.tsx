@@ -2,6 +2,8 @@ import { colors, price, searchPlayers, useClubs, usePlayers, type Player, type P
 import { router } from 'expo-router';
 import { useMemo, useState, type ReactNode } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { availabilityText } from '@kiwanja/core';
+import { AvailabilityFlag } from './Availability';
 import { ClubCrest } from './brand';
 import { Chip, Ionicons, Loading } from './ui';
 
@@ -86,8 +88,13 @@ export function PlayerMarket({ action, lockedPosition, header }: { action?: (p: 
               <Text style={styles.meta}>
                 {p.position} · {p.club.shortName} · form {p.stats?.form ?? 0}
               </Text>
-              {p.status !== 'AVAILABLE' && <Chip label={p.status.toLowerCase()} color={colors.clayLight} textColor={colors.clay} />}
+              <AvailabilityFlag player={p} />
             </View>
+            {availabilityText(p) ? (
+              <Text style={[styles.meta, { color: colors.clay }]} numberOfLines={1}>
+                {availabilityText(p)}
+              </Text>
+            ) : null}
           </Pressable>
           <View style={{ alignItems: 'flex-end' }}>
             <Text style={styles.price}>{price(p.price)}</Text>

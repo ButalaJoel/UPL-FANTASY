@@ -54,6 +54,11 @@ export interface Player {
   shirtNumber: number | null;
   status: string;
   statusNote?: string | null;
+  chanceOfPlaying?: number | null;
+  expectedReturn?: string | null;
+  suspensionMatches?: number;
+  /** This season's totals from the official UPL site, before we tracked matches ourselves. */
+  seasonStats?: { goals: number; assists: number; yellowCards: number; redCards: number; appearances: number; winPct?: number; drawPct?: number; lossPct?: number; ownGoals?: number; url?: string | null } | null;
   origin: string;
   club: Club;
   stats?: PlayerStats;

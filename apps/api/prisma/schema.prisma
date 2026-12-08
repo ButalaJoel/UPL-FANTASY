@@ -61,6 +61,7 @@ enum PlayerStatus {
   AVAILABLE
   DOUBTFUL
   INJURED
+  ILL
   SUSPENDED
   UNAVAILABLE
 }
@@ -320,6 +321,16 @@ model Player {
   price       Int
   status      PlayerStatus @default(AVAILABLE)
   statusNote  String?
+  /// Chance of playing the next match, 0-100 (FPL style: 0, 25, 50, 75). Null = no doubt.
+  chanceOfPlaying Int?
+  /// When the player is expected back (injury, illness, suspension).
+  expectedReturn  DateTime?
+  /// Matches left to serve on a suspension. Counts down as the club's matches are published.
+  suspensionMatches Int @default(0)
+  statusUpdatedAt DateTime?
+  /// This season's totals from the official UPL site before we tracked matches ourselves:
+  /// { goals, assists, yellowCards, redCards, appearances, winPct, drawPct, lossPct, ownGoals, url }.
+  seasonStats Json?
   nationality String?
   origin      RecordOrigin @default(MANUAL)
   sourceId    String?

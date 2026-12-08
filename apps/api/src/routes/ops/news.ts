@@ -7,6 +7,7 @@ import { requirePermission } from '../../lib/auth.js';
 import { ah, badRequest, notFound, parse } from '../../lib/http.js';
 import { currentSeason } from '../../lib/settings.js';
 import { authorSelect, toSummary, uniqueSlug } from '../../services/news.js';
+import { dismissSourceUrl, getImportSettings, NEWS_SOURCES, runNewsImport, saveImportSettings } from '../../services/newsImport.js';
 
 /** Writing and publishing news in Data Ops. */
 export const newsAdminRouter = Router();
@@ -26,6 +27,35 @@ newsAdminRouter.post(
     if (data.length > MAX_IMAGE_BYTES) throw badRequest('That picture is too big. Use one under 1.5 MB.');
     const img = await prisma.newsImage.create({ data: { mimeType: m[1], data, bytes: data.length, uploadedById: req.user!.id } });
     res.status(201).json({ id: img.id, url: `/api/news/images/${img.id}`, bytes: img.bytes });
+  }),
+);
+
+/** Automatic import from upl.co.ug and fufa.co.ug: settings, last result and sources. */
+newsAdminRouter.get(
+  '/import',
+  ah(async (_req, res) => {
+    const { dismissed, ...s } = await getImportSettings();
+    res.json({ ...s, dismissedCount: dismissed.length, available: NEWS_SOURCES.map(({ key, name, site }) => ({ key, name, site })) });
+  }),
+);
+
+newsAdminRouter.put(
+  '/import',
+  ah(async (req, res) => {
+    const body = parse(z.object({ enabled: z.boolean(), autoPublish: z.boolean(), sources: z.object({ upl: z.boolean(), fufa: z.boolean() }) }), req.body);
+    const { dismissed, ...s } = await saveImportSettings(body, req.user!.id);
+    await audit(req.user!.id, 'news.import.settings', 'app_setting', 'newsImport', body);
+    res.json({ ...s, dismissedCount: dismissed.length, available: NEWS_SOURCES.map(({ key, name, site }) => ({ key, name, site })) });
+  }),
+);
+
+/** Check the websites now instead of waiting for the next automatic run. */
+newsAdminRouter.post(
+  '/import/run',
+  ah(async (req, res) => {
+    const results = await runNewsImport({ force: true });
+    await audit(req.user!.id, 'news.import.run', 'system', null, results);
+    res.json({ results });
   }),
 );
 
@@ -94,6 +124,8 @@ newsAdminRouter.delete(
   '/:id',
   ah(async (req, res) => {
     const a = await prisma.newsArticle.delete({ where: { id: req.params.id } });
+    // A deleted imported story stays deleted: the importer skips its link from now on.
+    if (a.sourceUrl) await dismissSourceUrl(a.sourceUrl);
     await audit(req.user!.id, 'news.delete', 'news_article', a.id, { title: a.title });
     res.json({ ok: true });
   }),

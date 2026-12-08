@@ -13,6 +13,10 @@ export interface NewsSummary {
   isStory: boolean;
   storyLabel: string | null;
   featured: boolean;
+  clubIds: string[];
+  /** Set when the story was imported from another website, e.g. "Uganda Premier League". */
+  sourceName: string | null;
+  sourceUrl: string | null;
   status: 'DRAFT' | 'PUBLISHED';
   publishedAt: string | null;
   updatedAt: string;
@@ -52,13 +56,24 @@ export const storyCaption = (a: Pick<NewsSummary, 'storyLabel' | 'title'>) => a.
 
 export const useNewsStories = () => useQuery({ queryKey: ['news', 'stories'], queryFn: () => api<NewsSummary[]>('/news/stories'), staleTime: 60_000 });
 
-export const useNewsFeed = (category?: string, limit = 20) =>
+/** Website name for a credit line, e.g. "upl.co.ug". */
+export const sourceSite = (url: string | null | undefined) => {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+};
+
+export const useNewsFeed = (category?: string, limit = 20, club?: string) =>
   useInfiniteQuery({
-    queryKey: ['news', 'feed', category ?? 'all', limit],
+    queryKey: ['news', 'feed', category ?? 'all', limit, club ?? null],
     initialPageParam: null as string | null,
     queryFn: ({ pageParam }) => {
       const q = new URLSearchParams({ limit: String(limit) });
       if (category) q.set('category', category);
+      if (club) q.set('club', club);
       if (pageParam) q.set('before', pageParam);
       return api<NewsFeed>(`/news?${q}`);
     },
@@ -74,6 +89,24 @@ export type NewsWrite = Partial<NewsArticleInput> & { title: string; publish?: b
 
 export const useOpsNews = () => useQuery({ queryKey: ['ops', 'news'], queryFn: () => api<NewsSummary[]>('/ops/news') });
 export const useOpsNewsArticle = (id: string | undefined) => useQuery({ queryKey: ['ops', 'news', id], queryFn: () => api<NewsArticle>(`/ops/news/${id}`), enabled: !!id });
+
+export interface NewsImportResult {
+  source: string;
+  ok: boolean;
+  via?: 'api' | 'rss';
+  found: number;
+  imported: number;
+  error?: string;
+}
+export interface NewsImportSettings {
+  enabled: boolean;
+  autoPublish: boolean;
+  sources: { upl: boolean; fufa: boolean };
+  lastRun: { at: string; results: NewsImportResult[] } | null;
+  dismissedCount: number;
+  available: { key: 'upl' | 'fufa'; name: string; site: string }[];
+}
+export const useNewsImport = () => useQuery({ queryKey: ['ops', 'news', 'import'], queryFn: () => api<NewsImportSettings>('/ops/news/import') });
 
 export function useNewsAdmin() {
   const qc = useQueryClient();
@@ -91,6 +124,11 @@ export function useNewsAdmin() {
       mutationFn: (b: { kind: 'TEAM_OF_THE_WEEK' | 'PLAYER_OF_THE_WEEK'; gameweek?: number }) => api<NewsArticle>('/ops/news/generate', { body: b }),
       onSuccess: refresh,
     }),
+    saveImport: useMutation({
+      mutationFn: (b: Pick<NewsImportSettings, 'enabled' | 'autoPublish' | 'sources'>) => api<NewsImportSettings>('/ops/news/import', { method: 'PUT', body: b }),
+      onSuccess: (data) => qc.setQueryData(['ops', 'news', 'import'], data),
+    }),
+    runImport: useMutation({ mutationFn: () => api<{ results: NewsImportResult[] }>('/ops/news/import/run', { body: {} }), onSuccess: refresh }),
     upload: useMutation({ mutationFn: (dataUrl: string) => api<{ id: string; url: string; bytes: number }>('/ops/news/images', { body: { dataUrl } }) }),
   };
 }

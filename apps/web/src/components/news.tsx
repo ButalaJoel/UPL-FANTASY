@@ -1,4 +1,4 @@
-import { isNewArticle, newsImageUrl, storyCaption, timeAgo, type NewsSummary } from '@kiwanja/client';
+import { isNewArticle, newsImageUrl, sourceSite, storyCaption, timeAgo, type NewsSummary } from '@kiwanja/client';
 import { parseNewsBody } from '@kiwanja/core';
 import clsx from 'clsx';
 import { ChevronLeft, ChevronRight, Newspaper, X } from 'lucide-react';
@@ -32,7 +32,10 @@ export function NewsTile({ a, className }: { a: NewsSummary; className?: string 
       </div>
       <NewBadge a={a} />
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 to-transparent p-3 pt-12">
-        <div className="text-[10px] font-bold uppercase tracking-wider text-gold">{a.category}</div>
+        <div className="text-[10px] font-bold uppercase tracking-wider text-gold">
+          {a.category}
+          {a.sourceUrl && <span className="text-white/60"> · {sourceSite(a.sourceUrl)}</span>}
+        </div>
         <div className="mt-0.5 line-clamp-3 font-display text-[15px] font-bold leading-snug text-white">{a.title}</div>
       </div>
     </Link>
@@ -50,7 +53,7 @@ export function NewsRow({ a }: { a: NewsSummary }) {
         <div className="text-[10px] font-bold uppercase tracking-wider text-pitch">{a.category}</div>
         <div className="line-clamp-2 font-display text-sm font-bold leading-snug group-hover:underline sm:text-base">{a.title}</div>
         <div className="mt-1 text-xs text-ink/50">
-          {timeAgo(a.publishedAt)} · {a.readingMinutes} min read
+          {timeAgo(a.publishedAt)} · {a.sourceUrl ? sourceSite(a.sourceUrl) : `${a.readingMinutes} min read`}
         </div>
       </div>
     </Link>
@@ -66,7 +69,10 @@ export function NewsHero({ a }: { a: NewsSummary }) {
       </div>
       <NewBadge a={a} />
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent p-5 pt-20 md:p-8">
-        <div className="text-xs font-bold uppercase tracking-wider text-gold">{a.category}</div>
+        <div className="text-xs font-bold uppercase tracking-wider text-gold">
+          {a.category}
+          {a.sourceUrl && <span className="text-white/60"> · {sourceSite(a.sourceUrl)}</span>}
+        </div>
         <h2 className="mt-1 max-w-3xl font-display text-2xl font-extrabold leading-tight text-white md:text-4xl">{a.title}</h2>
         {a.summary && <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-white/75 md:text-base">{a.summary}</p>}
       </div>

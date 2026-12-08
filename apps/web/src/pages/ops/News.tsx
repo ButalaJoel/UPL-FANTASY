@@ -1,9 +1,10 @@
-import { errorMessage, newsImageUrl, timeAgo, useNewsAdmin, useOpsNews, useOpsNewsArticle, type NewsArticle, type NewsSummary } from '@kiwanja/client';
+import { errorMessage, newsImageUrl, sourceSite, timeAgo, useClubs, useNewsAdmin, useNewsImport, useOpsNews, useOpsNewsArticle, type NewsArticle, type NewsSummary } from '@kiwanja/client';
 import { NEWS_CATEGORIES, type NewsCategory } from '@kiwanja/core';
 import clsx from 'clsx';
-import { ArrowLeft, Eye, Heading2, ImagePlus, Newspaper, Pin, Plus, Sparkles, Trash2, Upload } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, ExternalLink, Eye, Globe, Heading2, ImagePlus, Newspaper, Pin, Plus, RefreshCw, Sparkles, Trash2, Upload, XCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ClubCrest } from '../../components/brand';
 import { NewsBody, NewsCover, NewsTile } from '../../components/news';
 import { Empty, ErrorBox, Field, Loading, Modal, PageHeader, Spinner, Tabs } from '../../components/ui';
 
@@ -46,10 +47,13 @@ interface Draft {
   isStory: boolean;
   storyLabel: string;
   featured: boolean;
+  clubIds: string[];
+  sourceName?: string | null;
+  sourceUrl?: string | null;
   status?: 'DRAFT' | 'PUBLISHED';
   slug?: string;
 }
-const blank: Draft = { title: '', summary: '', body: '', category: 'News', coverImageUrl: '', isStory: false, storyLabel: '', featured: false };
+const blank: Draft = { title: '', summary: '', body: '', category: 'News', coverImageUrl: '', isStory: false, storyLabel: '', featured: false, clubIds: [] };
 const fromArticle = (a: NewsArticle): Draft => ({
   id: a.id,
   slug: a.slug,
@@ -62,6 +66,9 @@ const fromArticle = (a: NewsArticle): Draft => ({
   isStory: a.isStory,
   storyLabel: a.storyLabel ?? '',
   featured: a.featured,
+  clubIds: a.clubIds ?? [],
+  sourceName: a.sourceName,
+  sourceUrl: a.sourceUrl,
 });
 
 export function OpsNewsPage() {
@@ -93,6 +100,7 @@ function NewsList({ onOpen }: { onOpen: (id: string | 'new') => void }) {
           </>
         }
       />
+      <ImportPanel />
       <div className="card mb-4 flex flex-wrap items-end gap-3 p-4">
         <div className="min-w-[200px] flex-1">
           <div className="flex items-center gap-2 font-display font-bold">
@@ -157,6 +165,7 @@ function ArticleRow({ a, onOpen }: { a: NewsSummary; onOpen: () => void }) {
         <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-ink/50">
           <span className={clsx('chip', a.status === 'PUBLISHED' ? 'bg-pitch-50 text-pitch-700' : 'bg-gold-50 text-gold-600')}>{a.status === 'PUBLISHED' ? 'Published' : 'Draft'}</span>
           {a.isStory && <span className="chip bg-sky/10 text-sky">Story</span>}
+          {a.sourceUrl && <span className="chip bg-ink/5 text-ink/70">{sourceSite(a.sourceUrl)}</span>}
           {a.featured && <span className="chip bg-ink text-gold">Pinned</span>}
           <span>{a.category}</span>
           <span>· {a.status === 'PUBLISHED' ? `published ${timeAgo(a.publishedAt)}` : `edited ${timeAgo(a.updatedAt)}`}</span>
@@ -222,6 +231,7 @@ function Editor({ id, onDone, onOpen }: { id?: string; onDone: () => void; onOpe
         isStory: d.isStory,
         storyLabel: d.storyLabel || null,
         featured: d.featured,
+        clubIds: d.clubIds,
         publish,
       },
       {
@@ -245,6 +255,9 @@ function Editor({ id, onDone, onOpen }: { id?: string; onDone: () => void; onOpe
     isStory: d.isStory,
     storyLabel: d.storyLabel || null,
     featured: d.featured,
+    clubIds: d.clubIds,
+    sourceName: d.sourceName ?? null,
+    sourceUrl: d.sourceUrl ?? null,
     status: d.status ?? 'DRAFT',
     publishedAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
@@ -292,6 +305,15 @@ function Editor({ id, onDone, onOpen }: { id?: string; onDone: () => void; onOpe
       <ErrorBox error={save.error ?? upload.error} />
       <div className="mt-3 grid gap-5 lg:grid-cols-[1fr_300px]">
         <div className="card space-y-4 p-4 md:p-5">
+          {d.sourceUrl && (
+            <a href={d.sourceUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-xl bg-sky/10 px-3 py-2 text-sm text-sky">
+              <Globe className="h-4 w-4 shrink-0" />
+              <span className="min-w-0 flex-1">
+                Imported from <b>{d.sourceName}</b>. Fans see the headline, summary and picture with a link to the full story on {sourceSite(d.sourceUrl)}.
+              </span>
+              <ExternalLink className="h-4 w-4 shrink-0" />
+            </a>
+          )}
           <Field label="Headline">
             <input className="input font-display text-lg font-bold" maxLength={140} placeholder="e.g. Okello's hat-trick sinks Villa" value={d.title} onChange={(e) => set({ title: e.target.value })} />
           </Field>
@@ -368,6 +390,7 @@ function Editor({ id, onDone, onOpen }: { id?: string; onDone: () => void; onOpe
               </span>
             </label>
           </div>
+          <ClubPicker value={d.clubIds} onChange={(clubIds) => set({ clubIds })} />
           <div className="card p-4">
             <div className="label">Card preview</div>
             <NewsTile a={previewArticle} className="pointer-events-none mx-auto mt-2 max-w-[220px]" />
@@ -401,6 +424,85 @@ function Editor({ id, onDone, onOpen }: { id?: string; onDone: () => void; onOpe
           </button>
         </div>
       </Modal>
+    </div>
+  );
+}
+
+/** Which clubs the article is about: it then shows under those clubs' news. */
+function ClubPicker({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
+  const { data: clubs } = useClubs();
+  return (
+    <div className="card p-4">
+      <div className="label">Clubs in this story</div>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {clubs?.map((c) => {
+          const on = value.includes(c.id);
+          return (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => onChange(on ? value.filter((x) => x !== c.id) : [...value, c.id])}
+              className={clsx('flex items-center gap-1.5 rounded-full py-0.5 pl-0.5 pr-2 text-xs font-semibold ring-1 transition', on ? 'bg-pitch text-white ring-pitch' : 'bg-white text-ink/70 ring-ink/10 hover:ring-ink/30')}
+              title={c.name}
+            >
+              <ClubCrest club={c} size={20} /> {c.shortName}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** Automatic news from upl.co.ug and fufa.co.ug. */
+function ImportPanel() {
+  const { data } = useNewsImport();
+  const { saveImport, runImport } = useNewsAdmin();
+  if (!data) return null;
+  const save = (patch: Partial<Pick<typeof data, 'enabled' | 'autoPublish' | 'sources'>>) => saveImport.mutate({ enabled: data.enabled, autoPublish: data.autoPublish, sources: data.sources, ...patch });
+  const results = runImport.data?.results ?? data.lastRun?.results;
+  return (
+    <div className="card mb-4 p-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-[220px] flex-1">
+          <div className="flex items-center gap-2 font-display font-bold">
+            <Globe className="h-4 w-4 text-pitch" /> News from the official websites
+          </div>
+          <p className="text-xs text-ink/60">Checks every 20 minutes and brings in each new headline, summary and picture, credited and linked to the full story.</p>
+        </div>
+        <button className="btn-dark" disabled={runImport.isPending || !Object.values(data.sources).some(Boolean)} onClick={() => runImport.mutate()}>
+          <RefreshCw className={clsx('h-4 w-4', runImport.isPending && 'animate-spin')} /> Check now
+        </button>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <label className="flex items-center gap-2 font-semibold">
+          <input type="checkbox" className="h-4 w-4 accent-pitch" checked={data.enabled} onChange={(e) => save({ enabled: e.target.checked })} /> Import automatically
+        </label>
+        {data.available.map((s) => (
+          <label key={s.key} className="flex items-center gap-2">
+            <input type="checkbox" className="h-4 w-4 accent-pitch" checked={data.sources[s.key]} onChange={(e) => save({ sources: { ...data.sources, [s.key]: e.target.checked } })} /> {s.site}
+          </label>
+        ))}
+        <label className="flex items-center gap-2">
+          <span className="text-ink/60">New stories:</span>
+          <select className="input w-auto py-1.5" value={data.autoPublish ? 'publish' : 'draft'} onChange={(e) => save({ autoPublish: e.target.value === 'publish' })}>
+            <option value="publish">Publish straight away</option>
+            <option value="draft">Wait as drafts for me to check</option>
+          </select>
+        </label>
+      </div>
+      {results && (
+        <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          {results.map((r) => (
+            <span key={r.source} className={clsx('chip py-1', r.ok ? 'bg-pitch-50 text-pitch-700' : 'bg-clay-50 text-clay-600')} title={r.error}>
+              {r.ok ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
+              {r.source}: {r.ok ? `${r.imported} new` : `couldn't reach the site`}
+            </span>
+          ))}
+          {data.lastRun && <span className="self-center text-ink/50">Last checked {timeAgo(runImport.data ? new Date().toISOString() : data.lastRun.at)}</span>}
+        </div>
+      )}
+      <ErrorBox error={saveImport.error ?? runImport.error} />
     </div>
   );
 }

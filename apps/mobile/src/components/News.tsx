@@ -1,4 +1,4 @@
-import { colors, isNewArticle, newsImageUrl, storyCaption, timeAgo, type NewsSummary } from '@kiwanja/client';
+import { colors, isNewArticle, newsImageUrl, sourceSite, storyCaption, timeAgo, type NewsSummary } from '@kiwanja/client';
 import { parseNewsBody } from '@kiwanja/core';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
@@ -36,7 +36,10 @@ export function NewsTile({ a, width = 220 }: { a: NewsSummary; width?: number })
       <NewsCover a={a} />
       <NewBadge a={a} />
       <View style={styles.tileFade}>
-        <Text style={styles.kicker}>{a.category}</Text>
+        <Text style={styles.kicker} numberOfLines={1}>
+          {a.category}
+          {a.sourceUrl ? <Text style={{ color: 'rgba(255,255,255,.6)' }}> · {sourceSite(a.sourceUrl)}</Text> : null}
+        </Text>
         <Text style={styles.tileTitle} numberOfLines={3}>
           {a.title}
         </Text>
@@ -80,7 +83,7 @@ export function NewsRow({ a }: { a: NewsSummary }) {
           {a.title}
         </Text>
         <Text style={styles.meta}>
-          {timeAgo(a.publishedAt)} · {a.readingMinutes} min read
+          {timeAgo(a.publishedAt)} · {a.sourceUrl ? sourceSite(a.sourceUrl) : `${a.readingMinutes} min read`}
         </Text>
       </View>
     </Pressable>

@@ -1,9 +1,11 @@
 club,first_name,last_name,position,shirt_number,nationality,price,source,goals,assists,yellow_cards,red_cards,appearances,win_pct,draw_pct,loss_pct,own_goals,upl_url
 BUL FC,John,Okurut,GK,1,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/john-okurut/
+BUL FC,Hillary,Onek,MID,2,Uganda,,upl.co.ug season list + player page,0,1,3,1,10,80.00,20.00,0.00,0,https://upl.co.ug/player/hillary-onek/
 BUL FC,Emmanuel,Shikanga,DEF,3,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/emmanuel-shikanga/
 BUL FC,Walter,Ochora,DEF,4,,,upl.co.ug match sheet + season list,0,0,2,1,3,100.00,0.00,0.00,0,https://upl.co.ug/player/walter-ochora/
 BUL FC,Ronald,Madoi,DEF,5,,,upl.co.ug match sheet + season list,1,0,2,0,10,70.00,30.00,0.00,0,https://upl.co.ug/player/ronald-madoi/
 BUL FC,George,Kasonko,MID,6,,,upl.co.ug match sheet + season list,0,1,2,0,8,62.50,37.50,0.00,0,https://upl.co.ug/player/george-kasonko/
+BUL FC,Martin,Aprem,MID,7,Uganda,,upl.co.ug season list + player page,1,1,0,0,9,77.78,22.22,0.00,0,https://upl.co.ug/player/martin-aprem/
 BUL FC,Frank,Katongole,MID,8,,,upl.co.ug match sheet + season list,0,0,4,0,11,90.91,9.09,0.00,0,https://upl.co.ug/player/frank-katongole/
 BUL FC,Derick,Byabacwezi,FWD,9,,,upl.co.ug match sheet + season list,5,2,1,0,13,76.92,23.08,0.00,0,https://upl.co.ug/player/derick-byabacwezi/
 BUL FC,Umar,Lutalo,MID,10,,,upl.co.ug match sheet + season list,0,0,0,0,5,100.00,0.00,0.00,0,https://upl.co.ug/player/umar-lutalo/
@@ -18,6 +20,7 @@ BUL FC,Isaac,Musiima,MID,19,,,upl.co.ug match sheet + season list,0,0,0,0,3,66.6
 BUL FC,Daniel Joseph,Batholomew,FWD,20,,,upl.co.ug match sheet + season list,2,1,0,0,5,80.00,20.00,0.00,0,https://upl.co.ug/player/daniel-joseph-batholomew/
 BUL FC,George,Kaddu,DEF,21,,,upl.co.ug match sheet + season list,0,1,0,0,5,80.00,20.00,0.00,0,https://upl.co.ug/player/george-kaddu/
 BUL FC,Reagan,Kalyowa,FWD,22,,,upl.co.ug match sheet + season list,1,1,0,0,11,72.73,27.27,0.00,0,https://upl.co.ug/player/reagan-kalyowa/
+BUL FC,Alex,Kitata,FWD,23,Uganda,,upl.co.ug season list + player page,2,0,0,0,6,83.33,16.67,0.00,0,https://upl.co.ug/player/alex-kitatta/
 BUL FC,Jeans Braddy,Wokorach,GK,24,,,upl.co.ug match sheet + season list,0,1,0,0,13,76.92,23.08,0.00,0,https://upl.co.ug/player/jeans-wokorach/
 BUL FC,Benon,Niyonzima,MID,25,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 BUL FC,Lawrence,Kambugu,FWD,31,,,upl.co.ug match sheet + season list,0,0,0,0,1,0.00,100.00,0.00,0,https://upl.co.ug/player/lawrence-kambugu/
@@ -25,12 +28,14 @@ BUL FC,David,Mugalu,MID,32,,,upl.co.ug match sheet (not on the season list),,,,,
 BUL FC,Richard,Okello,MID,37,,,upl.co.ug match sheet + season list,0,1,0,0,5,60.00,40.00,0.00,0,https://upl.co.ug/player/richard-okello/
 BUL FC,Swabir,Mpasa,MID,38,,,upl.co.ug match sheet + season list,5,1,0,0,12,83.33,16.67,0.00,0,https://upl.co.ug/player/swabir-mpasa/
 BUL FC,Simon,Achidi,MID,39,,,upl.co.ug match sheet + season list,5,4,3,0,11,81.82,18.18,0.00,0,https://upl.co.ug/player/simon-achidi/
+BUL FC,Eric,Kibirango,MID,40,Uganda,,upl.co.ug season list + player page,0,0,1,0,1,100.00,0.00,0.00,0,https://upl.co.ug/player/eric-kibirango/
 BUL FC,Lwenda,Sowedi,MID,41,,,upl.co.ug match sheet + season list,0,0,0,0,6,66.67,33.33,0.00,0,https://upl.co.ug/player/lwenda-sowedi/
 BUL FC,Innocent Odong,Rwothomiyo,FWD,42,,,upl.co.ug match sheet + season list,0,0,0,0,1,100.00,0.00,0.00,0,https://upl.co.ug/player/innocent-rwothomio/
 BUL FC,Denis,Ssewagudde,DEF,43,,,upl.co.ug match sheet + season list,0,5,0,0,7,100.00,0.00,0.00,0,https://upl.co.ug/player/denis-ssewagudde/
 BUL FC,Tom,Babalanda,MID,52,,,upl.co.ug match sheet + season list,0,0,0,0,1,0.00,100.00,0.00,0,https://upl.co.ug/player/tom-babalanda/
 BUL FC,Yabil Busingye,Amis,MID,54,,,upl.co.ug match sheet + season list,0,0,0,0,1,100.00,0.00,0.00,0,https://upl.co.ug/player/yabil-busingye-amis/
 Blacks Power FC,Martin Kalanda,Ssenkooto,GK,1,,,upl.co.ug match sheet + season list,0,0,3,0,7,57.14,0.00,42.86,0,https://upl.co.ug/player/martin-kalanda-ssenkooto/
+Blacks Power FC,Ivan,Okello,MID,4,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,100.00,0.00,0.00,0,https://upl.co.ug/player/ivan-okello/
 Blacks Power FC,Bashir,Asiku,DEF,5,,,upl.co.ug match sheet + season list,0,0,1,0,10,40.00,10.00,50.00,0,https://upl.co.ug/player/bashir-asiku/
 Blacks Power FC,Joseph,Kiiza,MID,6,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Blacks Power FC,Emmanuel,Wabulo,MID,7,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
@@ -40,6 +45,7 @@ Blacks Power FC,Simon Misaki,Opio,MID,13,,,upl.co.ug match sheet + season list,0
 Blacks Power FC,Nathan,Oloro,MID,14,,,upl.co.ug match sheet + season list,0,0,0,0,9,44.44,0.00,55.56,0,https://upl.co.ug/player/nathan-ololo/
 Blacks Power FC,Bernard,Ndifuna,DEF,16,,,upl.co.ug match sheet + season list,0,0,1,0,2,50.00,0.00,50.00,0,https://upl.co.ug/player/bernard-ndifuna/
 Blacks Power FC,Micheal Siwu,Baggio,MID,17,,,upl.co.ug match sheet + season list,1,2,0,0,12,41.67,8.33,50.00,0,https://upl.co.ug/player/micheal-siwu-baggio/
+Blacks Power FC,Emmanuel,Odongo,GK,18,Uganda,,upl.co.ug season list + player page,0,0,0,0,4,25.00,25.00,50.00,0,https://upl.co.ug/player/emmanuel-odongo/
 Blacks Power FC,John Paul,Acire,DEF,19,,,upl.co.ug match sheet + season list,0,0,0,0,11,45.45,9.09,45.45,0,https://upl.co.ug/player/jonh-paul-acire/
 Blacks Power FC,Elias Paul Emokori,Oonyu,MID,20,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Blacks Power FC,Wycliffe,Ahumuza,MID,22,,,upl.co.ug match sheet + season list,0,0,0,0,5,40.00,0.00,60.00,0,https://upl.co.ug/player/wycliffe-ahumuza/
@@ -59,23 +65,30 @@ Entebbe UPPC FC,Steven,Munguchi,MID,8,,,upl.co.ug match sheet + season list,2,0,
 Entebbe UPPC FC,Anwar Mustafa,Ntege,FWD,9,,,upl.co.ug match sheet + season list,0,0,0,0,3,0.00,33.33,66.67,0,https://upl.co.ug/player/anwar-ntege/
 Entebbe UPPC FC,Ibrahim,Mugulusi,MID,10,,,upl.co.ug match sheet + season list,0,1,0,0,13,38.46,38.46,23.08,0,https://upl.co.ug/player/ibra-mugulusi/
 Entebbe UPPC FC,Noordin Saddic,Bunjo,MID,11,,,upl.co.ug match sheet + season list,0,0,0,0,3,33.33,0.00,66.67,0,https://upl.co.ug/player/noordin-saddic-bunjo/
+Entebbe UPPC FC,Hassan,Ssenyonjo,MID,12,Uganda,,upl.co.ug season list + player page,0,0,0,0,4,75.00,0.00,25.00,0,https://upl.co.ug/player/hassan-ssenyonjo/
 Entebbe UPPC FC,Jonathan Gift,Odongo,DEF,13,,,upl.co.ug match sheet + season list,0,1,2,0,12,41.67,33.33,25.00,0,https://upl.co.ug/player/jonathan-gift-odongo/
 Entebbe UPPC FC,Denis,Otim,GK,14,,,upl.co.ug match sheet + season list,0,1,0,0,13,38.46,38.46,23.08,0,https://upl.co.ug/player/denis-otim/
 Entebbe UPPC FC,Grant,Matsiko,DEF,15,,,upl.co.ug match sheet + season list,0,1,0,0,2,0.00,50.00,50.00,0,https://upl.co.ug/player/grant-matsiko/
+Entebbe UPPC FC,Emmanuel,Lisat,MID,16,Uganda,,upl.co.ug season list + player page,0,0,0,0,2,100.00,0.00,0.00,0,https://upl.co.ug/player/emmanuel-lisat/
 Entebbe UPPC FC,Issa,Bugembe,FWD,17,,,upl.co.ug match sheet + season list,0,0,2,1,4,50.00,50.00,0.00,0,https://upl.co.ug/player/issa-bugembe/
 Entebbe UPPC FC,Ambrose,Kigozi,FWD,19,,,upl.co.ug match sheet + season list,6,1,0,0,12,33.33,41.67,25.00,0,https://upl.co.ug/player/ambrose-kigizi/
 Entebbe UPPC FC,Reich Triomphe,Kokolo,MID,20,,,upl.co.ug match sheet + season list,2,1,1,0,13,38.46,38.46,23.08,0,https://upl.co.ug/player/reich-kokolo/
 Entebbe UPPC FC,Ibrahim,Orit,MID,21,,,upl.co.ug match sheet + season list,0,0,0,0,10,40.00,40.00,20.00,0,https://upl.co.ug/player/ibrahim-orit/
 Entebbe UPPC FC,Swadik,Moro,FWD,22,,,upl.co.ug match sheet + season list,0,0,1,0,6,33.33,50.00,16.67,0,https://upl.co.ug/player/swadik-moro/
 Entebbe UPPC FC,Isa,Mubiru,DEF,23,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/issa-mubiru/
+Entebbe UPPC FC,Rogers,Omedwa,GK,24,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/rogers-omedwa/
 Entebbe UPPC FC,George,Kiryowa,DEF,25,,,upl.co.ug match sheet + season list,0,0,0,0,13,38.46,38.46,23.08,0,https://upl.co.ug/player/edward-kiryowa/
 Entebbe UPPC FC,Reagan,Isabirye,DEF,27,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/reagan-isabirye/
+Entebbe UPPC FC,Dan Daris,Kazibwe,MID,28,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/dan-daris-kazibwe/
 Entebbe UPPC FC,Mitrail-ndza Sam Rutherford,Yannick,DEF,29,,,upl.co.ug match sheet + season list,0,1,0,0,3,33.33,33.33,33.33,0,https://upl.co.ug/player/yannick-mitrail/
 Entebbe UPPC FC,Calvin Peter,Emayu,MID,30,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+Entebbe UPPC FC,Yusuf,Bogere,FWD,36,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/yusuf-bogere/
 Entebbe UPPC FC,Sharifu,Ssengendo,DEF,38,,,upl.co.ug match sheet + season list,0,1,2,0,13,38.46,38.46,23.08,0,https://upl.co.ug/player/sharifu-ssengendo/
+Express FC,Micheal,Lutaaya,GK,1,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,100.00,0.00,0.00,0,https://upl.co.ug/player/micheal-lutaaya/
 Express FC,Peter,Onzima,DEF,2,,,upl.co.ug match sheet + season list,0,0,1,0,8,12.50,37.50,50.00,0,https://upl.co.ug/player/peter-onzima/
 Express FC,Rogers,Atube,DEF,4,,,upl.co.ug match sheet + season list,0,0,1,0,3,33.33,33.33,33.33,0,https://upl.co.ug/player/rogers-atube/
 Express FC,Andrew,Kyambadde,DEF,5,,,upl.co.ug match sheet + season list,0,0,1,0,13,23.08,38.46,38.46,0,https://upl.co.ug/player/andrew-kyambadde/
+Express FC,Shafik,Batambuze,DEF,6,Uganda,,upl.co.ug season list + player page,1,1,1,0,8,25.00,37.50,37.50,0,https://upl.co.ug/player/shafik-batambuze/
 Express FC,Alpha Thierry,Ssali,MID,7,,,upl.co.ug match sheet + season list,0,2,2,0,12,25.00,41.67,33.33,0,https://upl.co.ug/player/alpha-thierry-ssali/
 Express FC,Aaron,Mutebi,MID,8,,,upl.co.ug match sheet + season list,0,1,0,0,9,11.11,44.44,44.44,0,https://upl.co.ug/player/aaron-mutebi/
 Express FC,Derrick,Ddungu,MID,9,,,upl.co.ug match sheet + season list,1,0,1,0,5,40.00,60.00,0.00,0,https://upl.co.ug/player/derrick-ddungu/
@@ -89,11 +102,18 @@ Express FC,Mathias,Kigonya,GK,18,,,upl.co.ug match sheet + season list,0,0,0,0,1
 Express FC,Douglas Hanncient,Rwotngeyo,DEF,19,,,upl.co.ug match sheet + season list,0,0,0,0,9,22.22,22.22,55.56,0,https://upl.co.ug/player/douglas-hanncient-rwotngeyo/
 Express FC,Henry,Wamala,MID,21,,,upl.co.ug match sheet + season list,3,0,0,0,13,23.08,38.46,38.46,0,https://upl.co.ug/player/henry-wamala/
 Express FC,Yosia,Kisa,DEF,22,,,upl.co.ug match sheet + season list,0,0,1,0,4,50.00,0.00,50.00,0,https://upl.co.ug/player/yosia-kisa/
+Express FC,Nicholas,Jjonga,MID,25,Uganda,,upl.co.ug season list + player page,1,0,0,0,6,16.67,50.00,33.33,0,https://upl.co.ug/player/nicholas-jjonga/
+Express FC,Hamidu,Nsubuga,FWD,26,Uganda,,upl.co.ug season list + player page,0,0,0,0,3,0.00,66.67,33.33,0,https://upl.co.ug/player/hamidu-nsubuga/
+Express FC,Aggrey,Atandu,DEF,30,Uganda,,upl.co.ug season list + player page,0,0,1,0,6,16.67,33.33,50.00,0,https://upl.co.ug/player/aggrey-atandu/
 Express FC,Vincent,Adriko,DEF,33,,,upl.co.ug match sheet + season list,0,0,1,0,6,33.33,0.00,66.67,0,https://upl.co.ug/player/vincent-adriko/
+Express FC,Habert,Asiimwe,FWD,35,Uganda,,upl.co.ug season list + player page,1,0,0,0,4,0.00,75.00,25.00,0,https://upl.co.ug/player/habert-asiimwe/
 Express FC,Marvin,Ssebirago,GK,36,,,upl.co.ug match sheet + season list,0,0,0,0,1,0.00,0.00,100.00,0,https://upl.co.ug/player/marvin-ssebirago/
+Express FC,Steven,Yiga,MID,37,Uganda,,upl.co.ug season list + player page,0,0,1,0,11,18.18,45.45,36.36,0,https://upl.co.ug/player/steven-yiga/
 Express FC,Richard,Tumusiime,MID,38,,,upl.co.ug match sheet + season list,0,0,0,0,1,100.00,0.00,0.00,0,https://upl.co.ug/player/richard-tumusiime/
 Express FC,Isa Glory,Kisuule,MID,40,,,upl.co.ug match sheet + season list,0,2,0,0,8,25.00,50.00,25.00,0,https://upl.co.ug/player/isa-glory-kisuule/
+Express FC,Abdul Rahman,Katumba,DEF,42,Uganda,,upl.co.ug season list + player page,0,0,0,0,3,0.00,66.67,33.33,0,https://upl.co.ug/player/abdul-rahman-katumba/
 Express FC,Keiden King,Lubowa,FWD,43,,,upl.co.ug match sheet + season list,0,0,0,0,1,0.00,100.00,0.00,0,https://upl.co.ug/player/keiden-king-lubowa/
+Express FC,Jonah,Mugisha,FWD,44,Uganda,,upl.co.ug season list + player page,0,0,0,0,3,0.00,0.00,100.00,0,https://upl.co.ug/player/jonah-mugisha/
 KCCA FC,Mutwalibi,Mugolofa,GK,1,,,upl.co.ug match sheet + season list,0,0,0,0,10,60.00,20.00,20.00,0,https://upl.co.ug/player/mutwalibu-magolofa/
 KCCA FC,Herbert,Achayi,DEF,2,,,upl.co.ug match sheet + season list,1,1,0,0,11,63.64,18.18,18.18,0,https://upl.co.ug/player/herbert-achai/
 KCCA FC,Hassan,Muhamud,DEF,3,,,upl.co.ug match sheet + season list,0,0,0,0,2,100.00,0.00,0.00,0,https://upl.co.ug/player/hassan-muhamud/
@@ -104,18 +124,23 @@ KCCA FC,Ivan,Ahimbisibwe,FWD,7,,,upl.co.ug match sheet + season list,6,0,0,0,8,7
 KCCA FC,Charles,Lwanga,FWD,9,,,upl.co.ug match sheet + season list,2,0,0,0,12,58.33,25.00,16.67,0,https://upl.co.ug/player/charlse-lwanga/
 KCCA FC,Etienne Katenga,Openga,FWD,10,,,upl.co.ug match sheet + season list,0,0,0,0,6,50.00,33.33,16.67,0,https://upl.co.ug/player/etienne-katenga-openga/
 KCCA FC,Sammy Raynald,Ssebaduka,DEF,11,,,upl.co.ug match sheet + season list,3,5,0,0,12,58.33,25.00,16.67,0,https://upl.co.ug/player/sammy-ssebaduka/
+KCCA FC,Enock,Walusimbi,DEF,15,Uganda,,upl.co.ug season list + player page,0,0,0,0,6,83.33,16.67,0.00,0,https://upl.co.ug/player/enoch-walusimbi/
 KCCA FC,Fillbert,Obenchan,DEF,16,,,upl.co.ug match sheet + season list,0,2,3,0,12,58.33,25.00,16.67,0,https://upl.co.ug/player/filbert-obenchan/
 KCCA FC,Ashraf,Mugume,MID,17,,,upl.co.ug match sheet + season list,1,0,0,0,7,28.57,42.86,28.57,0,https://upl.co.ug/player/ashraf-mugume/
 KCCA FC,Edrisah,Waibi,MID,18,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 KCCA FC,Shafik Nana,Kwikiriza,MID,19,,,upl.co.ug match sheet + season list,0,1,2,0,8,50.00,25.00,25.00,0,https://upl.co.ug/player/shafiq-kwikiriza/
 KCCA FC,Emmanuel,Anyama,FWD,20,,,upl.co.ug match sheet + season list,2,0,0,0,7,85.71,14.29,0.00,0,https://upl.co.ug/player/emmanuel-anyama/
+KCCA FC,Maxwell,Owachgiu,DEF,21,Uganda,,upl.co.ug season list + player page,0,0,0,0,3,0.00,33.33,66.67,0,https://upl.co.ug/player/maxwell-owachgiu/
 KCCA FC,Axel Mezui Me,Nkili,MID,23,,,upl.co.ug match sheet + season list,0,0,0,0,2,100.00,0.00,0.00,0,https://upl.co.ug/player/axel-mezui-me-nkili/
 KCCA FC,James,Mubezi,DEF,26,,,upl.co.ug match sheet + season list,0,0,0,0,7,57.14,42.86,0.00,0,https://upl.co.ug/player/james-mubezi/
 KCCA FC,Humphrey,Oyirwoth,GK,28,,,upl.co.ug match sheet + season list,0,0,1,0,2,50.00,50.00,0.00,0,https://upl.co.ug/player/humphrey-oyirwoth/
 KCCA FC,Ibrahim,Kasule,MID,31,,,upl.co.ug match sheet + season list,0,2,0,0,10,70.00,10.00,20.00,0,https://upl.co.ug/player/ibrahim-kasule/
 KCCA FC,Lazaro,Muhindo,DEF,37,,,upl.co.ug match sheet + season list,0,1,2,0,12,58.33,25.00,16.67,0,https://upl.co.ug/player/lazaro-muhindo/
+KCCA FC,Brian,Jjara,MID,38,Uganda,,upl.co.ug season list + player page,0,0,2,0,8,62.50,12.50,25.00,0,https://upl.co.ug/player/brian-jjara/
 KCCA FC,Alfred,Ssebunya,MID,42,,,upl.co.ug match sheet + season list,0,0,0,0,3,33.33,66.67,0.00,0,https://upl.co.ug/player/alfred-ssebunya/
+KCCA FC,Ashraf,Lukyamuzi,GK,45,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/ashraf-lukyamuzi/
 KCCA FC,Derrick,Ssozi,MID,46,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+KCCA FC,Ismail,Fahad,FWD,47,Uganda,,upl.co.ug season list + player page,0,0,0,0,5,40.00,20.00,40.00,0,https://upl.co.ug/player/ismail-fahad/
 KCCA FC,Joseph Junior Jude,Kakooza,MID,57,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 KCCA FC,Thomas,Ogema,MID,63,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 KCCA FC,Shafique,Kasujja,MID,70,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
@@ -123,21 +148,27 @@ Kataka FC,Chris Ronald,Nsubuga,GK,1,,,upl.co.ug match sheet + season list,0,1,0,
 Kataka FC,Abdurahuman,Maloba,DEF,2,,,upl.co.ug match sheet + season list,0,0,3,0,7,14.29,28.57,57.14,0,https://upl.co.ug/player/abdurahuman-maloba/
 Kataka FC,Emmanuel Kenyi Kaka,Karachode,DEF,3,,,upl.co.ug match sheet + season list,0,0,3,0,9,11.11,33.33,55.56,0,https://upl.co.ug/player/emmanuel-kenyi-kaka/
 Kataka FC,Ismail,Saadi,DEF,4,,,upl.co.ug match sheet + season list,0,0,0,0,7,14.29,28.57,57.14,0,https://upl.co.ug/player/ismail-saadi/
+Kataka FC,Sacramento Dos Santos Jose,Wallace,DEF,5,,,upl.co.ug season list + player page,0,0,1,0,5,0.00,20.00,80.00,0,https://upl.co.ug/player/sacramento-dos-santos-jose-wallace/
 Kataka FC,Isaac,Owiny,MID,6,,,upl.co.ug match sheet + season list,0,1,1,0,13,7.69,30.77,61.54,0,https://upl.co.ug/player/isaac-owiny/
+Kataka FC,Samuel,Nangosya,DEF,7,Uganda,,upl.co.ug season list + player page,0,0,4,1,11,0.00,36.36,63.64,0,https://upl.co.ug/player/samuel-nangosya/
 Kataka FC,Samuel,Watuwa,MID,8,,,upl.co.ug match sheet + season list,0,2,3,0,11,9.09,27.27,63.64,0,https://upl.co.ug/player/samuel-watuwa/
 Kataka FC,Ali,Sentamu,FWD,9,,,upl.co.ug match sheet + season list,5,0,4,0,11,9.09,36.36,54.55,0,https://upl.co.ug/player/ali-sentamu/
 Kataka FC,Charles,Sebutinde,FWD,11,,,upl.co.ug match sheet + season list,0,0,0,0,5,0.00,20.00,80.00,0,https://upl.co.ug/player/charles-sebutinde7/
 Kataka FC,Martin,Wambi,MID,12,,,upl.co.ug match sheet + season list,1,0,1,0,7,14.29,28.57,57.14,0,https://upl.co.ug/player/martin-wambi/
+Kataka FC,Jose Denilson GOMES DA,SILVA,MID,13,Brazil,,upl.co.ug season list + player page,0,0,1,0,5,0.00,20.00,80.00,0,https://upl.co.ug/player/jose-denilson-gomes-da-silva/
 Kataka FC,Latif,Ssenkubuge,FWD,14,,,upl.co.ug match sheet + season list,3,0,2,0,13,7.69,30.77,61.54,0,https://upl.co.ug/player/latif-ssenkubuge/
 Kataka FC,Ismail,Tamubula,MID,16,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+Kataka FC,Ali,Mugaya,GK,18,Uganda,,upl.co.ug season list + player page,0,0,1,0,1,0.00,0.00,100.00,0,https://upl.co.ug/player/ali-mugaya/
 Kataka FC,Usama,Khayemba,FWD,19,,,upl.co.ug match sheet + season list,0,0,0,0,6,0.00,50.00,50.00,0,https://upl.co.ug/player/usama-khayemba/
 Kataka FC,Michael,Olinga,FWD,20,,,upl.co.ug match sheet + season list,1,0,1,0,5,20.00,40.00,40.00,0,https://upl.co.ug/player/michael-olinga/
 Kataka FC,Francis,Odongo,MID,21,,,upl.co.ug match sheet + season list,1,0,1,0,4,25.00,25.00,50.00,0,https://upl.co.ug/player/francis-odongo/
 Kataka FC,Solomon,Okello,GK,22,,,upl.co.ug match sheet + season list,0,0,0,0,7,0.00,28.57,71.43,1,https://upl.co.ug/player/solomon-okello/
 Kataka FC,Francis Oketa-Yot,Ayella,DEF,23,,,upl.co.ug match sheet + season list,1,0,0,0,9,0.00,33.33,66.67,0,https://upl.co.ug/player/francis-oketa-yot-ayella/
+Kataka FC,Naldson Henrique Silvestre,Correia,MID,25,Uganda,,upl.co.ug season list + player page,0,0,0,0,2,0.00,0.00,100.00,0,https://upl.co.ug/player/naldson-henrique-silvestre-correia/
 Kataka FC,Jamadah,Mulimira,FWD,26,,,upl.co.ug match sheet + season list,0,1,0,0,5,0.00,0.00,100.00,0,https://upl.co.ug/player/jamadah-mulimira/
 Kataka FC,Richard,Lampani,MID,38,,,upl.co.ug match sheet + season list,2,1,2,0,10,10.00,30.00,60.00,0,https://upl.co.ug/player/richard-lampani/
 Kataka FC,Ivan,Bwanika,DEF,39,,,upl.co.ug match sheet + season list,0,1,2,0,6,0.00,16.67,83.33,0,https://upl.co.ug/player/ivan-bwanika/
+Kataka FC,Abduwahab,Tumwine,DEF,40,Uganda,,upl.co.ug season list + player page,0,1,2,0,7,0.00,28.57,71.43,0,https://upl.co.ug/player/abduwahab-tumwine/
 Kataka FC,Paul Marko,Teny,FWD,41,,,upl.co.ug match sheet + season list,0,0,0,0,4,0.00,25.00,75.00,0,https://upl.co.ug/player/paul-marko-teny/
 Kigezi Homeboyz FC,Akiram,Nahabwe,DEF,2,,,upl.co.ug match sheet + season list,0,0,0,0,2,0.00,50.00,50.00,0,https://upl.co.ug/player/akiram-nahabwe/
 Kigezi Homeboyz FC,Joel,Ogwang,DEF,3,,,upl.co.ug match sheet + season list,0,0,4,0,10,10.00,20.00,70.00,0,https://upl.co.ug/player/joel-ogwang/
@@ -147,13 +178,20 @@ Kigezi Homeboyz FC,Shakidu Luki,Mbaziira,MID,6,,,upl.co.ug match sheet (not on t
 Kigezi Homeboyz FC,Innocent,Ainebyona,MID,7,,,upl.co.ug match sheet + season list,0,0,0,0,4,0.00,25.00,75.00,0,https://upl.co.ug/player/innocent-ainebyona/
 Kigezi Homeboyz FC,Kemis,Rwothomio,MID,8,,,upl.co.ug match sheet + season list,0,2,2,0,10,20.00,10.00,70.00,0,https://upl.co.ug/player/kemis-rwothomio/
 Kigezi Homeboyz FC,Boris Nevez,Kwezi,FWD,9,,,upl.co.ug match sheet + season list,2,0,1,0,7,0.00,14.29,85.71,0,https://upl.co.ug/player/boris-nevez-kwezi/
+Kigezi Homeboyz FC,Edrine Rashid Opaala,Mukisa,MID,10,Uganda,,upl.co.ug season list + player page,0,0,1,0,7,14.29,14.29,71.43,0,https://upl.co.ug/player/edrine-opaala/
+Kigezi Homeboyz FC,Karim,Ndagismani,DEF,11,Uganda,,upl.co.ug season list + player page,0,0,2,0,9,22.22,11.11,66.67,0,https://upl.co.ug/player/karim-ndagismani/
 Kigezi Homeboyz FC,Aggrey,Atwongire,MID,12,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Kigezi Homeboyz FC,Denis,Alioni,MID,13,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Kigezi Homeboyz FC,Nicholas,Mawejje,MID,16,,,upl.co.ug match sheet + season list,0,0,0,0,2,0.00,50.00,50.00,0,https://upl.co.ug/player/nicholas-mawejje/
 Kigezi Homeboyz FC,Patrick,Kato,DEF,17,,,upl.co.ug match sheet + season list,0,0,4,0,7,28.57,28.57,42.86,0,https://upl.co.ug/player/patrick-kato/
+Kigezi Homeboyz FC,Patrick,Mukasa,DEF,,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/patrick-mukasa/
+Kigezi Homeboyz FC,James,Mugabo,GK,18,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/james-mugabo/
 Kigezi Homeboyz FC,Dominic,Abonga,FWD,19,,,upl.co.ug match sheet + season list,0,1,0,0,10,20.00,20.00,60.00,0,https://upl.co.ug/player/dominic-abonga/
 Kigezi Homeboyz FC,Timothy,Bainomugisha,DEF,22,,,upl.co.ug match sheet + season list,0,1,0,0,12,8.33,25.00,66.67,0,https://upl.co.ug/player/timothy-bainomugisha/
 Kigezi Homeboyz FC,Mike,Walaga,MID,23,,,upl.co.ug match sheet + season list,4,1,0,0,14,14.29,21.43,64.29,0,https://upl.co.ug/player/mike-walaga-2/
+Kigezi Homeboyz FC,Augustine,Olowo,DEF,24,Uganda,,upl.co.ug season list + player page,0,0,1,0,8,0.00,12.50,87.50,0,https://upl.co.ug/player/augustine-olowo/
+Kigezi Homeboyz FC,Willian,Gakumba,DEF,27,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/willian-gakumba/
+Kigezi Homeboyz FC,William,Omoding,FWD,30,Uganda,,upl.co.ug season list + player page,0,0,0,0,5,0.00,0.00,100.00,0,https://upl.co.ug/player/william-omoding/
 Kigezi Homeboyz FC,Norman,Angufundri,GK,31,,,upl.co.ug match sheet + season list,0,0,0,0,11,18.18,9.09,72.73,0,https://upl.co.ug/player/norman-angufundri/
 Kigezi Homeboyz FC,Julius,Barasa,DEF,36,,,upl.co.ug match sheet + season list,0,0,1,0,10,20.00,30.00,50.00,0,https://upl.co.ug/player/julius-barasa/
 Kigezi Homeboyz FC,Marvin,Ainamani,FWD,37,,,upl.co.ug match sheet + season list,0,0,0,0,5,0.00,40.00,60.00,0,https://upl.co.ug/player/marvin-ainamani/
@@ -165,32 +203,43 @@ Kigezi Homeboyz FC,Joseph,Jemba,MID,43,,,upl.co.ug match sheet (not on the seaso
 Kitara FC,Samuel Kato,Nemeyimana,DEF,2,,,upl.co.ug match sheet + season list,0,0,0,0,2,0.00,50.00,50.00,0,https://upl.co.ug/player/nemeyimana-samuel-kato/
 Kitara FC,Henry Musisi,Muyomba,DEF,3,,,upl.co.ug match sheet + season list,0,0,0,0,4,25.00,75.00,0.00,0,https://upl.co.ug/player/henry-musisi/
 Kitara FC,Frank,Tumwesigye,MID,4,,,upl.co.ug match sheet + season list,1,1,0,0,11,54.55,36.36,9.09,0,https://upl.co.ug/player/frank-zaga-tumwesigwe/
+Kitara FC,Murushid,Jjuuko,DEF,5,Uganda,,upl.co.ug season list + player page,0,0,2,0,6,66.67,33.33,0.00,0,https://upl.co.ug/player/murshid-jjuko/
 Kitara FC,Jasper Aheebwa,Baguma,DEF,6,,,upl.co.ug match sheet + season list,0,0,1,0,11,54.55,36.36,9.09,0,https://upl.co.ug/player/gasper-baguma-ahembwa/
 Kitara FC,John,Byamukama,DEF,7,,,upl.co.ug match sheet + season list,0,0,0,0,5,60.00,40.00,0.00,0,https://upl.co.ug/player/john-byamukama/
+Kitara FC,Emmanuel Alex,Wasswa,MID,8,Uganda,,upl.co.ug season list + player page,0,0,1,0,2,50.00,50.00,0.00,0,https://upl.co.ug/player/emmanuel-alex-wasswa/
 Kitara FC,George,Senkaaba,FWD,9,,,upl.co.ug match sheet + season list,0,0,1,0,5,40.00,60.00,0.00,0,https://upl.co.ug/player/george-ssenkaba/
 Kitara FC,Living,Kabon,FWD,10,,,upl.co.ug match sheet + season list,1,2,1,0,8,50.00,37.50,12.50,0,https://upl.co.ug/player/living-kabon/
 Kitara FC,Wahab,Gadaffi,MID,11,,,upl.co.ug match sheet + season list,5,0,1,0,8,50.00,37.50,12.50,0,https://upl.co.ug/player/wahab-gadaffi/
 Kitara FC,Henry Patrick,Kaddu,FWD,12,,,upl.co.ug match sheet + season list,3,4,1,0,8,50.00,37.50,12.50,0,https://upl.co.ug/player/patrick-kaddu/
 Kitara FC,Edson,Agondeze,FWD,13,,,upl.co.ug match sheet + season list,0,0,1,0,6,33.33,50.00,16.67,0,https://upl.co.ug/player/edson-agondeze/
+Kitara FC,Jimmy,Kalema,FWD,15,Uganda,,upl.co.ug season list + player page,1,0,0,0,4,75.00,25.00,0.00,0,https://upl.co.ug/player/jimmy-kalema/
 Kitara FC,Jeromy,Kirya,MID,16,,,upl.co.ug match sheet + season list,0,1,0,0,8,62.50,25.00,12.50,0,https://upl.co.ug/player/jeromy-kirya/
+Kitara FC,Benjamin,Nyakoojo,DEF,17,Uganda,,upl.co.ug season list + player page,1,0,0,0,2,100.00,0.00,0.00,0,https://upl.co.ug/player/benjamin-nyakoojo/
+Kitara FC,Meddie,Kibirige,GK,18,Uganda,,upl.co.ug season list + player page,0,0,0,0,5,40.00,60.00,0.00,0,https://upl.co.ug/player/medie-kibirige/
 Kitara FC,Missi Diego,Semugera,MID,19,,,upl.co.ug match sheet + season list,0,0,1,0,11,54.55,36.36,9.09,0,https://upl.co.ug/player/misi-diego/
 Kitara FC,Chrispus,Asiki,FWD,20,,,upl.co.ug match sheet + season list,2,0,0,0,11,54.55,36.36,9.09,0,https://upl.co.ug/player/chrispus-yosa-asiki/
+Kitara FC,Jackson,Ssembatya,MID,21,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/jackson-ssembatya/
 Kitara FC,Isaac Doka,Mweru,MID,22,,,upl.co.ug match sheet + season list,1,0,1,0,6,33.33,50.00,16.67,0,https://upl.co.ug/player/isaac-doka/
 Kitara FC,Isa Muzeeyi,Lumu,DEF,23,,,upl.co.ug match sheet + season list,0,0,2,0,11,54.55,36.36,9.09,1,https://upl.co.ug/player/isa-lumu/
 Kitara FC,Ivan,Akera,GK,25,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/ivan-akera/
 Kitara FC,Edward,Namaasa,DEF,26,,,upl.co.ug match sheet + season list,1,0,0,1,7,57.14,28.57,14.29,0,https://upl.co.ug/player/edward-namaasa/
 Kitara FC,Isaac,Amutuhaire,FWD,27,,,upl.co.ug match sheet + season list,0,0,2,0,8,37.50,50.00,12.50,0,https://upl.co.ug/player/isaac-amutuhaire/
 Kitara FC,Bonney,Christopher,MID,28,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+Kitara FC,Eddy,Ssebandeke,FWD,29,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/eddy-ssebandeke/
 Kitara FC,John Bosco,Byaruhanga,FWD,30,,,upl.co.ug match sheet + season list,0,0,0,0,1,0.00,100.00,0.00,0,https://upl.co.ug/player/john-bosco-byaruhanga/
 Kitara FC,Joel,Mutakubwa,GK,32,,,upl.co.ug match sheet + season list,0,0,0,0,6,66.67,16.67,16.67,0,https://upl.co.ug/player/joel-mujakubwa/
 Kitara FC,Martin,Kizza,DEF,33,,,upl.co.ug match sheet + season list,0,1,1,0,6,83.33,16.67,0.00,0,https://upl.co.ug/player/martin-kiiza/
+Kitara FC,Nicholas,Kasozi,MID,34,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,100.00,0.00,0.00,0,https://upl.co.ug/player/nicholas-kasozi/
 Kitara FC,Abdul Karim,Ndugwa,FWD,35,,,upl.co.ug match sheet + season list,0,0,0,0,5,60.00,20.00,20.00,0,https://upl.co.ug/player/karim-ndugwa/
 Kitara FC,Travor Charles,Bbosa,MID,37,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+Lugazi FC,Tonny,Kyamera,GK,1,Uganda,,upl.co.ug season list + player page,0,0,0,0,7,28.57,0.00,71.43,0,https://upl.co.ug/player/tonny-kimera/
 Lugazi FC,Hamza,Mulambuzi,MID,2,,,upl.co.ug match sheet + season list,0,0,3,0,11,18.18,27.27,54.55,0,https://upl.co.ug/player/hamza-mulambuzi/
+Lugazi FC,Dauson,Mafumu,DEF,3,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,0.00,0.00,100.00,0,https://upl.co.ug/player/dauson-mafumu/
 Lugazi FC,Livingstone,Mulondo,DEF,4,,,upl.co.ug match sheet + season list,2,0,2,0,11,18.18,9.09,72.73,0,https://upl.co.ug/player/livingstone-mulondo/
 Lugazi FC,Jamaldine Buchochera,Karenzi,DEF,5,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/jamaldine-buchochera-karenzi/
 Lugazi FC,Yusuf,Mafabi,DEF,6,,,upl.co.ug match sheet + season list,0,0,0,0,3,0.00,33.33,66.67,0,https://upl.co.ug/player/yusuf-mafabi/
 Lugazi FC,Fahad,Jumbe,FWD,7,,,upl.co.ug match sheet + season list,0,0,0,0,6,16.67,33.33,50.00,0,https://upl.co.ug/player/fahad-jumbe/
+Lugazi FC,Vincent,Zziwa,MID,8,Uganda,,upl.co.ug season list + player page,0,0,0,0,4,50.00,0.00,50.00,0,https://upl.co.ug/player/vincent-zziwa/
 Lugazi FC,Brian,Ade,FWD,9,,,upl.co.ug match sheet + season list,0,0,0,0,3,33.33,0.00,66.67,0,https://upl.co.ug/player/brian-ade/
 Lugazi FC,Moses Ojoaza,Buga,MID,10,,,upl.co.ug match sheet + season list,0,0,1,0,6,16.67,16.67,66.67,0,https://upl.co.ug/player/moses-ojoaza-buga/
 Lugazi FC,Jeremy,Matata,FWD,11,,,upl.co.ug match sheet + season list,0,0,0,0,7,28.57,14.29,57.14,0,https://upl.co.ug/player/jeremy-matata/
@@ -198,10 +247,16 @@ Lugazi FC,Christopher,Birungi,MID,12,,,upl.co.ug match sheet + season list,0,0,0
 Lugazi FC,John Kokas,Alou,MID,13,,,upl.co.ug match sheet + season list,1,0,0,0,9,0.00,33.33,66.67,0,https://upl.co.ug/player/john-kokas-alou/
 Lugazi FC,Adam,Muteesasira,MID,14,,,upl.co.ug match sheet + season list,0,0,2,0,12,16.67,25.00,58.33,0,https://upl.co.ug/player/adam-muteesasira/
 Lugazi FC,Musa,Ssali,DEF,15,,,upl.co.ug match sheet + season list,0,0,0,0,8,12.50,37.50,50.00,0,https://upl.co.ug/player/musa-ssali/
+Lugazi FC,Abdul,Kalanzi,FWD,16,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/abdul-kalanzi/
+Lugazi FC,Dickson,Mataama,FWD,17,Uganda,,upl.co.ug season list + player page,0,0,0,0,9,22.22,22.22,55.56,0,https://upl.co.ug/player/dickson-mataama/
 Lugazi FC,Frank,Mulimi,DEF,19,,,upl.co.ug match sheet + season list,0,4,2,0,13,15.38,23.08,61.54,0,https://upl.co.ug/player/frank-mulimi/
+Lugazi FC,Amos,Etoju,MID,20,Uganda,,upl.co.ug season list + player page,0,0,0,0,5,20.00,0.00,80.00,0,https://upl.co.ug/player/amos-etoju/
 Lugazi FC,Emmanuel,Munoobi,DEF,21,,,upl.co.ug match sheet + season list,0,0,0,0,5,40.00,0.00,60.00,0,https://upl.co.ug/player/emmanuel-munoobi/
+Lugazi FC,Francis,Onekalit,FWD,22,Uganda,,upl.co.ug season list + player page,0,0,1,1,5,0.00,0.00,100.00,0,https://upl.co.ug/player/frncis-onekalite/
+Lugazi FC,Umar,Kyebatala,FWD,23,Uganda,,upl.co.ug season list + player page,0,0,0,0,6,16.67,0.00,83.33,0,https://upl.co.ug/player/umar-kyebatala/
 Lugazi FC,Richard,Ayiko,DEF,24,,,upl.co.ug match sheet + season list,1,0,4,0,12,16.67,25.00,58.33,0,https://upl.co.ug/player/richard-ayiko/
 Lugazi FC,Alex,Akankwasa,DEF,25,,,upl.co.ug match sheet + season list,0,0,0,0,3,0.00,0.00,100.00,0,https://upl.co.ug/player/alex-akankwasa/
+Lugazi FC,Mukasa,Amuli,MID,28,Uganda,,upl.co.ug season list + player page,0,0,2,0,5,0.00,40.00,60.00,0,https://upl.co.ug/player/mukasa-amuli/
 Lugazi FC,Cromwel Rwothomio,Abang,FWD,29,,,upl.co.ug match sheet + season list,3,0,0,0,11,18.18,27.27,54.55,0,https://upl.co.ug/player/cromwel-rwothomio/
 Lugazi FC,Muhammad,Kakooza,GK,36,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/muhammad-kakooza/
 Lugazi FC,Allan Batali,Igama,GK,38,,,upl.co.ug match sheet + season list,0,0,0,0,6,0.00,50.00,50.00,0,https://upl.co.ug/player/allan-batali-igama/
@@ -228,43 +283,57 @@ Maroons FC,Emmanuel Derrick,Were,GK,18,,,upl.co.ug match sheet + season list,0,0
 Maroons FC,Derrick,Ochan,GK,19,,,upl.co.ug match sheet + season list,0,0,0,0,8,25.00,37.50,37.50,0,https://upl.co.ug/player/derrick-ochan/
 Maroons FC,Patrick,Bayiga,DEF,20,,,upl.co.ug match sheet + season list,0,0,2,0,10,30.00,20.00,50.00,0,https://upl.co.ug/player/patrick-bayiga/
 Maroons FC,Godwin Daniel,Kitagenda,DEF,21,,,upl.co.ug match sheet + season list,0,0,0,0,3,0.00,33.33,66.67,0,https://upl.co.ug/player/godwin-daniel-kitagenda/
+Maroons FC,Kevin,Ssekimbegga,DEF,22,Uganda,,upl.co.ug season list + player page,0,0,0,0,4,0.00,0.00,100.00,0,https://upl.co.ug/player/kevin-ssekimbega/
 Maroons FC,Hilary,Adima,MID,23,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Maroons FC,Ronald Mawa,Andabati,MID,25,,,upl.co.ug match sheet + season list,0,0,0,0,5,20.00,20.00,60.00,0,https://upl.co.ug/player/ronald-andabati/
+Maroons FC,Darius,Ojok,FWD,26,Uganda,,upl.co.ug season list + player page,1,0,0,0,5,40.00,0.00,60.00,0,https://upl.co.ug/player/darius-ojok/
 Maroons FC,Innocent,Biyika,DEF,27,,,upl.co.ug match sheet + season list,0,0,0,0,2,0.00,0.00,100.00,0,https://upl.co.ug/player/innocent-biyika/
 Maroons FC,Aaryan,Badoni,DEF,28,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/aaryan-badoni/
+Maroons FC,Brian,Nkuubi,MID,30,Uganda,,upl.co.ug season list + player page,0,2,2,0,9,33.33,22.22,44.44,0,https://upl.co.ug/player/brian-nkuubi/
+Maroons FC,Ismael,Alli,FWD,38,Uganda,,upl.co.ug season list + player page,1,0,0,0,5,40.00,0.00,60.00,0,https://upl.co.ug/player/ismael-alli/
 Maroons FC,Habibu,Kintu,MID,39,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Maroons FC,Jamal,Ssemwogerere,MID,40,,,upl.co.ug match sheet + season list,0,1,2,0,8,25.00,25.00,50.00,0,https://upl.co.ug/player/jamal-ssemwogerere/
 Maroons FC,Ashiraf,Kavuma,MID,41,,,upl.co.ug match sheet + season list,0,0,0,0,3,33.33,0.00,66.67,0,https://upl.co.ug/player/ashiraf-kavuma/
 Mbarara City FC,Bashir Bravo,Ssekagya,GK,1,,,upl.co.ug match sheet + season list,0,0,1,0,8,25.00,37.50,37.50,0,https://upl.co.ug/player/bashir-ssekagya/
 Mbarara City FC,Karim,Ramathan,DEF,2,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/karim-ramadhan/
 Mbarara City FC,Innocent Wafula,Esimu,DEF,3,,,upl.co.ug match sheet + season list,0,0,0,0,3,33.33,33.33,33.33,0,https://upl.co.ug/player/noah-wafula/
+Mbarara City FC,Ivan,Bogere,FWD,4,Uganda,,upl.co.ug season list + player page,0,1,1,0,9,22.22,22.22,55.56,0,https://upl.co.ug/player/ivan-bogere/
 Mbarara City FC,Solomon Ali,Okwalinga,MID,5,,,upl.co.ug match sheet + season list,0,0,0,0,2,0.00,100.00,0.00,0,https://upl.co.ug/player/solomon-okwalinga/
 Mbarara City FC,Ronald,Edwok,MID,7,,,upl.co.ug match sheet + season list,2,0,1,0,11,18.18,27.27,54.55,0,https://upl.co.ug/player/ronald-edwok/
 Mbarara City FC,Ian,Amanya,MID,8,,,upl.co.ug match sheet + season list,0,0,4,0,12,25.00,25.00,50.00,0,https://upl.co.ug/player/ian-amanya/
 Mbarara City FC,Brian,Aheebwa,FWD,9,,,upl.co.ug match sheet + season list,1,1,1,0,12,25.00,25.00,50.00,0,https://upl.co.ug/player/brian-ahebwa/
 Mbarara City FC,Clinton Davico,Kamugisha,FWD,10,,,upl.co.ug match sheet + season list,0,0,1,0,12,16.67,25.00,58.33,0,https://upl.co.ug/player/clinton-mugisha/
+Mbarara City FC,Sadat,Nsubuga,FWD,11,Uganda,,upl.co.ug season list + player page,0,0,0,0,4,25.00,0.00,75.00,0,https://upl.co.ug/player/sadat-nsubuga/
 Mbarara City FC,Rashid,Mahad,MID,12,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Mbarara City FC,Reagan,Matege,DEF,15,,,upl.co.ug match sheet + season list,0,0,1,0,9,22.22,33.33,44.44,0,https://upl.co.ug/player/reagan-matege/
 Mbarara City FC,Eric,Tumwine,DEF,16,,,upl.co.ug match sheet + season list,1,1,1,0,9,33.33,11.11,55.56,0,https://upl.co.ug/player/eric-tumwine/
 Mbarara City FC,Kenneth,Wanagoli,MID,17,,,upl.co.ug match sheet + season list,1,0,1,0,5,40.00,20.00,40.00,0,https://upl.co.ug/player/kenneth-wanagoli/
+Mbarara City FC,Derrick,Emukule,GK,18,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/derrick-emikule/
 Mbarara City FC,Gabriel,Eragu,DEF,19,,,upl.co.ug match sheet + season list,0,0,0,0,13,23.08,23.08,53.85,0,https://upl.co.ug/player/gabriel-eragu/
+Mbarara City FC,Augustine Gadaffi,Kacancu,MID,20,Uganda,,upl.co.ug season list + player page,1,0,1,0,6,33.33,0.00,66.67,0,https://upl.co.ug/player/augustine-kacancu/
 Mbarara City FC,Faruku,Katongole,DEF,23,,,upl.co.ug match sheet + season list,0,0,1,0,5,40.00,0.00,60.00,0,https://upl.co.ug/player/farouk-katongole/
+Mbarara City FC,Bright Joseph,Vuni,DEF,24,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/bright-joseph-vuni/
 Mbarara City FC,Rogers,Mugisha,FWD,25,,,upl.co.ug match sheet + season list,1,2,2,1,11,27.27,27.27,45.45,0,https://upl.co.ug/player/rogers-mugisha/
 Mbarara City FC,Muhammed,Kanyike,MID,26,,,upl.co.ug match sheet + season list,0,0,3,0,13,23.08,23.08,53.85,0,https://upl.co.ug/player/muhammed-kanyike/
 Mbarara City FC,Fredrick,Ayebale,MID,27,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Mbarara City FC,Abudul Malik,Bironse,FWD,28,,,upl.co.ug match sheet + season list,0,0,3,0,10,20.00,20.00,60.00,0,https://upl.co.ug/player/abudul-malik-bironse/
 Mbarara City FC,Thomas,Kakaire,MID,30,,,upl.co.ug match sheet + season list,0,0,0,0,12,16.67,25.00,58.33,0,https://upl.co.ug/player/thomas-kakaire-2/
 Mbarara City FC,Stuart Hussein,Kafuluma,MID,36,,,upl.co.ug match sheet + season list,0,0,0,0,5,20.00,0.00,80.00,0,https://upl.co.ug/player/stuart-hussein-kafuluma/
+Mbarara City FC,Isaac,Arinda,FWD,40,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,0.00,0.00,100.00,0,https://upl.co.ug/player/isaac-arinda/
 Mbarara City FC,Iran,Musinguzi,MID,41,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Mbarara City FC,Patrick,Abaho,MID,44,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Mbarara City FC,Ambrose,Arinda,DEF,45,,,upl.co.ug match sheet + season list,0,0,2,1,10,20.00,20.00,60.00,0,https://upl.co.ug/player/ambrose-arinda/
 Mbarara City FC,Hassan,Akoragye,MID,50,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+NEC FC,Samson,Kiirya,GK,1,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/samson-kiirya/
+NEC FC,Jacob,Okao,DEF,2,Uganda,,upl.co.ug season list + player page,0,0,0,0,9,77.78,11.11,11.11,0,https://upl.co.ug/player/jacob-okoa/
+NEC FC,Warren,Buule,DEF,3,Uganda,,upl.co.ug season list + player page,0,0,1,0,6,66.67,33.33,0.00,0,https://upl.co.ug/player/warren-buule/
 NEC FC,Tonny,Atukunda,MID,4,,,upl.co.ug match sheet + season list,0,1,0,0,8,75.00,0.00,25.00,0,https://upl.co.ug/player/tonny-atukunda/
 NEC FC,Daniel,Shabene,MID,5,,,upl.co.ug match sheet + season list,0,0,1,0,14,71.43,14.29,14.29,0,https://upl.co.ug/player/daniel-shabene/
 NEC FC,Ibrahim,Kiyemba,DEF,6,,,upl.co.ug match sheet + season list,0,0,0,0,8,87.50,12.50,0.00,0,https://upl.co.ug/player/ibrahim-kiyemba/
 NEC FC,Emmanuel,Ajo,FWD,7,,,upl.co.ug match sheet + season list,0,2,2,0,10,70.00,20.00,10.00,0,https://upl.co.ug/player/emmanuel-ajo/
 NEC FC,Marvin,Kavuma,MID,8,,,upl.co.ug match sheet + season list,0,0,0,0,4,50.00,50.00,0.00,0,https://upl.co.ug/player/marvin-kavuma/
 NEC FC,Fahad Aziz,Bayo,FWD,9,,,upl.co.ug match sheet + season list,5,1,1,0,10,70.00,10.00,20.00,0,https://upl.co.ug/player/fahadi-bayo/
+NEC FC,Allan,Mugalu,MID,10,Uganda,,upl.co.ug season list + player page,1,0,1,0,11,72.73,18.18,9.09,0,https://upl.co.ug/player/allan-mugalu/
 NEC FC,Shamiru,Kimwero,DEF,13,,,upl.co.ug match sheet + season list,0,0,0,0,4,100.00,0.00,0.00,0,https://upl.co.ug/player/shamir-kimwero/
 NEC FC,Marvin,Oshaba,FWD,14,,,upl.co.ug match sheet + season list,4,0,1,0,11,72.73,0.00,27.27,0,https://upl.co.ug/player/marvin-oshaba/
 NEC FC,Musitafa,Mujuzi,DEF,15,,,upl.co.ug match sheet + season list,1,0,1,0,8,62.50,25.00,12.50,0,https://upl.co.ug/player/mustafa-mujuzi/
@@ -288,20 +357,28 @@ Ntugasaze FC,Richard,Afayo,GK,1,,,upl.co.ug match sheet + season list,0,0,0,0,6,
 Ntugasaze FC,Godfrey,Kakooza,DEF,2,,,upl.co.ug match sheet + season list,1,1,0,0,5,20.00,20.00,60.00,0,https://upl.co.ug/player/godfrey-kakooza/
 Ntugasaze FC,Joseph,Kafumbe,DEF,3,,,upl.co.ug match sheet + season list,0,0,3,0,7,28.57,14.29,57.14,0,https://upl.co.ug/player/joseph-kafumbe/
 Ntugasaze FC,Apollo,Kagogwe,DEF,5,,,upl.co.ug match sheet + season list,0,0,1,0,13,15.38,15.38,69.23,0,https://upl.co.ug/player/apollo-kagogwe/
+Ntugasaze FC,Fredrick Junior,Mayindi,DEF,6,Uganda,,upl.co.ug season list + player page,0,0,1,0,6,16.67,0.00,83.33,0,https://upl.co.ug/player/fredrick-mayidi/
+Ntugasaze FC,Frank,Yiga,FWD,7,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/frank-yiga/
 Ntugasaze FC,Isaac,Kiberu,MID,8,,,upl.co.ug match sheet + season list,0,0,2,0,10,10.00,20.00,70.00,0,https://upl.co.ug/player/isaac-kiberu/
 Ntugasaze FC,Tevin Kevin,Kyeyune,FWD,9,,,upl.co.ug match sheet + season list,0,1,1,0,7,28.57,14.29,57.14,0,https://upl.co.ug/player/tevin-kevin-kyeyune/
 Ntugasaze FC,Abdallah,Kawanguzi,MID,10,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Ntugasaze FC,Jacob,Opar,MID,11,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Ntugasaze FC,Fahad,Nsamba,MID,12,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Ntugasaze FC,Arafat,Kakonge,MID,13,,,upl.co.ug match sheet + season list,0,0,0,0,8,25.00,0.00,75.00,0,https://upl.co.ug/player/arafat-kakonge/
+Ntugasaze FC,Reagan Steven,Male,FWD,14,Uganda,,upl.co.ug season list + player page,0,0,0,0,6,0.00,0.00,100.00,0,https://upl.co.ug/player/reagan-steven-male/
 Ntugasaze FC,Shafik,Magogo,MID,17,,,upl.co.ug match sheet + season list,1,0,0,0,5,20.00,0.00,80.00,0,https://upl.co.ug/player/shafik-magogo/
+Ntugasaze FC,Tonny,Atugonza,GK,18,Uganda,,upl.co.ug season list + player page,0,0,0,0,4,25.00,0.00,75.00,0,https://upl.co.ug/player/tonny-atugonza/
 Ntugasaze FC,Shafick,Matovu,MID,19,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Ntugasaze FC,Jerome,Otim,MID,20,,,upl.co.ug match sheet + season list,1,2,0,0,11,9.09,18.18,72.73,0,https://upl.co.ug/player/jerome-otim/
+Ntugasaze FC,Badru Jibril,Nsimbe,FWD,21,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,0.00,0.00,100.00,0,https://upl.co.ug/player/badru-jibril-nsimbe/
 Ntugasaze FC,Kenneth,Lukyamuzi,GK,23,,,upl.co.ug match sheet + season list,0,0,1,0,4,25.00,25.00,50.00,0,https://upl.co.ug/player/kenneth-lukyamuzi/
 Ntugasaze FC,Sula,Mpanga,MID,24,,,upl.co.ug match sheet + season list,0,0,1,0,2,0.00,0.00,100.00,0,https://upl.co.ug/player/sula-mpanga/
+Ntugasaze FC,Daglas,Oyirwoth,DEF,25,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/daglas-oyirwoth/
 Ntugasaze FC,James,Tekakwo,MID,26,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+Ntugasaze FC,Johnson,Odongo,FWD,29,Uganda,,upl.co.ug season list + player page,0,0,0,0,5,20.00,20.00,60.00,0,https://upl.co.ug/player/johnson-odongo/
 Ntugasaze FC,Ronald,Kaye,FWD,30,,,upl.co.ug match sheet + season list,2,0,1,0,10,10.00,20.00,70.00,0,https://upl.co.ug/player/ronald-kaye/
 Ntugasaze FC,Jimmy,Ndalambi,DEF,32,,,upl.co.ug match sheet + season list,0,0,0,0,7,0.00,14.29,85.71,0,https://upl.co.ug/player/jimmy-ndalambi/
+Ntugasaze FC,Yassintah,Sabir,FWD,33,Uganda,,upl.co.ug season list + player page,0,1,0,0,4,25.00,0.00,75.00,0,https://upl.co.ug/player/yassin-sabir/
 Ntugasaze FC,Charles Okello,Batiibwe,MID,35,,,upl.co.ug match sheet + season list,0,1,1,0,10,10.00,20.00,70.00,0,https://upl.co.ug/player/charles-okello-batiibwe/
 Ntugasaze FC,Mido Haikhan,Karutha,MID,37,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Ntugasaze FC,Mahadi,Mugerwa,MID,38,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
@@ -311,24 +388,35 @@ Police FC,Samon,Oloka,GK,1,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,
 Police FC,Tabu,Oryem,DEF,2,,,upl.co.ug match sheet + season list,0,0,0,0,2,0.00,50.00,50.00,0,https://upl.co.ug/player/tabu-oryem/
 Police FC,Richard,Matovu,DEF,3,,,upl.co.ug match sheet + season list,1,1,3,1,9,33.33,33.33,33.33,0,https://upl.co.ug/player/richard-matovu/
 Police FC,Benon,Tahomera,DEF,4,,,upl.co.ug match sheet + season list,0,0,1,0,4,25.00,25.00,50.00,0,https://upl.co.ug/player/benon-tahomera/
+Police FC,Diriisa,Masembe,DEF,5,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,100.00,0.00,0.00,0,https://upl.co.ug/player/diriisa-masembe/
 Police FC,Daniel,Jakony,DEF,6,,,upl.co.ug match sheet + season list,0,0,2,0,11,27.27,36.36,36.36,0,https://upl.co.ug/player/daniel-jakony/
 Police FC,Rogers,Kiwanuka,DEF,7,,,upl.co.ug match sheet + season list,2,0,1,0,12,33.33,25.00,41.67,0,https://upl.co.ug/player/rogers-kiwanuka/
+Police FC,Emmanuel,Mugume,MID,8,Uganda,,upl.co.ug season list + player page,0,0,0,0,6,16.67,33.33,50.00,0,https://upl.co.ug/player/emmanuel-mugume/
 Police FC,Bedia Djuma,Ikamba,FWD,9,,,upl.co.ug match sheet + season list,3,0,0,0,13,30.77,30.77,38.46,0,https://upl.co.ug/player/bedia-djuma-ikamba/
 Police FC,Ivan,Mayanja,MID,10,,,upl.co.ug match sheet + season list,1,1,1,0,11,27.27,27.27,45.45,0,https://upl.co.ug/player/ivan-mayanja/
 Police FC,Lawrence,Tezikya,FWD,11,,,upl.co.ug match sheet + season list,0,0,1,0,7,28.57,28.57,42.86,0,https://upl.co.ug/player/lawrence-tezikya/
 Police FC,Denis Glosh,Ojara,DEF,12,,,upl.co.ug match sheet + season list,0,0,0,0,7,14.29,42.86,42.86,0,https://upl.co.ug/player/denis-ojara/
+Police FC,Samuel,Kayongo,MID,13,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,0.00,0.00,100.00,0,https://upl.co.ug/player/samuel-kayongo/
 Police FC,Allan,Bukenya,DEF,14,,,upl.co.ug match sheet + season list,0,0,0,0,4,25.00,25.00,50.00,0,https://upl.co.ug/player/allan-bukenya/
+Police FC,Siraje,Ssentamu,MID,15,Uganda,,upl.co.ug season list + player page,0,0,1,0,7,28.57,28.57,42.86,0,https://upl.co.ug/player/sirajje-sentamu/
 Police FC,Saidi,Kyeyune,MID,16,,,upl.co.ug match sheet + season list,0,1,3,1,8,50.00,25.00,25.00,0,https://upl.co.ug/player/saidi-kyeyune/
 Police FC,Charles,Bbaale,FWD,17,,,upl.co.ug match sheet + season list,0,2,0,0,9,33.33,33.33,33.33,0,https://upl.co.ug/player/charles-bbaale/
+Police FC,Hadji,Shukuru,GK,18,Uganda,,upl.co.ug season list + player page,0,0,0,0,6,33.33,16.67,50.00,0,https://upl.co.ug/player/shukuru-hadji/
+Police FC,Deus,Bukenya,DEF,20,Uganda,,upl.co.ug season list + player page,0,0,0,0,3,33.33,0.00,66.67,0,https://upl.co.ug/player/deus-bukenya/
 Police FC,Najib,Fesali,DEF,21,,,upl.co.ug match sheet + season list,0,0,1,0,9,33.33,33.33,33.33,0,https://upl.co.ug/player/najib-fesali/
 Police FC,Samuel Kayongo,Ssekamatte,FWD,23,,,upl.co.ug match sheet + season list,0,0,0,0,8,12.50,37.50,50.00,0,https://upl.co.ug/player/sam-kayongo-ssekamatte/
 Police FC,Ali Arshavin,Bayo,MID,24,,,upl.co.ug match sheet + season list,1,0,0,0,10,40.00,30.00,30.00,0,https://upl.co.ug/player/ali-bayo/
 Police FC,Mathias,Muwanga,GK,25,,,upl.co.ug match sheet + season list,0,0,1,0,7,28.57,42.86,28.57,0,https://upl.co.ug/player/mathias-muwanga/
+Police FC,Hakiramu Shafiq,Muzanyi,DEF,26,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,100.00,0.00,0.00,0,https://upl.co.ug/player/hakiramu-shafiq-muzanyi/
 Police FC,Ashiraf,Mulindi,MID,30,,,upl.co.ug match sheet + season list,0,0,1,0,5,40.00,40.00,20.00,0,https://upl.co.ug/player/ashraf-mulindi/
 Police FC,Muhammed,Biafulo,MID,33,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+Police FC,Junior Emmanuel,Ojok,MID,34,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,0.00,0.00,100.00,0,https://upl.co.ug/player/junior-emmanuel-ojok/
 Police FC,Simon,Olele,GK,36,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/simon-olele/
 Police FC,Abudshakur Ramsey,Jemba,MID,38,,,upl.co.ug match sheet + season list,4,0,2,0,11,27.27,27.27,45.45,0,https://upl.co.ug/player/abudshakur-ramsey-jemba/
+Police FC,Patrick,Kagulire,DEF,40,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,0.00,0.00,100.00,0,https://upl.co.ug/player/patrick-kagulire/
 Police FC,Stephen,Namaisi,DEF,41,,,upl.co.ug match sheet + season list,0,0,2,0,11,36.36,27.27,36.36,0,https://upl.co.ug/player/stephen-namaisi/
+Police FC,Innocent Engwedo,Denguz,MID,43,,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/innocent-engwedo-denguz/
+Police FC,Henry,Kayemba,MID,44,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/henry-kayemba/
 SC Villa,Hassan Muyomba,Matovu,GK,1,,,upl.co.ug match sheet + season list,0,0,0,0,4,75.00,25.00,0.00,0,https://upl.co.ug/player/matovu-hassan-muyomba/
 SC Villa,Arnold,Odong,DEF,2,,,upl.co.ug match sheet + season list,0,0,2,0,14,64.29,21.43,14.29,0,https://upl.co.ug/player/arnold-odong/
 SC Villa,Andrew,Okumu,DEF,3,,,upl.co.ug match sheet + season list,1,0,4,0,13,61.54,23.08,15.38,0,https://upl.co.ug/player/andrew-okumu/
@@ -339,6 +427,7 @@ SC Villa,Ibrahim,Kasinde,FWD,7,,,upl.co.ug match sheet + season list,1,5,2,0,14,
 SC Villa,Joel Derrick,Munanira,MID,8,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 SC Villa,Frank,Ssebuufu,FWD,9,,,upl.co.ug match sheet + season list,7,4,1,0,14,64.29,21.43,14.29,0,https://upl.co.ug/player/ssebuufu/
 SC Villa,Patrick Jonah,Kakande,FWD,10,,,upl.co.ug match sheet + season list,4,0,0,0,14,64.29,21.43,14.29,0,https://upl.co.ug/player/patrick-jonah-kakande/
+SC Villa,Reagan,Mpande,FWD,11,Uganda,,upl.co.ug season list + player page,1,0,0,0,3,66.67,33.33,0.00,0,https://upl.co.ug/player/reagan-mpande/
 SC Villa,Najib,Yiga,MID,17,,,upl.co.ug match sheet + season list,2,0,0,0,10,60.00,20.00,20.00,0,https://upl.co.ug/player/najib-iga/
 SC Villa,David,Lukwago,GK,18,,,upl.co.ug match sheet + season list,0,0,0,0,11,63.64,18.18,18.18,0,https://upl.co.ug/player/david-lukwago/
 SC Villa,Geofrey,Gagganga,MID,20,,,upl.co.ug match sheet + season list,0,0,0,0,4,50.00,50.00,0.00,0,https://upl.co.ug/player/geofrey-gagganga/
@@ -365,10 +454,13 @@ UPDF FC,Abasi Faizal,Kiberu,MID,6,,,upl.co.ug match sheet (not on the season lis
 UPDF FC,Emmanuel Manu,Ochen,MID,7,,,upl.co.ug match sheet + season list,0,0,4,0,11,36.36,18.18,45.45,0,https://upl.co.ug/player/emmanuel-manu-ochen/
 UPDF FC,Musa,Matovu,FWD,8,,,upl.co.ug match sheet + season list,0,0,0,0,1,0.00,100.00,0.00,0,https://upl.co.ug/player/sam-matovu-2/
 UPDF FC,Amos,Muwonge,FWD,9,,,upl.co.ug match sheet + season list,0,0,0,0,4,0.00,0.00,100.00,0,https://upl.co.ug/player/amos-muwonge/
+UPDF FC,Hussein Hassan,Zzinda,MID,10,Uganda,,upl.co.ug season list + player page,1,1,0,0,11,36.36,18.18,45.45,0,https://upl.co.ug/player/hussein-hassan-zzinda/
 UPDF FC,Shafic,Kakande,FWD,11,,,upl.co.ug match sheet + season list,0,0,0,0,8,25.00,25.00,50.00,0,https://upl.co.ug/player/shafic-kakande/
+UPDF FC,Innocent Ramos,Asiimwe,DEF,12,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,0.00,100.00,0.00,0,https://upl.co.ug/player/innocent-assimwe/
 UPDF FC,Swaibu Kasujja,Kalule,DEF,15,,,upl.co.ug match sheet + season list,0,0,0,1,5,0.00,20.00,80.00,0,https://upl.co.ug/player/swaibu-kasujja-kalule/
 UPDF FC,Aggrey,Kiirya,DEF,16,,,upl.co.ug match sheet + season list,0,0,4,1,8,37.50,25.00,37.50,0,https://upl.co.ug/player/aggrey-kiirya/
 UPDF FC,Christopher,Kamagu,DEF,17,,,upl.co.ug match sheet + season list,0,0,1,0,12,33.33,16.67,50.00,0,https://upl.co.ug/player/christopher-kawagu/
+UPDF FC,Richard,Anyama,GK,18,Uganda,,upl.co.ug season list + player page,0,0,0,0,2,0.00,50.00,50.00,0,https://upl.co.ug/player/richard-anyama/
 UPDF FC,Innocent,Ongurucho,MID,19,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 UPDF FC,Derrick,Kato,MID,20,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 UPDF FC,Frank Gladison,Mugisa,MID,22,,,upl.co.ug match sheet + season list,0,0,0,0,7,42.86,0.00,57.14,0,https://upl.co.ug/player/frank-gladison-mugisa/
@@ -380,6 +472,7 @@ UPDF FC,Shamulan,Kamya,GK,27,,,upl.co.ug match sheet + season list,0,0,0,0,10,40
 UPDF FC,Herbert,Kibirango,MID,28,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 UPDF FC,Asaph,Ssegujja,MID,30,,,upl.co.ug match sheet + season list,1,0,0,0,11,36.36,18.18,45.45,0,https://upl.co.ug/player/asaph-ssegujja/
 UPDF FC,Arode,Ayesiga,MID,37,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+UPDF FC,Joel Ineah,Muhindo,FWD,40,Uganda,,upl.co.ug season list + player page,0,0,0,0,3,0.00,66.67,33.33,0,https://upl.co.ug/player/joel-ineah-muhindo/
 UPDF FC,Jonathan,Poro,MID,41,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 UPDF FC,Joel,Kigenyi,MID,42,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 UPDF FC,Stephen Edema,Kandaruku,MID,43,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
@@ -390,18 +483,28 @@ URA FC,Norman,Namanya,MID,4,,,upl.co.ug match sheet + season list,0,0,0,1,10,40.
 URA FC,Ronald,Otti,DEF,5,,,upl.co.ug match sheet + season list,0,0,1,0,6,66.67,16.67,16.67,0,https://upl.co.ug/player/ronald-otti/
 URA FC,Marvin,Nyanzi,MID,6,,,upl.co.ug match sheet + season list,0,0,1,0,3,33.33,0.00,66.67,0,https://upl.co.ug/player/marvin-nyanzi/
 URA FC,Moses Aliro,Okabo,FWD,7,,,upl.co.ug match sheet + season list,5,0,1,0,11,54.55,9.09,36.36,0,https://upl.co.ug/player/moses-arilo/
+URA FC,Nicholas,Kabonge,MID,8,Uganda,,upl.co.ug season list + player page,0,0,0,0,3,33.33,33.33,33.33,0,https://upl.co.ug/player/nicholas-kabonge/
 URA FC,Eric,Okutu,FWD,9,,,upl.co.ug match sheet + season list,0,1,0,0,4,25.00,0.00,75.00,0,https://upl.co.ug/player/eric-okutu/
 URA FC,Laban,Tibiita,MID,10,,,upl.co.ug match sheet + season list,1,0,0,0,8,62.50,12.50,25.00,0,https://upl.co.ug/player/laban-tibiita/
 URA FC,Nelson,Senkatuka,FWD,11,,,upl.co.ug match sheet + season list,2,2,0,0,9,55.56,22.22,22.22,0,https://upl.co.ug/player/nelson-senkatuka/
 URA FC,Dissan,Galiwango,DEF,12,,,upl.co.ug match sheet + season list,4,1,3,0,11,45.45,18.18,36.36,0,https://upl.co.ug/player/dissan-galiwango/
+URA FC,Elvis,Ssekajjugo,FWD,14,Uganda,,upl.co.ug season list + player page,0,0,0,0,2,100.00,0.00,0.00,0,https://upl.co.ug/player/elvis-ssekajjugo/
+URA FC,Joshua Letti,Lubwama,MID,15,Uganda,,upl.co.ug season list + player page,0,1,2,0,8,62.50,12.50,25.00,0,https://upl.co.ug/player/joshua-lubwama/
+URA FC,Sharif,Lubega,DEF,16,Uganda,,upl.co.ug season list + player page,0,0,1,0,2,0.00,0.00,100.00,0,https://upl.co.ug/player/sharif-lubega/
 URA FC,Arthur,Kiggundu,DEF,17,,,upl.co.ug match sheet + season list,0,0,1,0,10,40.00,20.00,40.00,0,https://upl.co.ug/player/arthur-kiggundu/
 URA FC,Crispas,Kusiima,GK,18,,,upl.co.ug match sheet + season list,0,0,0,0,4,25.00,25.00,50.00,0,https://upl.co.ug/player/crispas-kusiima/
+URA FC,Abraham Tusubira,Kakensa,FWD,19,Uganda,,upl.co.ug season list + player page,2,0,1,0,5,60.00,0.00,40.00,0,https://upl.co.ug/player/abraham-tusubira/
 URA FC,Ibrahim,Wamannah,MID,20,,,upl.co.ug match sheet + season list,0,0,1,0,10,60.00,20.00,20.00,0,https://upl.co.ug/player/ibrahim-wamannah/
+URA FC,Muhammed,Kyeyune,MID,21,Uganda,,upl.co.ug season list + player page,0,0,0,0,1,0.00,100.00,0.00,0,https://upl.co.ug/player/mohamed-kyeyune/
 URA FC,Mikidadi,Ssenyonga,FWD,22,,,upl.co.ug match sheet + season list,0,1,0,0,9,33.33,22.22,44.44,0,https://upl.co.ug/player/mikidadi-ssenyonga/
 URA FC,Moses Waiswa,Ndhondhi,MID,23,,,upl.co.ug match sheet + season list,0,1,1,0,11,54.55,18.18,27.27,0,https://upl.co.ug/player/moses-waiswa/
+URA FC,Isma,Mugulusi,MID,24,Uganda,,upl.co.ug season list + player page,2,2,0,0,8,62.50,0.00,37.50,0,https://upl.co.ug/player/ismah-mugulusi/
+URA FC,John Innocent,Kisolo,MID,26,Uganda,,upl.co.ug season list + player page,0,1,3,0,8,37.50,12.50,50.00,0,https://upl.co.ug/player/john-innocent-kisolo/
 URA FC,Denis Luzige,Kisiriko,FWD,28,,,upl.co.ug match sheet + season list,2,1,0,0,6,50.00,33.33,16.67,0,https://upl.co.ug/player/denis-luzige-kisiriko/
+URA FC,Abdu,Magada,GK,29,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/abdul-magada/
 URA FC,Godfrey,Sekibengo,MID,30,,,upl.co.ug match sheet + season list,1,0,1,0,11,54.55,18.18,27.27,0,https://upl.co.ug/player/godfrey-sekibengo/
 URA FC,Muhammad,Ssekkeba,GK,32,,,upl.co.ug match sheet + season list,0,0,0,0,1,0.00,0.00,100.00,0,https://upl.co.ug/player/muhammad-ssekeba/
+URA FC,Alex,Yiga,MID,44,Uganda,,upl.co.ug season list + player page,0,0,1,0,2,0.00,50.00,50.00,0,https://upl.co.ug/player/alex-yiga/
 URA FC,Fred Junior,Muhanguzi,MID,53,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Vipers SC,Loyce Mbaba,Marius,GK,1,,,upl.co.ug match sheet + season list,0,0,0,0,11,54.55,18.18,27.27,0,https://upl.co.ug/player/mbaba-loyce-marius/
 Vipers SC,Jacques Mangoba,Iyadi,DEF,2,,,upl.co.ug match sheet + season list,0,1,0,0,7,57.14,14.29,28.57,0,https://upl.co.ug/player/mangoba-jacqes-iyadi/
@@ -409,19 +512,29 @@ Vipers SC,Derrick,Ndahiro,DEF,3,,,upl.co.ug match sheet + season list,0,0,0,0,6,
 Vipers SC,Princewill Biweribo,Tarabina,DEF,4,,,upl.co.ug match sheet + season list,1,0,1,0,12,50.00,16.67,33.33,0,https://upl.co.ug/player/tarabina-biweribo-princewill/
 Vipers SC,Bady Kevin,Dasylva,DEF,5,,,upl.co.ug match sheet + season list,1,1,3,0,12,58.33,16.67,25.00,1,https://upl.co.ug/player/kevin-dasylva-bady/
 Vipers SC,Chukwuma,Odili,MID,7,,,upl.co.ug match sheet + season list,1,0,1,0,8,62.50,25.00,12.50,0,https://upl.co.ug/player/chukwuma-odili/
+Vipers SC,Enock,Ssebagala,MID,8,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/enock-ssebagala/
 Vipers SC,Cesar Lobi,Manzoki,FWD,9,,,upl.co.ug match sheet + season list,3,1,1,0,7,71.43,14.29,14.29,0,https://upl.co.ug/player/caesar-manzoki/
 Vipers SC,Faruku,Miya,MID,10,,,upl.co.ug match sheet + season list,1,3,0,0,12,50.00,16.67,33.33,0,https://upl.co.ug/player/miya-faruku/
+Vipers SC,Milton,Karisa,FWD,11,Uganda,,upl.co.ug season list + player page,2,0,0,0,6,66.67,0.00,33.33,0,https://upl.co.ug/player/milton-karisa/
 Vipers SC,Yunus Junior,Ssentamu,FWD,12,,,upl.co.ug match sheet + season list,0,0,0,0,9,55.56,11.11,33.33,0,https://upl.co.ug/player/yunus-ssentamu/
 Vipers SC,Nicholas,Mwere,DEF,13,,,upl.co.ug match sheet + season list,0,0,2,0,6,66.67,0.00,33.33,0,https://upl.co.ug/player/nicholas-mwere/
+Vipers SC,Enock,Luyima,DEF,15,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/enock-luyima/
 Vipers SC,Hilary Panuel,Mukundane,DEF,16,,,upl.co.ug match sheet + season list,0,0,0,0,7,42.86,14.29,42.86,0,https://upl.co.ug/player/hilary-mukundane/
 Vipers SC,Isaac,Ogwang,FWD,17,,,upl.co.ug match sheet + season list,0,0,0,0,2,50.00,0.00,50.00,0,https://upl.co.ug/player/isaac-ogwang/
 Vipers SC,Paul Patrick,Mbowa,MID,18,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/patrick-paul-mbowa/
 Vipers SC,Jack,Komakech,GK,19,,,upl.co.ug match sheet + season list,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/jack-komakech/
 Vipers SC,Denis,Kiggundu,GK,20,,,upl.co.ug match sheet + season list,0,0,0,0,2,50.00,0.00,50.00,0,https://upl.co.ug/player/denis-kiggundu/
+Vipers SC,Gusto Wa Ilungo,Mulongo,FWD,21,Democratic Republic of the Congo,,upl.co.ug season list + player page,4,2,0,0,12,50.00,16.67,33.33,0,https://upl.co.ug/player/gusto-wa-ilungo-mulongo/
 Vipers SC,Marvin Joseph,Youngman,MID,22,,,upl.co.ug match sheet + season list,0,0,0,0,7,57.14,0.00,42.86,0,https://upl.co.ug/player/joseph-youngman-marvin/
+Vipers SC,Joel,Sserunjogi,MID,24,Uganda,,upl.co.ug season list + player page,0,1,3,0,12,50.00,16.67,33.33,0,https://upl.co.ug/player/joel-sserunjogi/
 Vipers SC,AbdulKarim,Watambala,MID,25,,,upl.co.ug match sheet + season list,0,3,1,0,13,53.85,15.38,30.77,0,https://upl.co.ug/player/karim-watambala/
 Vipers SC,Kenneth,Kimera,FWD,26,,,upl.co.ug match sheet + season list,2,0,0,0,6,66.67,0.00,33.33,0,https://upl.co.ug/player/kenneth-kimera/
+Vipers SC,Arafat Kiza,Usama,MID,27,Uganda,,upl.co.ug season list + player page,4,3,0,0,11,45.45,18.18,36.36,0,https://upl.co.ug/player/arafat-usama/
+Vipers SC,Annest,Ankunda,FWD,29,Uganda,,upl.co.ug season list + player page,0,0,0,0,2,50.00,0.00,50.00,0,https://upl.co.ug/player/annest-ankunda/
+Vipers SC,Ashraf,Mandela,DEF,31,Uganda,,upl.co.ug season list + player page,1,2,0,0,9,55.56,22.22,22.22,0,https://upl.co.ug/player/ashiraf-mandela/
 Vipers SC,Amour,Munogera,MID,34,,,upl.co.ug match sheet + season list,0,1,0,0,3,100.00,0.00,0.00,0,https://upl.co.ug/player/amour-munogera/
+Vipers SC,Beyuku Glodi,Munsi,FWD,35,Democratic Republic of the Congo,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/beyuku-glodi-munsi/
 Vipers SC,George,Kato,FWD,36,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
 Vipers SC,George,Isingoma,FWD,37,,,upl.co.ug match sheet (not on the season list),,,,,,,,,,
+Vipers SC,Denis,Mugerwa,GK,40,Uganda,,upl.co.ug season list + player page,0,0,0,0,0,0.00,0.00,0.00,0,https://upl.co.ug/player/denis-mugerwa-2/
 Vipers SC,Abubakali,Walusimbi,MID,77,,,upl.co.ug match sheet + season list,2,1,2,0,8,62.50,0.00,37.50,0,https://upl.co.ug/player/abubakali-walusimbi/

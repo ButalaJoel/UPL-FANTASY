@@ -205,7 +205,82 @@ async function main() {
     }
     await maybeFinishGameweek(g.id);
   }
-  // 4. Analysts: the demo analysts are assigned to every match of the next gameweek that has none.
+  // 4. Match sheets: line-ups and events of matches nobody tracked live -------------------
+  type Report = {
+    date: string; home: string; away: string; source?: string; missing?: string;
+    home_starters: number[]; home_bench: number[]; away_starters: number[]; away_bench: number[];
+    events: { code: string; minute: number; side: 'HOME' | 'AWAY'; shirt: number; second?: number }[];
+  };
+  let reports: Report[] = [];
+  try {
+    reports = JSON.parse(readFileSync(join(DATA_DIR, 'match-reports.json'), 'utf8')).reports ?? [];
+  } catch {
+    reports = [];
+  }
+  const recorder = await prisma.user.findFirst({ where: { role: { in: ['SUPER_ADMIN', 'COMPETITION_ADMIN', 'MATCH_SUPERVISOR'] } }, orderBy: { createdAt: 'asc' } });
+  const { onGameweekActivity: gwActivity } = await import('../src/services/gameweeks.js');
+  const { recomputeFixture } = await import('../src/services/scoringPipeline.js');
+  for (const rep of reports) {
+    const home = clubOf(rep.home);
+    const away = clubOf(rep.away);
+    if (!home || !away || !recorder) continue;
+    const day = eatToUtc(rep.date, '00:00');
+    const fx = await prisma.fixture.findFirst({
+      where: { homeClubId: home.id, awayClubId: away.id, kickoffAt: { gte: day, lt: new Date(day.getTime() + 86400_000) } },
+      include: { _count: { select: { events: true, squad: true } } },
+    });
+    // Only a match that nobody has started tracking: never overwrite work done in Data Ops.
+    if (!fx || fx.status !== 'SCHEDULED' || fx._count.events || fx._count.squad) continue;
+    const players = { HOME: await prisma.player.findMany({ where: { clubId: home.id } }), AWAY: await prisma.player.findMany({ where: { clubId: away.id } }) };
+    const byShirt = (side: 'HOME' | 'AWAY', n?: number) => (n == null ? undefined : players[side].find((p) => p.shirtNumber === n && p.status !== 'UNAVAILABLE'));
+    const squad: { fixtureId: string; playerId: string; side: 'HOME' | 'AWAY'; isStarter: boolean; shirtNumber: number | null; position: Position }[] = [];
+    for (const [side, starters, bench] of [['HOME', rep.home_starters, rep.home_bench], ['AWAY', rep.away_starters, rep.away_bench]] as const) {
+      for (const [list, isStarter] of [[starters, true], [bench, false]] as const) {
+        for (const n of list) {
+          const p = byShirt(side, n);
+          if (p) squad.push({ fixtureId: fx.id, playerId: p.id, side, isStarter, shirtNumber: p.shirtNumber, position: p.position as Position });
+          else console.log(`sync-upl: ${rep.home} v ${rep.away}: no ${side === 'HOME' ? rep.home : rep.away} player with shirt ${n}`);
+        }
+      }
+    }
+    const t0 = fx.kickoffAt.getTime();
+    const evs: { code: string; minute: number; side: 'HOME' | 'AWAY' | null; playerId: string | null; secondaryPlayerId: string | null }[] = [
+      { code: 'MATCH_START', minute: 0, side: null, playerId: null, secondaryPlayerId: null },
+    ];
+    const timeline = [...rep.events].sort((a, b) => a.minute - b.minute);
+    let halfDone = false;
+    const half = () => {
+      if (halfDone) return;
+      halfDone = true;
+      evs.push({ code: 'HALF_TIME', minute: 45, side: null, playerId: null, secondaryPlayerId: null }, { code: 'SECOND_HALF_START', minute: 45, side: null, playerId: null, secondaryPlayerId: null });
+    };
+    for (const e of timeline) {
+      if (e.minute > 45) half();
+      const p = byShirt(e.side, e.shirt);
+      if (!p) continue;
+      evs.push({ code: e.code, minute: e.minute, side: e.side, playerId: p.id, secondaryPlayerId: byShirt(e.side, e.second)?.id ?? null });
+    }
+    half();
+    evs.push({ code: 'FULL_TIME', minute: 90, side: null, playerId: null, secondaryPlayerId: null });
+    const done = new Date(t0 + 110 * 60_000);
+    const note = `Loaded from the official match sheet${rep.source ? ` (${rep.source})` : ''}.${rep.missing ? ` Still to add: ${rep.missing}` : ''}`;
+    await prisma.$transaction(async (tx) => {
+      await tx.matchSquadEntry.createMany({ data: squad, skipDuplicates: true });
+      for (const [i, e] of evs.entries()) {
+        const at = new Date(t0 + (e.minute + (e.minute > 45 || e.code === 'SECOND_HALF_START' ? 15 : 0)) * 60_000); // 15 min half-time
+        const ev = await tx.matchEvent.create({
+          data: { ...e, fixtureId: fx.id, sequence: i + 1, status: 'VERIFIED', origin: 'IMPORTED', sourceId: source?.id ?? null, recordedById: recorder.id, clientEventId: `upl-sheet-${fx.id}-${i}`, clientRecordedAt: at, verifiedAt: new Date() },
+        });
+        await tx.eventVerification.create({ data: { eventId: ev.id, decision: 'AUTO', note: 'Official match sheet' } });
+      }
+      await tx.fixture.update({ where: { id: fx.id }, data: { status: 'COMPLETED', startedAt: new Date(t0), finishedAt: done, completedAt: done, notes: note } });
+    });
+    if (fx.gameweekId) await gwActivity(fx.gameweekId);
+    await recomputeFixture(fx.id);
+    console.log(`sync-upl: ${rep.home} v ${rep.away}: loaded ${squad.length} players and ${evs.length} events from the match sheet (completed, ready to publish in Data Ops)`);
+  }
+
+  // 5. Analysts: the demo analysts are assigned to every match of the next gameweek that has none.
   const next = await prisma.gameweek.findFirst({ where: { seasonId: season.id, status: { in: ['UPCOMING', 'LIVE'] } }, orderBy: { number: 'asc' }, include: { fixtures: { include: { assignments: true } } } });
   const analysts = await prisma.user.findMany({ where: { role: 'MATCH_ANALYST' }, orderBy: { email: 'asc' }, take: 2 });
   if (next && analysts.length) {

@@ -436,3 +436,30 @@ export interface ClubResponse {
   totals: { goalsFor: number; goalsAgainst: number; cleanSheets: number; yellowCards: number; redCards: number; squadSize: number };
 }
 export type SeasonStatsRow = Pick<Player, 'id' | 'firstName' | 'lastName' | 'position' | 'price' | 'status' | 'club'> & { seasonStats: NonNullable<Player['seasonStats']> };
+
+export interface PotwCandidate {
+  player: { id: string; firstName: string; lastName: string; position: Position; club: Club };
+  points: number;
+  match: string;
+  votes: number;
+  pct: number;
+}
+export interface PotwPoll {
+  gameweek: { id: string; number: number; name: string };
+  totalVotes: number;
+  myVote: string | null;
+  candidates: PotwCandidate[];
+}
+
+export interface CoverageResponse {
+  clubs: number;
+  players: number;
+  played: number;
+  scheduled: number;
+  tracked: number;
+  events: number;
+  verified: number;
+  eventTypes: number;
+  analysts: number;
+  sources: { name: string; kind: string; attribution: string | null; url: string | null }[];
+}

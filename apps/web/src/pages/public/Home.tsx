@@ -1,5 +1,6 @@
 import { useClubs, useNewsFeed, useNewsStories, useTable } from '@kiwanja/client';
 import { LeagueTable } from '../../components/season';
+import { PotwVote } from '../../components/PotwVote';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Radio, Trophy } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -108,6 +109,8 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      <PotwVote />
 
       {mine.data?.team && (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

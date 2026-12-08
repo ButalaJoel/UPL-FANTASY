@@ -8,6 +8,7 @@ import { useMeta } from './hooks/data';
 import { ForgotPage, LoginPage, RegisterPage, ResetPage } from './pages/public/Auth';
 import { ClubPage } from './pages/public/Club';
 import { TablePage } from './pages/public/Table';
+import { DataStoryPage } from './pages/public/DataStory';
 import { CreateTeamPage } from './pages/public/CreateTeam';
 import { FixturesPage } from './pages/public/Fixtures';
 import { HomePage } from './pages/public/Home';
@@ -79,6 +80,7 @@ export function App() {
         <Route path="match/:id" element={<MatchCentrePage />} />
         <Route path="stats" element={<StatsPage />} />
         <Route path="table" element={<TablePage />} />
+        <Route path="data" element={<DataStoryPage />} />
         <Route path="clubs/:id" element={<ClubPage />} />
         <Route path="leagues" element={<LeaguesPage />} />
         <Route path="leagues/:id" element={<LeaguePage />} />

@@ -7,6 +7,7 @@ import { Countdown } from '@/components/Countdown';
 import { FixtureRow } from '@/components/FixtureRow';
 import { NewsTile, StoryCarousel } from '@/components/News';
 import { LeagueTable } from '@/components/Season';
+import { PotwVote } from '@/components/PotwVote';
 import { Button, Card, Empty, Ionicons, Loading, Notice, Screen, SectionTitle, Stat, StatGrid, type } from '@/components/ui';
 
 export default function Home() {
@@ -98,7 +99,11 @@ export default function Home() {
       ) : null}
 
       <View style={{ paddingHorizontal: 16, gap: 16 }}>
-        <Notice>Real 2026/27 StarTimes UPL results, squads and season stats. Live match events are logged by our own analysts.</Notice>
+        <Pressable onPress={() => router.push('/data')}>
+          <Notice>Real 2026/27 StarTimes UPL results, squads and season stats. Live match events are logged by our own analysts. Tap to see how.</Notice>
+        </Pressable>
+
+        <PotwVote />
 
         {mine.data?.team && (
           <StatGrid>

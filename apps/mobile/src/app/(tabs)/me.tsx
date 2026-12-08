@@ -57,6 +57,8 @@ export default function Me() {
         {user && <Item icon="stats-chart-outline" label="Season history" detail="Points per gameweek" onPress={() => router.push('/history')} />}
         {user && team.data?.team && <Item icon="swap-horizontal" label="Transfers" onPress={() => router.push('/transfers')} />}
         <Item icon="search-outline" label="Players" detail="Prices, form and statistics" onPress={() => router.push('/players')} />
+        <Item icon="podium-outline" label="UPL table" detail="Standings, form and club pages" onPress={() => router.push('/fixtures?view=table')} />
+        <Item icon="analytics-outline" label="How our data is collected" detail="From the stadium to your phone" onPress={() => router.push('/data')} />
         <Item icon="server-outline" label="Server" detail={currentServer()} onPress={() => router.push('/settings')} />
       </Card>
       {user && <Button variant="ghost" icon="log-out-outline" title="Sign out" onPress={() => signOut()} />}

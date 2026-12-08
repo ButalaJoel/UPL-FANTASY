@@ -173,6 +173,7 @@ model User {
   newsArticles   NewsArticle[]
   newsImages     NewsImage[]
   syncLogs       SyncLog[]
+  fanVotes       FanVote[]
 
   @@map("users")
 }
@@ -361,6 +362,7 @@ model Player {
   transfersIn     FantasyTransfer[]      @relation("in")
   priceChanges    PlayerPriceChange[]
   metrics         PlayerMetric[]
+  fanVotes        FanVote[]
 
   @@index([clubId])
   @@index([position])
@@ -397,6 +399,7 @@ model Gameweek {
   scores    FantasyGameweekScore[]
   transfers FantasyTransfer[]
   points    PlayerFixturePoints[]
+  fanVotes  FanVote[]
   h2h       HeadToHeadMatch[]
 
   @@unique([seasonId, number])
@@ -914,4 +917,21 @@ model NewsImage {
   uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
 
   @@map("news_images")
+}
+
+/// Fan vote for the Player of the Week: one vote per fan per gameweek (can be changed while open).
+model FanVote {
+  id         String   @id @default(cuid())
+  userId     String
+  gameweekId String
+  playerId   String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameweek   Gameweek @relation(fields: [gameweekId], references: [id], onDelete: Cascade)
+  player     Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameweekId])
+  @@index([gameweekId, playerId])
+  @@map("fan_votes")
 }

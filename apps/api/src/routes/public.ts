@@ -114,6 +114,27 @@ publicRouter.get(
   }),
 );
 
+/** Live coverage numbers for the public "How our data is collected" page. */
+publicRouter.get(
+  '/stats/coverage',
+  ah(async (_req, res) => {
+    const season = await currentSeason();
+    const [clubs, players, played, scheduled, tracked, events, verified, eventTypes, sources, analysts] = await Promise.all([
+      prisma.club.count(),
+      prisma.player.count({ where: { active: true } }),
+      prisma.fixture.count({ where: { seasonId: season.id, status: { in: [...RESULT_STATUSES] } } }),
+      prisma.fixture.count({ where: { seasonId: season.id, status: 'SCHEDULED' } }),
+      prisma.fixture.count({ where: { seasonId: season.id, events: { some: {} } } }),
+      prisma.matchEvent.count(),
+      prisma.matchEvent.count({ where: { status: 'VERIFIED' } }),
+      prisma.eventType.count(),
+      prisma.dataSource.findMany({ where: { active: true }, select: { name: true, kind: true, attribution: true, url: true } }),
+      prisma.user.count({ where: { role: { in: ['MATCH_ANALYST', 'MATCH_SUPERVISOR'] } } }),
+    ]);
+    res.json({ clubs, players, played, scheduled, tracked, events, verified, eventTypes, sources, analysts });
+  }),
+);
+
 /** Official season totals (from the UPL site plus our tracking), for the stats hub. */
 publicRouter.get(
   '/stats/season',

@@ -20,6 +20,7 @@ import { matchesRouter } from './routes/ops/matches.js';
 import { newsAdminRouter } from './routes/ops/news.js';
 import { systemRouter } from './routes/ops/system.js';
 import { publicRouter } from './routes/public.js';
+import { votesRouter } from './routes/votes.js';
 
 export function createApp() {
   const app = express();
@@ -50,6 +51,7 @@ export function createApp() {
   app.use('/api/leagues', leaguesRouter);
   app.use('/api/notifications', notificationsRouter);
   app.use('/api/news', newsRouter);
+  app.use('/api/votes', votesRouter);
   // Data operations platform (role-restricted)
   app.use('/api/ops/football', footballRouter);
   app.use('/api/ops/matches', matchesRouter);

@@ -124,6 +124,7 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <footer className="mx-auto hidden max-w-6xl px-4 pb-8 text-xs text-ink/40 md:block">
+        <Link to="/data" className="mr-2 font-semibold text-pitch">How our data is collected</Link>
         {BRAND.name}: {BRAND.disclaimer}
       </footer>
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 backdrop-blur md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
@@ -219,6 +220,7 @@ export function DataNotice() {
   return (
     <div className="flex items-center gap-2 rounded-xl bg-sky/10 px-3 py-2 text-xs text-sky">
       <Database className="h-4 w-4 shrink-0" /> Real 2026/27 StarTimes UPL results, squads and season stats. Live match events are logged by our own analysts.
+      <Link to="/data" className="ml-auto shrink-0 font-semibold underline">How it works</Link>
     </div>
   );
 }

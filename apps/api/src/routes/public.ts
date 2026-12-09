@@ -47,7 +47,7 @@ publicRouter.get(
 const RESULT_STATUSES = ['FULL_TIME', 'COMPLETED', 'PUBLISHED'] as const;
 const fixtureInclude = { homeClub: { select: clubLite }, awayClub: { select: clubLite }, gameweek: { select: { id: true, number: true, name: true } } } as const;
 
-async function leagueTable(seasonId: string) {
+export async function leagueTable(seasonId: string) {
   const [clubs, results] = await Promise.all([
     prisma.club.findMany({ select: clubLite }),
     prisma.fixture.findMany({ where: { seasonId, status: { in: [...RESULT_STATUSES] } }, select: { id: true, homeClubId: true, awayClubId: true, homeScore: true, awayScore: true, kickoffAt: true } }),

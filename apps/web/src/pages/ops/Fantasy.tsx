@@ -6,17 +6,18 @@ import { Link } from 'react-router-dom';
 import { ErrorBox, Field, Loading, PageHeader, Tabs } from '../../components/ui';
 import { useAuth } from '../../hooks/auth';
 import { useGameweeks } from '../../hooks/data';
+import { PrizesAdmin, SetPiecesAdmin } from './FantasyContent';
 import { api } from '../../lib/api';
 import { dateTime } from '../../lib/format';
 
-type Tab = 'gameweeks' | 'scoring' | 'rules' | 'leagues';
+type Tab = 'gameweeks' | 'scoring' | 'rules' | 'leagues' | 'setpieces' | 'prizes';
 
 export function OpsFantasyPage() {
   const [tab, setTab] = useState<Tab>('scoring');
   return (
     <div>
       <PageHeader title="Fantasy management" subtitle="Every rule here is configuration, not code. Changes recalculate points from the event log." />
-      <div className="mb-4 max-w-xl">
+      <div className="mb-4 max-w-3xl">
         <Tabs
           value={tab}
           onChange={setTab}
@@ -25,6 +26,8 @@ export function OpsFantasyPage() {
             { value: 'gameweeks', label: 'Gameweeks' },
             { value: 'rules', label: 'Game rules' },
             { value: 'leagues', label: 'Leagues & cups' },
+            { value: 'setpieces', label: 'Set pieces' },
+            { value: 'prizes', label: 'Prizes' },
           ]}
         />
       </div>
@@ -32,6 +35,8 @@ export function OpsFantasyPage() {
       {tab === 'gameweeks' && <Gameweeks />}
       {tab === 'rules' && <GameRulesEditor />}
       {tab === 'leagues' && <LeaguesAdmin />}
+      {tab === 'setpieces' && <SetPiecesAdmin />}
+      {tab === 'prizes' && <PrizesAdmin />}
     </div>
   );
 }

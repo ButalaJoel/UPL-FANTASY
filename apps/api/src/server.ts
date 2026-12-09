@@ -3,6 +3,7 @@ import { createApp } from './app.js';
 import { config } from './config.js';
 import { prisma } from './db.js';
 import { initRealtime } from './lib/realtime.js';
+import { sendDeadlineReminders } from './services/deadlineReminders.js';
 import { runNewsImport } from './services/newsImport.js';
 import { recomputeFixture } from './services/scoringPipeline.js';
 
@@ -30,6 +31,9 @@ setInterval(async () => {
 const importNews = () => runNewsImport().catch((e) => console.error('news-import failed', e));
 setTimeout(importNews, 60_000).unref();
 setInterval(importNews, 20 * 60_000).unref();
+
+/** Fantasy deadline reminders (a day and two hours before), checked every 10 minutes. */
+setInterval(() => sendDeadlineReminders().catch((e) => console.error('deadline reminders failed', e)), 10 * 60_000).unref();
 
 server.listen(config.port, () => {
   console.log(`UPL Fantasy API listening on http://localhost:${config.port}`);

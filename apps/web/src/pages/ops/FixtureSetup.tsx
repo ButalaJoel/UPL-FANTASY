@@ -59,7 +59,7 @@ function LineupEditor({ fixtureId, side, club, squad, locked }: { fixtureId: str
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <ClubCrest club={club} size={28} />
         <h3 className="flex-1 font-display text-lg font-bold">{club.name}</h3>
-        <span className={`chip ${starters === 11 ? 'bg-pitch-50 text-pitch-700' : 'bg-clay-50 text-clay-600'}`}>{starters}/11 starters</span>
+        <span className={`chip ${starters === 11 ? 'bg-win-50 text-win-700' : 'bg-clay-50 text-clay-600'}`}>{starters}/11 starters</span>
         <span className="chip bg-ink/5">{inSquad} in squad</span>
       </div>
       {!locked && (

@@ -12,6 +12,9 @@ import { DataStoryPage } from './pages/public/DataStory';
 import { CreateTeamPage } from './pages/public/CreateTeam';
 import { FixturesPage } from './pages/public/Fixtures';
 import { HomePage } from './pages/public/Home';
+import { FantasyHomePage } from './pages/public/FantasyHome';
+import { ExplorePage } from './pages/public/Explore';
+import { MorePage } from './pages/public/More';
 import { CupPage, LeaguePage, LeaguesPage } from './pages/public/Leagues';
 import { MatchCentrePage } from './pages/public/MatchCentre';
 import { MyTeamPage, TeamViewPage } from './pages/public/MyTeam';
@@ -72,6 +75,9 @@ export function App() {
         <Route path="register" element={<RegisterPage />} />
         <Route path="forgot-password" element={<ForgotPage />} />
         <Route path="reset-password" element={<ResetPage />} />
+        <Route path="fantasy" element={<FantasyHomePage />} />
+        <Route path="explore" element={<ExplorePage />} />
+        <Route path="more" element={<MorePage />} />
         <Route path="news" element={<NewsPage />} />
         <Route path="news/:slug" element={<ArticlePage />} />
         <Route path="players" element={<PlayersPage />} />

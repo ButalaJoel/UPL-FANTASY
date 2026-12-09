@@ -23,7 +23,8 @@ function Item({ icon, label, detail, onPress, badge }: { icon: IconName; label: 
   );
 }
 
-export default function Me() {
+/** More: your account, notifications, settings and information about the app. */
+export default function More() {
   const { user, signOut } = useAuth();
   const team = useMyTeam(!!user);
   const notes = useNotifications(!!user);
@@ -56,8 +57,6 @@ export default function Me() {
         {user && <Item icon="notifications-outline" label="Notifications" badge={notes.data?.unread} onPress={() => router.push('/notifications')} />}
         {user && <Item icon="stats-chart-outline" label="Season history" detail="Points per gameweek" onPress={() => router.push('/history')} />}
         {user && team.data?.team && <Item icon="swap-horizontal" label="Transfers" onPress={() => router.push('/transfers')} />}
-        <Item icon="search-outline" label="Players" detail="Prices, form and statistics" onPress={() => router.push('/players')} />
-        <Item icon="podium-outline" label="UPL table" detail="Standings, form and club pages" onPress={() => router.push('/fixtures?view=table')} />
         <Item icon="analytics-outline" label="How our data is collected" detail="From the stadium to your phone" onPress={() => router.push('/data')} />
         <Item icon="server-outline" label="Server" detail={currentServer()} onPress={() => router.push('/settings')} />
       </Card>

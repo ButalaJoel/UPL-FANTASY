@@ -11,7 +11,7 @@ export function NewsCover({ a, className, label = true }: { a: Pick<NewsSummary,
   const src = newsImageUrl(a.coverImageUrl);
   if (src) return <img src={src} alt="" loading="lazy" className={clsx('h-full w-full object-cover', className)} />;
   return (
-    <div className={clsx('pitch-bg flex h-full w-full flex-col items-center justify-center gap-1 text-white/90', className)}>
+    <div className={clsx('league-bg flex h-full w-full flex-col items-center justify-center gap-1 text-white/90', className)}>
       <Newspaper className="h-8 w-8 text-gold" />
       {label && <span className="px-2 text-center font-display text-xs font-bold uppercase tracking-wider">{a.category}</span>}
     </div>

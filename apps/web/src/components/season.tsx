@@ -1,10 +1,11 @@
-import { useFollow, type FormResult, type TableRow } from '@kiwanja/client';
+import { COMPETITIONS, useFollow, type Competition, type FormResult, type TableRow } from '@kiwanja/client';
 import clsx from 'clsx';
 import { Heart } from 'lucide-react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ClubCrest } from './brand';
+import { ClubCrest, LogoMark } from './brand';
 
-const FORM_STYLE: Record<FormResult, string> = { W: 'bg-pitch text-white', D: 'bg-ink/15 text-ink', L: 'bg-clay text-white' };
+const FORM_STYLE: Record<FormResult, string> = { W: 'bg-win text-white', D: 'bg-ink/15 text-ink', L: 'bg-clay text-white' };
 
 export function FormPills({ form, size = 'sm' }: { form: FormResult[]; size?: 'sm' | 'md' }) {
   if (!form.length) return <span className="text-xs text-ink/40">-</span>;
@@ -104,5 +105,36 @@ export function FollowButton({ kind, id, light, className }: { kind: 'club' | 'p
       <Heart className={clsx('h-4 w-4', f.following && 'fill-clay text-clay')} />
       {f.following ? 'Following' : 'Follow'}
     </button>
+  );
+}
+
+/**
+ * Competition picker on the Season pages. The UPL is live; the other Ugandan competitions are listed
+ * so fans see what is coming, and switch on as we start collecting their data.
+ */
+export function CompetitionBar() {
+  const [soon, setSoon] = useState<Competition | null>(null);
+  return (
+    <div className="mx-auto max-w-6xl px-4 pb-3">
+      <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4">
+        {COMPETITIONS.map((c) => (
+          <button
+            key={c.id}
+            onClick={() => setSoon(c.live ? null : soon?.id === c.id ? null : c)}
+            className={clsx('flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-xs font-bold ring-1 transition', c.live ? 'bg-ink text-white ring-ink' : soon?.id === c.id ? 'bg-gold-50 text-ink ring-gold' : 'bg-white text-ink/60 ring-ink/10 hover:ring-ink/30')}
+            aria-pressed={c.live}
+          >
+            {c.live ? <LogoMark className="h-5 w-5 rounded" /> : <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-[9px] font-extrabold text-ink/60">{c.short.slice(0, 2).toUpperCase()}</span>}
+            {c.short}
+            {!c.live && <span className="rounded-full bg-ink/5 px-1.5 py-0.5 text-[9px] uppercase tracking-wide text-ink/50">Soon</span>}
+          </button>
+        ))}
+      </div>
+      {soon && (
+        <p className="mt-2 rounded-xl bg-gold-50 px-3 py-2 text-xs text-ink/70 ring-1 ring-gold/40">
+          <b>{soon.name}</b> ({soon.tier.toLowerCase()}) is coming. We are adding Uganda&apos;s other competitions one by one as we start collecting their fixtures, results and stats.
+        </p>
+      )}
+    </div>
   );
 }

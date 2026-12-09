@@ -494,7 +494,7 @@ function ImportPanel() {
       {results && (
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
           {results.map((r) => (
-            <span key={r.source} className={clsx('chip py-1', r.ok ? 'bg-pitch-50 text-pitch-700' : 'bg-clay-50 text-clay-600')} title={r.error}>
+            <span key={r.source} className={clsx('chip py-1', r.ok ? 'bg-win-50 text-win-700' : 'bg-clay-50 text-clay-600')} title={r.error}>
               {r.ok ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}
               {r.source}: {r.ok ? `${r.imported} new` : `couldn't reach the site`}
             </span>

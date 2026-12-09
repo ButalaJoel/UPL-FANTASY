@@ -98,7 +98,7 @@ export function Pitch({ starters, bench, onSelect, benchLabel = 'Bench' }: { sta
 
 const styles = StyleSheet.create({
   wrap: { borderRadius: 24, overflow: 'hidden' },
-  pitch: { backgroundColor: colors.pitch, paddingVertical: 18, paddingHorizontal: 4, gap: 14 },
+  pitch: { backgroundColor: colors.grass, paddingVertical: 18, paddingHorizontal: 4, gap: 14 },
   row: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
   slot: { width: 70, alignItems: 'center' },
   shirtWrap: { borderRadius: 30, padding: 2 },
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   label: { marginTop: 3, width: '100%', borderRadius: 6, overflow: 'hidden' },
   name: { backgroundColor: colors.white, color: colors.ink, fontSize: 10, fontWeight: '800', textAlign: 'center', paddingVertical: 2, paddingHorizontal: 2 },
   caption: { backgroundColor: colors.ink, color: colors.white, fontSize: 10, fontWeight: '700', textAlign: 'center', paddingVertical: 2, fontVariant: ['tabular-nums'] },
-  bench: { backgroundColor: colors.pitchDark, paddingTop: 8, paddingBottom: 12 },
+  bench: { backgroundColor: colors.grassDark, paddingTop: 8, paddingBottom: 12 },
   benchLabel: { textAlign: 'center', color: 'rgba(255,255,255,.6)', fontSize: 10, fontWeight: '800', letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: 6 },
   benchIndex: { color: 'rgba(255,255,255,.5)', fontSize: 9, fontWeight: '800', marginTop: 2 },
 });

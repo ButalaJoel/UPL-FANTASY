@@ -9,7 +9,7 @@ import { useClubs } from '../../hooks/data';
 import { api } from '../../lib/api';
 import { date } from '../../lib/format';
 
-const COLORS = ['#0E7C66', '#1D4E89', '#8C1C13', '#3D348B', '#BC6C25', '#5F0F40', '#E36414', '#0B1A14'];
+const COLORS = ['#0E7C66', '#1D4E89', '#8C1C13', '#3D348B', '#BC6C25', '#5F0F40', '#E36414', '#0A0B0D'];
 
 export function ProfilePage() {
   const { user } = useAuth();

@@ -22,7 +22,7 @@ function FormStrip({ clubId, list, upcoming }: { clubId: string; list: (Fixture 
         const opp = home ? f.awayClub : f.homeClub;
         const us = home ? f.homeScore : f.awayScore;
         const them = home ? f.awayScore : f.homeScore;
-        const tone = upcoming ? 'bg-ink/5 text-ink/70' : us > them ? 'bg-pitch text-white' : us < them ? 'bg-clay text-white' : 'bg-ink/10 text-ink';
+        const tone = upcoming ? 'bg-ink/5 text-ink/70' : us > them ? 'bg-win text-white' : us < them ? 'bg-clay text-white' : 'bg-ink/10 text-ink';
         return (
           <Link key={f.id} to={`/match/${f.id}`} className="flex flex-col items-center gap-1 rounded-xl p-1 text-center hover:bg-ink/5">
             <span className="text-[10px] font-semibold text-ink/50">GW{f.gameweek?.number ?? '-'}</span>
@@ -76,7 +76,7 @@ export function ClubPage() {
   const coming = data.fixtures.filter((f) => !['FULL_TIME', 'COMPLETED', 'PUBLISHED'].includes(f.status));
   return (
     <div className="space-y-5">
-      <div className="relative overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${club.primaryColor} 0%, ${club.primaryColor} 45%, #0B1A14 100%)` }}>
+      <div className="relative overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${club.primaryColor} 0%, ${club.primaryColor} 45%, #0A0B0D 100%)` }}>
         <div className="flex items-center justify-between p-4">
           <Link to="/table" className="rounded-full bg-black/20 p-2 hover:bg-black/30" aria-label="Back to the table">
             <ArrowLeft className="h-5 w-5" />

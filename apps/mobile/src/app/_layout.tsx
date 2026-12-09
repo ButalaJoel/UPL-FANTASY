@@ -1,4 +1,4 @@
-import { BRAND, AuthProvider, colors, onClientConfigChange, useAuth, useLiveUpdates, useMeta, type LiveNotification } from '@kiwanja/client';
+import { AuthProvider, colors, onClientConfigChange, useAuth, useLiveUpdates, useMeta, type LiveNotification } from '@kiwanja/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
@@ -6,7 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Loading } from '@/components/ui';
+import { Intro } from '@/components/Intro';
 import { hasOnboarded } from '@/lib/onboarding';
 import { bootSession, currentServer } from '@/lib/session';
 
@@ -80,7 +80,8 @@ export default function RootLayout() {
       }),
     );
   }, []);
-  if (!ready) return <Loading label={`Starting ${BRAND.name}…`} />;
+  // While the session boots, show the league-black background so the splash flows into the intro.
+  if (!ready) return <View style={{ flex: 1, backgroundColor: colors.ink }} />;
   return (
     <QueryClientProvider client={queryClient} key={server}>
       <AuthProvider>
@@ -115,6 +116,7 @@ export default function RootLayout() {
         </Stack>
         <LiveBanner />
         <OnboardingGate />
+        <Intro />
       </AuthProvider>
     </QueryClientProvider>
   );

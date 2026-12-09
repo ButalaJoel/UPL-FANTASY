@@ -10,7 +10,7 @@ export function DataStoryPage() {
   const { data } = useCoverage();
   return (
     <div className="space-y-6">
-      <section className="pitch-bg rounded-3xl p-6 text-white shadow-card md:p-10">
+      <section className="league-bg rounded-3xl p-6 text-white shadow-card md:p-10">
         <div className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Uganda's football data, collected in Uganda</div>
         <h1 className="mt-2 max-w-2xl font-display text-3xl font-extrabold leading-tight md:text-5xl">How our match data is collected</h1>
         <p className="mt-3 max-w-xl text-white/80">Every number in this app comes from a clear source: official UPL results and season stats, plus our own analysts logging live events at the stadium.</p>

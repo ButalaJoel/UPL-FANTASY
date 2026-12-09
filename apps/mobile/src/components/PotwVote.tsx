@@ -66,7 +66,7 @@ const s = StyleSheet.create({
   title: { color: colors.white, fontSize: 22, fontWeight: '900' },
   sub: { color: 'rgba(255,255,255,.7)', fontSize: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10, borderRadius: 16, backgroundColor: 'rgba(255,255,255,.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,.1)', overflow: 'hidden' },
-  bar: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: 'rgba(14,124,102,.45)' },
+  bar: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: 'rgba(200,16,46,.28)' },
   name: { color: colors.white, fontWeight: '800', fontSize: 14 },
   meta: { color: 'rgba(255,255,255,.6)', fontSize: 11 },
   pct: { color: colors.white, fontWeight: '900', fontSize: 16 },

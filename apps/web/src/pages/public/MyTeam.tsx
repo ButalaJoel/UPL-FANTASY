@@ -83,7 +83,7 @@ export function PointsView({ view }: { view: TeamGameweekView }) {
     ),
     badge: p.isCaptain ? 'C' : p.isViceCaptain ? 'V' : null,
     muted: !p.counted,
-    tag: p.subbedIn ? <span className="chip bg-pitch text-white">IN</span> : p.subbedOut ? <span className="chip bg-clay text-white">OUT</span> : undefined,
+    tag: p.subbedIn ? <span className="chip bg-win text-white">IN</span> : p.subbedOut ? <span className="chip bg-clay text-white">OUT</span> : undefined,
   });
   const starters = view.picks.filter((p) => p.slot <= 11);
   const bench = view.picks.filter((p) => p.slot > 11);

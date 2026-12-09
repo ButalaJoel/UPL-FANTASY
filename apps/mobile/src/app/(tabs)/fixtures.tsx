@@ -5,7 +5,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { ClubCrest } from '@/components/brand';
-import { LeagueTable } from '@/components/Season';
+import { CompetitionBar, LeagueTable } from '@/components/Season';
 import { FixtureRow } from '@/components/FixtureRow';
 import { Button, Card, Empty, Ionicons, inputStyle, Loading, Screen, Segmented, type } from '@/components/ui';
 
@@ -19,7 +19,9 @@ export default function Season() {
     if (params.view) setView(params.view as View_);
   }, [params.view]);
   const seg = (
-    <Segmented
+    <>
+      <CompetitionBar />
+      <Segmented
       value={view}
       onChange={setView}
       options={[
@@ -28,6 +30,7 @@ export default function Season() {
         { value: 'stats', label: 'Stats' },
       ]}
     />
+    </>
   );
   if (view === 'table') return <TableView seg={seg} />;
   if (view === 'stats') return <StatsView seg={seg} />;

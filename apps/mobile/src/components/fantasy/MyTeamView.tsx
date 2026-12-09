@@ -1,3 +1,4 @@
+import type React from 'react';
 import { colors, dateTime, price, useAuth, useMeta, useMyTeam } from '@kiwanja/client';
 import { router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -6,7 +7,7 @@ import { Countdown } from '@/components/Countdown';
 import { PickTeam, PointsView } from '@/components/TeamViews';
 import { Button, Empty, ErrorView, Ionicons, Loading, Screen, Segmented, Stat, StatGrid, T, type } from '@/components/ui';
 
-export default function MyTeam() {
+export function MyTeamView({ seg }: { seg?: React.ReactNode }) {
   const { user, loading } = useAuth();
   const meta = useMeta();
   const { data, isLoading, error, refetch, isRefetching } = useMyTeam(!!user);
@@ -15,10 +16,11 @@ export default function MyTeam() {
     if (data && !data.live) setTab('pick');
   }, [data]);
 
-  if (loading) return <Loading />;
+  if (loading) return <Screen>{seg}<Loading /></Screen>;
   if (!user)
     return (
       <Screen>
+      {seg}
         <Empty title="Sign in to manage your team" icon="shirt-outline">
           Pick 15 players, choose a captain and score points from every verified event.
         </Empty>
@@ -26,11 +28,13 @@ export default function MyTeam() {
         <Button variant="ghost" title="Create an account" onPress={() => router.push('/register')} />
       </Screen>
     );
-  if (isLoading || !meta.data) return <Loading />;
-  if (error) return <Screen><ErrorView error={error} onRetry={refetch} /></Screen>;
+  if (isLoading || !meta.data) return <Screen>{seg}<Loading /></Screen>;
+  if (error) return <Screen>
+      {seg}<ErrorView error={error} onRetry={refetch} /></Screen>;
   if (!data?.team)
     return (
       <Screen>
+      {seg}
         <Empty title="You don't have a team yet" icon="people-outline">
           Build a 15-player squad within the {price(meta.data.rules.squad.budget)} budget.
         </Empty>
@@ -41,6 +45,7 @@ export default function MyTeam() {
   const info = data.transfersInfo;
   return (
     <Screen onRefresh={refetch} refreshing={isRefetching}>
+      {seg}
       <Stack.Screen
         options={{
           headerTitle: t.name,

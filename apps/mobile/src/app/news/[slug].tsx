@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   cover: { width: '100%', aspectRatio: 16 / 10, backgroundColor: colors.ink },
   kicker: { color: colors.pitch, fontSize: 11, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase', marginTop: 6 },
   title: { fontSize: 28, fontWeight: '800', color: colors.ink, lineHeight: 33, letterSpacing: -0.5 },
-  summary: { fontSize: 17, color: 'rgba(11,26,20,.7)', lineHeight: 24 },
+  summary: { fontSize: 17, color: 'rgba(10,11,13,.7)', lineHeight: 24 },
   meta: { fontSize: 12, color: colors.muted },
   rule: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginVertical: 4 },
   h2: { fontSize: 20, fontWeight: '800', color: colors.ink },

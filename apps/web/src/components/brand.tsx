@@ -1,15 +1,9 @@
 import { BRAND } from '@kiwanja/client';
 import clsx from 'clsx';
 
-/** App mark: a centre circle with a "U". Original artwork, not a league or club logo. */
+/** League logo (one picture file: see BRAND.logoWeb). Our placeholder mark until the official UPL logo is dropped in. */
 export function LogoMark({ className = 'h-8 w-8' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <rect width="64" height="64" rx="16" fill="#0B1A14" />
-      <circle cx="32" cy="32" r="17" fill="none" stroke="#0E7C66" strokeWidth="5" />
-      <path d="M24 19v14a8 8 0 0 0 16 0V19" stroke="#F2B705" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    </svg>
-  );
+  return <img src={BRAND.logoWeb} alt="" className={clsx('shrink-0 object-contain', className)} draggable={false} />;
 }
 
 export function Logo({ sub = BRAND.tagline, light }: { sub?: string; light?: boolean }) {
@@ -40,8 +34,8 @@ export function ClubCrest({ club, size = 28 }: { club?: { shortName: string; pri
 
 /** Shirt shape in club colours for pitch views. */
 export function Shirt({ primary, secondary, gk, size = 44 }: { primary: string; secondary: string; gk?: boolean; size?: number }) {
-  const body = gk ? '#F2B705' : primary;
-  const trim = gk ? '#0B1A14' : secondary;
+  const body = gk ? '#FFCD00' : primary;
+  const trim = gk ? '#0A0B0D' : secondary;
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden className="drop-shadow">
       <path d="M16 4 L8 8 L2 18 L9 22 L12 18 V44 H36 V18 L39 22 L46 18 L40 8 L32 4 C30 8 18 8 16 4 Z" fill={body} stroke="rgba(0,0,0,.25)" strokeWidth="1" />
@@ -60,7 +54,7 @@ export function Avatar({ name, color, url, size = 36 }: { name: string; color?: 
     .toUpperCase();
   if (url) return <img src={url} alt="" style={{ width: size, height: size }} className="rounded-full object-cover" />;
   return (
-    <span style={{ width: size, height: size, background: color ?? '#0E7C66', fontSize: size * 0.38 }} className="inline-flex shrink-0 items-center justify-center rounded-full font-display font-bold text-white">
+    <span style={{ width: size, height: size, background: color ?? '#C8102E', fontSize: size * 0.38 }} className="inline-flex shrink-0 items-center justify-center rounded-full font-display font-bold text-white">
       {initials}
     </span>
   );

@@ -309,7 +309,7 @@ export function CollectPage() {
             <div className="text-[11px] text-white/60">{STATUS_LABEL[f.status]}</div>
           </div>
         </div>
-        <div className={clsx('flex items-center justify-between gap-2 px-3 py-1.5 text-xs', online && !syncError ? 'bg-pitch-700' : 'bg-clay')}>
+        <div className={clsx('flex items-center justify-between gap-2 px-3 py-1.5 text-xs', online && !syncError ? 'bg-win-700' : 'bg-clay')}>
           <span className="flex items-center gap-1.5">
             {online && !syncError ? <Wifi className="h-3.5 w-3.5" /> : <CloudOff className="h-3.5 w-3.5" />}
             {online && !syncError ? 'Online · synced' : `Offline · events are saved on this device${syncError ? ` (${syncError})` : ''}`}

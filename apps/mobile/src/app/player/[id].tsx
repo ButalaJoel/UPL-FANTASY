@@ -34,7 +34,7 @@ export default function PlayerScreen() {
           <Row style={{ flexWrap: 'wrap' }}>
             <Chip label={POSITION_LABELS[p.position]} color="rgba(255,255,255,.18)" textColor={colors.white} />
             <Chip label={price(p.price)} color={colors.gold} />
-            <Chip label={PLAYER_STATUS_LABEL[p.status as keyof typeof PLAYER_STATUS_LABEL] ?? p.status} color={p.status === 'AVAILABLE' ? colors.pitch : colors.clay} textColor={colors.white} />
+            <Chip label={PLAYER_STATUS_LABEL[p.status as keyof typeof PLAYER_STATUS_LABEL] ?? p.status} color={p.status === 'AVAILABLE' ? colors.win : colors.clay} textColor={colors.white} />
             <OriginChip origin={p.origin} />
           </Row>
           <AvailabilityBanner player={p} />
@@ -112,7 +112,7 @@ export default function PlayerScreen() {
             <Text style={type.small}>
               {date(c.createdAt)} · {c.reason}
             </Text>
-            <Text style={{ fontSize: 12, color: c.newPrice > c.oldPrice ? colors.pitch : colors.clay }}>
+            <Text style={{ fontSize: 12, color: c.newPrice > c.oldPrice ? colors.win : colors.clay }}>
               {price(c.oldPrice)} → {price(c.newPrice)}
             </Text>
           </Row>
@@ -124,7 +124,7 @@ export default function PlayerScreen() {
 
 const styles = StyleSheet.create({
   hero: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 24, overflow: 'hidden' },
-  heroShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(11,26,20,.55)' },
+  heroShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(10,11,13,.55)' },
   heroName: { color: colors.white, fontSize: 24, fontWeight: '900' },
   heroSub: { color: 'rgba(255,255,255,.75)', fontSize: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },

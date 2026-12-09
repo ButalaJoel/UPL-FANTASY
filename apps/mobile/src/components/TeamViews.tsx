@@ -39,7 +39,7 @@ export function PointsView({ view }: { view: TeamGameweekView }) {
     captionTone: p.confirmedPoints !== p.provisionalPoints ? 'pending' : 'normal',
     badge: p.isCaptain ? 'C' : p.isViceCaptain ? 'V' : null,
     muted: !p.counted,
-    tag: p.subbedIn ? { label: 'IN', color: colors.pitch } : p.subbedOut ? { label: 'OUT', color: colors.clay } : undefined,
+    tag: p.subbedIn ? { label: 'IN', color: colors.win } : p.subbedOut ? { label: 'OUT', color: colors.clay } : undefined,
   });
   const sorted = [...view.picks].sort((a, b) => a.slot - b.slot);
   const captainId = view.picks.find((p) => p.isCaptain)?.playerId;

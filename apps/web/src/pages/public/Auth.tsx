@@ -10,7 +10,7 @@ function AuthCard({ title, subtitle, children }: { title: string; subtitle: Reac
   return (
     <div className="mx-auto max-w-md pt-4 md:pt-10">
       <div className="card overflow-hidden">
-        <div className="pitch-bg flex items-center gap-3 px-6 py-6 text-white">
+        <div className="league-bg flex items-center gap-3 px-6 py-6 text-white">
           <LogoMark className="h-10 w-10" />
           <div>
             <h1 className="font-display text-xl font-bold">{title}</h1>

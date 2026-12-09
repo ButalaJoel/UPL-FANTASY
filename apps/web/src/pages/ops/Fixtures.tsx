@@ -88,7 +88,7 @@ export function OpsFixturesPage() {
                   <td>
                     <span className="chip bg-ink/5">{STATUS_LABEL[f.status]}</span>
                   </td>
-                  <td>{f._count.squad ? <span className="chip bg-pitch-50 text-pitch-700">{f._count.squad} players</span> : <span className="chip bg-clay-50 text-clay-600">none</span>}</td>
+                  <td>{f._count.squad ? <span className="chip bg-win-50 text-win-700">{f._count.squad} players</span> : <span className="chip bg-clay-50 text-clay-600">none</span>}</td>
                   <td className="text-xs">{f.assignments.map((a) => a.user.displayName).join(', ') || '-'}</td>
                   <td>
                     <OriginBadge origin={f.origin} />

@@ -5,13 +5,14 @@ import { ChevronLeft, ChevronRight, Newspaper, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
+import { useArticleLinker } from './newsHub';
 
 /** Cover picture, or a branded pitch pattern with the section name when an article has none. */
 export function NewsCover({ a, className, label = true }: { a: Pick<NewsSummary, 'coverImageUrl' | 'category'>; className?: string; label?: boolean }) {
   const src = newsImageUrl(a.coverImageUrl);
   if (src) return <img src={src} alt="" loading="lazy" className={clsx('h-full w-full object-cover', className)} />;
   return (
-    <div className={clsx('pitch-bg flex h-full w-full flex-col items-center justify-center gap-1 text-white/90', className)}>
+    <div className={clsx('league-bg flex h-full w-full flex-col items-center justify-center gap-1 text-white/90', className)}>
       <Newspaper className="h-8 w-8 text-gold" />
       {label && <span className="px-2 text-center font-display text-xs font-bold uppercase tracking-wider">{a.category}</span>}
     </div>
@@ -183,8 +184,13 @@ export function StoryViewer({ stories, start, onClose }: { stories: NewsSummary[
   );
 }
 
-/** Renders an article body (paragraphs, "## " headings and pictures). */
+/**
+ * Renders an article body (paragraphs, "## " headings and pictures). Club and player names become links
+ * to their pages, and fantasy words (captain, wildcard...) link to "How to play"; each one once.
+ */
 export function NewsBody({ body }: { body: string }) {
+  const link = useArticleLinker();
+  const used = new Set<string>();
   return (
     <div className="space-y-4 text-[17px] leading-relaxed text-ink/85">
       {parseNewsBody(body).map((b, i) =>
@@ -198,7 +204,7 @@ export function NewsBody({ body }: { body: string }) {
             {b.caption && <figcaption className="mt-1.5 px-4 text-xs text-ink/50 sm:px-0">{b.caption}</figcaption>}
           </figure>
         ) : (
-          <p key={i}>{b.text}</p>
+          <p key={i}>{link(b.text, used)}</p>
         ),
       )}
     </div>

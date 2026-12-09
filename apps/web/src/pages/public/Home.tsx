@@ -1,16 +1,18 @@
-import { useNewsFeed, useNewsStories } from '@kiwanja/client';
+import { buildHallOfFame, useAuth, useClubs, useNewsFeed, useNewsStories, useSeasonStats, useStatuses, useTable, useVideoFeed, type NewsSummary } from '@kiwanja/client';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, Radio, Trophy } from 'lucide-react';
+import { Radio } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Avatar, ClubCrest } from '../../components/brand';
+import { ClubCrest, LogoMark } from '../../components/brand';
 import { FixtureRow } from '../../components/FixtureRow';
-import { DataNotice } from '../../components/layouts';
-import { NewsTile, StoryCarousel } from '../../components/news';
-import { Countdown, Empty, Loading, Stat } from '../../components/ui';
-import { useAuth } from '../../hooks/auth';
-import { useGameweeks, useMeta, type Fixture, type Player } from '../../hooks/data';
+import { NewsRow } from '../../components/news';
+import { CardStrip, FameCard, HeroSlider, HubEmpty, HubSection, NewsCard, PartnersStrip, StatsProviderBadge, StatusRow, targetHref, VideoCard } from '../../components/newsHub';
+import { PotwVote } from '../../components/PotwVote';
+import { QuizCard } from '../../components/Quiz';
+import { LeagueTable } from '../../components/season';
+import { Loading } from '../../components/ui';
+import { useMeta, type Fixture } from '../../hooks/data';
 import { api } from '../../lib/api';
-import { dateTime, isLive, price } from '../../lib/format';
+import { isLive } from '../../lib/format';
 
 export interface Standings {
   gameweek: { id: string; number: number; status: string } | null;
@@ -18,149 +20,186 @@ export interface Standings {
   rows: { rank: number; teamId: string; teamName: string; manager: { displayName: string; avatarColor: string; avatarUrl: string | null }; totalPoints: number; confirmedTotal: number; gameweekPoints: number; gameweekConfirmed: number }[];
 }
 
+const items = (feed: { data?: { pages: { items: NewsSummary[] }[] } }) => feed.data?.pages[0]?.items ?? [];
+
+/**
+ * The News tab, top to bottom: statuses, the hero slider, small news cards, the table, features,
+ * more news, matchweek moments, the hall of fame, quiz and polls, fantasy and club news, videos,
+ * community projects, and the league's partners.
+ */
 export function HomePage() {
   const { user } = useAuth();
   const { data: meta } = useMeta();
-  const gws = useGameweeks();
   const current = meta?.currentGameweek;
-  const next = meta?.nextGameweek;
   const fixtures = useQuery({ queryKey: ['fixtures', 'gw', current?.number], queryFn: () => api<Fixture[]>(`/fixtures?gameweek=${current!.number}`), enabled: !!current });
-  const nextFixtures = useQuery({ queryKey: ['fixtures', 'gw', next?.number], queryFn: () => api<Fixture[]>(`/fixtures?gameweek=${next!.number}`), enabled: !!next && next.id !== current?.id });
-  const board = useQuery({ queryKey: ['leagues', 'overall', 'top'], queryFn: () => api<Standings>('/leagues/overall?limit=5') });
-  const mine = useQuery({ queryKey: ['fantasy', 'me'], queryFn: () => api<{ team: { id: string; name: string; totalPoints: number } | null; rank: number; live: { score: { net: number; confirmed: number } | null } | null }>('/fantasy/me'), enabled: !!user });
-  const leaders = useQuery({ queryKey: ['stats', 'leaders'], queryFn: () => api<{ points: (Player & { stats: { totalPoints: number } })[] }>('/stats/leaders') });
+  const statuses = useStatuses();
   const stories = useNewsStories();
-  const news = useNewsFeed(undefined, 6);
-  const latest = news.data?.pages[0]?.items ?? [];
-  const gwInfo = gws.data?.find((g) => g.id === current?.id);
+  const table = useTable();
+  const stats = useSeasonStats();
+  const clubs = useClubs();
+  const feed = useNewsFeed(undefined, 24);
+  const features = useNewsFeed('Feature', 6);
+  const moments = useNewsFeed('Matchweek Moments', 6);
+  const fantasy = useNewsFeed('Fantasy Tips', 6);
+  const clubNews = useNewsFeed('Club News', 6);
+  const community = useNewsFeed('Community', 6);
+  const highlights = useNewsFeed('Highlights', 6);
+  const videos = useVideoFeed(12);
+
+  const all = items(feed);
+  const featured = feed.data?.pages[0]?.featured;
+  const slides = [...(featured ? [featured] : []), ...all.filter((a) => a.id !== featured?.id && a.coverImageUrl)].slice(0, 5);
+  const used = new Set(slides.map((a) => a.id));
+  const cards = all.filter((a) => !used.has(a.id)).slice(0, 6);
+  cards.forEach((a) => used.add(a.id));
+  const more = all.filter((a) => !used.has(a.id)).slice(0, 8);
+  const vids = videos.data?.items ?? [];
+  const suggested = vids[0];
+  const archive = vids.slice(1);
+  const fame = buildHallOfFame(table.data?.rows, stats.data);
   const liveFixtures = fixtures.data?.filter((f) => isLive(f.status)) ?? [];
+  const followed = new Set(user?.followedClubIds ?? []);
+  const clubList = [...(clubs.data ?? [])].sort((a, b) => Number(followed.has(b.id)) - Number(followed.has(a.id)));
+  const momentItems = items(moments).length ? items(moments) : all.filter((a) => a.category === 'Player of the Week' || a.category === 'Team of the Week').slice(0, 6);
 
   return (
-    <div className="space-y-6">
-      <StoryCarousel stories={stories.data} />
-
-      <section className="pitch-bg relative overflow-hidden rounded-3xl p-5 text-white shadow-card md:p-8">
-        <div className="relative z-10 grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-end">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-[0.2em] text-gold">{meta?.season.competition} · {meta?.season.name}</div>
-            <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight md:text-5xl">
-              Every tap at the stadium.
-              <br />
-              Points on your phone.
-            </h1>
-            <p className="mt-3 max-w-lg text-sm text-white/80">Fantasy football powered by our own match analysts. Goals are logged live, verified by a second analyst, and scored in seconds.</p>
-            {!mine.data?.team && (
-              <Link to={user ? '/create-team' : '/register'} className="btn-gold mt-5">
-                Pick your squad <ArrowRight className="h-4 w-4" />
-              </Link>
-            )}
-          </div>
-          {next && (
-            <div className="rounded-2xl bg-ink/40 p-4 ring-1 ring-white/15 backdrop-blur">
-              <div className="text-xs font-semibold uppercase tracking-wide text-white/60">{next.name} deadline</div>
-              <div className="mt-1 font-display text-3xl font-bold">
-                <Countdown to={next.deadlineAt} />
-              </div>
-              <div className="text-xs text-white/60">{dateTime(next.deadlineAt)}</div>
+    <div className="space-y-7">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <LogoMark className="h-9 w-9" />
+          <div className="leading-none">
+            <h1 className="font-display text-2xl font-extrabold">News</h1>
+            <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-ink/45">
+              {meta?.season.name} season
             </div>
-          )}
-        </div>
-      </section>
-
-      <DataNotice />
-
-      {latest.length > 0 && (
-        <section>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-display text-xl font-bold">Latest news</h2>
-            <Link to="/news" className="text-sm font-semibold text-pitch">
-              All news
-            </Link>
           </div>
-          <div className="scrollbar-none -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1">
-            {latest.map((a) => (
-              <NewsTile key={a.id} a={a} className="w-[62vw] max-w-[240px] shrink-0 snap-start" />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {mine.data?.team && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Stat accent label={`${current?.name ?? 'Gameweek'} points`} value={mine.data.live?.score?.net ?? 0} hint={mine.data.live?.score ? `${mine.data.live.score.confirmed} confirmed` : 'Line-up not yet locked'} />
-          <Stat label="Total points" value={mine.data.team.totalPoints} hint={mine.data.team.name} />
-          <Stat label="Overall rank" value={mine.data.rank ? `#${mine.data.rank}` : '-'} />
-          <Stat label="Average / highest" value={`${gwInfo?.averagePoints ?? 0} / ${gwInfo?.highestPoints ?? 0}`} hint={current?.name} />
         </div>
-      )}
-
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <section className="card p-4">
-          <div className="mb-2 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 font-display text-lg font-bold">
-              {liveFixtures.length > 0 && <Radio className="h-4 w-4 animate-pulse text-clay" />}
-              {current?.name ?? 'Fixtures'}
-            </h2>
-            <Link to="/fixtures" className="text-sm font-semibold text-pitch">
-              All fixtures
-            </Link>
-          </div>
-          {fixtures.isLoading ? <Loading /> : fixtures.data?.map((f) => <FixtureRow key={f.id} f={f} />)}
-          {nextFixtures.data && nextFixtures.data.length > 0 && (
-            <>
-              <h3 className="mb-1 mt-4 text-xs font-bold uppercase tracking-wide text-ink/50">Next up · {next?.name}</h3>
-              {nextFixtures.data.slice(0, 8).map((f) => (
-                <FixtureRow key={f.id} f={f} />
-              ))}
-            </>
-          )}
-        </section>
-
-        <div className="space-y-6">
-          <section className="card p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="flex items-center gap-2 font-display text-lg font-bold">
-                <Trophy className="h-5 w-5 text-gold" /> Overall leaders
-              </h2>
-              <Link to="/leagues" className="text-sm font-semibold text-pitch">
-                Leagues
-              </Link>
-            </div>
-            {board.data?.rows.length ? (
-              <ol className="space-y-1">
-                {board.data.rows.map((r) => (
-                  <li key={r.teamId}>
-                    <Link to={`/teams/${r.teamId}`} className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-ink/5">
-                      <span className="w-6 text-center font-display font-bold text-ink/50">{r.rank}</span>
-                      <Avatar name={r.manager.displayName} color={r.manager.avatarColor} url={r.manager.avatarUrl} size={30} />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold">{r.teamName}</span>
-                        <span className="block truncate text-xs text-ink/50">{r.manager.displayName}</span>
-                      </span>
-                      <span className="font-display font-bold tabular-nums">{r.totalPoints}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <Empty title="No teams yet" />
-            )}
-          </section>
-          <section className="card p-4">
-            <h2 className="mb-3 font-display text-lg font-bold">Top players</h2>
-            {leaders.data?.points.slice(0, 5).map((p) => (
-              <Link key={p.id} to={`/players/${p.id}`} className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-ink/5">
-                <ClubCrest club={p.club} size={26} />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold">{p.firstName} {p.lastName}</span>
-                  <span className="text-xs text-ink/50">{p.position} · {price(p.price)}</span>
-                </span>
-                <span className="font-display font-bold">{p.stats.totalPoints}</span>
-              </Link>
-            ))}
-          </section>
-        </div>
+        <StatsProviderBadge />
       </div>
+
+      <StatusRow groups={statuses.data?.groups} stories={stories.data} />
+
+      {feed.isLoading ? <Loading /> : slides.length ? <HeroSlider items={slides} /> : <HubEmpty>No news yet. Stories written or imported in Data Ops appear here.</HubEmpty>}
+
+      {cards.length > 0 && (
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+          {cards.map((a) => (
+            <NewsCard key={a.id} a={a} />
+          ))}
+        </div>
+      )}
+
+      {(liveFixtures.length > 0 || fixtures.data?.length) && (
+        <HubSection title={liveFixtures.length ? `${liveFixtures.length} live now` : current?.name ?? 'Fixtures'} kicker="Matches" to="/fixtures" action="All fixtures">
+          <div className="card p-3">
+            {liveFixtures.length > 0 && (
+              <div className="mb-1 flex items-center gap-1.5 px-2 text-xs font-bold text-clay">
+                <Radio className="h-3.5 w-3.5 animate-pulse" /> Live
+              </div>
+            )}
+            {(liveFixtures.length ? liveFixtures : fixtures.data ?? []).slice(0, 6).map((f) => (
+              <FixtureRow key={f.id} f={f} />
+            ))}
+          </div>
+        </HubSection>
+      )}
+
+      {table.data && (
+        <HubSection title="League table" kicker={`StarTimes UPL ${table.data.season}`} to="/table" action="Full table">
+          <div className="card overflow-hidden">
+            <LeagueTable rows={table.data.rows.slice(0, 8)} highlight={user?.favouriteClubId ?? undefined} compact />
+          </div>
+        </HubSection>
+      )}
+
+      <HubSection title="Latest news and features" kicker="Read" to="/news">
+        {items(features).length ? <CardStrip items={items(features)} /> : more.length ? <CardStrip items={more.slice(0, 6)} /> : <HubEmpty>Features and long reads appear here.</HubEmpty>}
+      </HubSection>
+
+      {more.length > 0 && (
+        <HubSection title="More news" to="/news">
+          <div className="card divide-y divide-ink/5 p-2">
+            {more.map((a) => (
+              <NewsRow key={a.id} a={a} />
+            ))}
+          </div>
+        </HubSection>
+      )}
+
+      <HubSection title="Best matchweek moments" kicker={current?.name}>
+        {momentItems.length ? <CardStrip items={momentItems} /> : <HubEmpty>The best goals, saves and celebrations of the week. Post them in Data Ops under "Matchweek Moments".</HubEmpty>}
+      </HubSection>
+
+      {fame.length > 0 && (
+        <HubSection title="Hall of Fame" kicker="This season's record holders" dark to="/stats" action="All stats">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {fame.map((f) => (
+              <FameCard key={f.title} title={f.title} name={f.name} detail={f.detail} club={f.club} to={f.link ? targetHref(f.link) : undefined} />
+            ))}
+          </div>
+        </HubSection>
+      )}
+
+      <HubSection title="Games, quizzes and polls" kicker="Play">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <PotwVote />
+          <QuizCard />
+        </div>
+      </HubSection>
+
+      <HubSection title="Fantasy news" kicker="UPL Fantasy" to="/fantasy" action="Play">
+        {items(fantasy).length ? <CardStrip items={items(fantasy)} /> : <HubEmpty>Tips, price changes and captain picks. Post them in Data Ops under "Fantasy Tips".</HubEmpty>}
+      </HubSection>
+
+      <HubSection title="News from the clubs" kicker="Clubs" to="/explore" action="All clubs">
+        <div className="scrollbar-none -mx-4 mb-3 flex gap-2 overflow-x-auto px-4">
+          {clubList.map((c) => (
+            <Link key={c.id} to={`/clubs/${c.id}`} className={`flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-sm font-semibold ring-1 transition hover:ring-pitch ${followed.has(c.id) ? 'bg-gold-50 ring-gold' : 'bg-white ring-ink/10'}`}>
+              <ClubCrest club={c} size={24} />
+              {c.shortName}
+            </Link>
+          ))}
+        </div>
+        {items(clubNews).length ? <CardStrip items={items(clubNews)} /> : <HubEmpty>Club announcements appear here, tagged to each club&apos;s page.</HubEmpty>}
+      </HubSection>
+
+      <HubSection title="Match highlights" kicker="Watch">
+        {items(highlights).length ? (
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+            {items(highlights).map((a) => (
+              <VideoCard key={a.id} a={a} />
+            ))}
+          </div>
+        ) : (
+          <HubEmpty>Goals and highlights from every match. Add a video link to an article in Data Ops and pick "Highlights".</HubEmpty>
+        )}
+      </HubSection>
+
+      {suggested && (
+        <HubSection title="Suggested video" kicker="Watch">
+          <VideoCard a={suggested} big />
+        </HubSection>
+      )}
+
+      <HubSection title="Watch the archive" kicker="Watch">
+        {archive.length ? (
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {archive.map((a) => (
+              <VideoCard key={a.id} a={a} />
+            ))}
+          </div>
+        ) : (
+          <HubEmpty>Every video the league posts stays here: classic matches, interviews and documentaries.</HubEmpty>
+        )}
+      </HubSection>
+
+      <HubSection title="Community projects" kicker="The league in the community">
+        {items(community).length ? <CardStrip items={items(community)} /> : <HubEmpty>Grassroots, schools and charity work by the league and its clubs. Post them in Data Ops under "Community".</HubEmpty>}
+      </HubSection>
+
+      <HubSection title="Sponsors and partners" kicker="With thanks to">
+        <PartnersStrip />
+      </HubSection>
     </div>
   );
 }

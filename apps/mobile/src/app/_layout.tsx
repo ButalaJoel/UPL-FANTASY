@@ -1,4 +1,4 @@
-import { BRAND, AuthProvider, colors, onClientConfigChange, useLiveUpdates, useMeta, type LiveNotification } from '@kiwanja/client';
+import { AuthProvider, colors, onClientConfigChange, useAuth, useLiveUpdates, useMeta, type LiveNotification } from '@kiwanja/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
@@ -6,7 +6,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Loading } from '@/components/ui';
+import { Intro } from '@/components/Intro';
+import { hasOnboarded } from '@/lib/onboarding';
 import { bootSession, currentServer } from '@/lib/session';
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1, staleTime: 10_000 } } });
@@ -47,6 +48,21 @@ function LiveBanner() {
   );
 }
 
+/** Shows the welcome slides once, on first launch, to signed-out fans. */
+function OnboardingGate() {
+  const { user, loading } = useAuth();
+  const checked = useRef(false);
+  useEffect(() => {
+    if (loading || checked.current) return;
+    checked.current = true;
+    if (user) return;
+    hasOnboarded().then((done) => {
+      if (!done) setTimeout(() => router.push('/welcome'), 300);
+    });
+  }, [loading, user]);
+  return null;
+}
+
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
   const [server, setServer] = useState('');
@@ -64,7 +80,8 @@ export default function RootLayout() {
       }),
     );
   }, []);
-  if (!ready) return <Loading label={`Starting ${BRAND.name}…`} />;
+  // While the session boots, show the league-black background so the splash flows into the intro.
+  if (!ready) return <View style={{ flex: 1, backgroundColor: colors.ink }} />;
   return (
     <QueryClientProvider client={queryClient} key={server}>
       <AuthProvider>
@@ -93,8 +110,14 @@ export default function RootLayout() {
           <Stack.Screen name="notifications" options={{ title: 'Notifications' }} />
           <Stack.Screen name="news/[slug]" options={{ title: 'News' }} />
           <Stack.Screen name="history" options={{ title: 'Season history' }} />
+          <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
+          <Stack.Screen name="data" options={{ title: 'Our data' }} />
+          <Stack.Screen name="rules" options={{ title: 'How to play' }} />
+          <Stack.Screen name="welcome" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }} />
         </Stack>
         <LiveBanner />
+        <OnboardingGate />
+        <Intro />
       </AuthProvider>
     </QueryClientProvider>
   );

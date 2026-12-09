@@ -1,9 +1,16 @@
 /** React Query hooks for every screen. Both apps use these, so a fix here lands everywhere. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useAuth } from './auth';
 import { api } from './api';
 import { setCurrency } from './format';
 import type {
+  Me,
+  CoverageResponse,
+  PotwPoll,
   Club,
+  ClubResponse,
+  SeasonStatsRow,
+  TableResponse,
   CupResponse,
   CupSummary,
   Fixture,
@@ -126,3 +133,52 @@ export interface HistoryResponse {
   gameweeks: { gameweek: number; gameweekId: string; status: string; points: number; confirmed: number; transferCost: number; transfers: number; average: number; total: number }[];
 }
 export const useFantasyHistory = (enabled = true) => useQuery({ queryKey: ['fantasy', 'history'], queryFn: () => api<HistoryResponse>('/fantasy/history'), enabled });
+
+// League table, club pages, season stats, follows
+export const useTable = () => useQuery({ queryKey: ['table'], queryFn: () => api<TableResponse>('/table'), staleTime: 60_000 });
+export const useClub = (id: string | undefined) => useQuery({ queryKey: ['club', id], queryFn: () => api<ClubResponse>(`/clubs/${id}`), enabled: !!id });
+export const useSeasonStats = () => useQuery({ queryKey: ['stats', 'season'], queryFn: () => api<SeasonStatsRow[]>('/stats/season'), staleTime: 300_000 });
+
+/** Follow state for a club or player, and a toggle. Signed-out fans get `needsLogin`. */
+export function useFollow(kind: 'club' | 'player', id: string | undefined) {
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  const list = kind === 'club' ? user?.followedClubIds : user?.followedPlayerIds;
+  const following = !!id && !!list?.includes(id);
+  const m = useMutation({
+    mutationFn: (follow: boolean) => api<{ user: Me }>('/auth/me/follow', { body: { kind, id, follow } }),
+    onSuccess: (r) => {
+      qc.setQueryData(['me'], r.user);
+      if (kind === 'club') qc.invalidateQueries({ queryKey: ['club', id] });
+    },
+  });
+  return { following, needsLogin: !user, toggle: () => id && m.mutate(!following), pending: m.isPending };
+}
+
+/** Onboarding slides, shared by web and mobile. Original copy, our own branding. */
+export const ONBOARDING_SLIDES = [
+  { key: 'follow', title: 'Follow your club', body: 'Pick the UPL clubs and players you care about and see their news, matches and form first.', icon: 'heart' },
+  { key: 'live', title: 'Every goal, live', body: 'Our analysts log every goal, card and save at the stadium. You get it on your phone in seconds.', icon: 'radio' },
+  { key: 'data', title: 'Real UPL data', body: 'Results, the league table, squads and season stats for every StarTimes UPL club, all in one place.', icon: 'stats-chart' },
+  { key: 'fantasy', title: 'Play UPL Fantasy', body: 'Pick 15 real UPL players, name a captain and climb the leagues with your friends.', icon: 'shirt' },
+] as const;
+
+/** Fan vote for the Player of the Week. */
+export function usePlayerOfWeekVote() {
+  const qc = useQueryClient();
+  const poll = useQuery({ queryKey: ['votes', 'potw'], queryFn: () => api<PotwPoll | null>('/votes/player-of-the-week') });
+  const vote = useMutation({
+    mutationFn: (playerId: string) => api<PotwPoll>('/votes/player-of-the-week', { body: { playerId } }),
+    onSuccess: (p) => qc.setQueryData(['votes', 'potw'], p),
+  });
+  return { poll, vote };
+}
+export const useCoverage = () => useQuery({ queryKey: ['stats', 'coverage'], queryFn: () => api<CoverageResponse>('/stats/coverage'), staleTime: 60_000 });
+
+/** The data pipeline told on the public "How our data works" page (web and mobile). */
+export const DATA_PIPELINE = [
+  { key: 'stadium', title: 'At the stadium', body: 'A trained analyst at every tracked match logs goals, assists, cards, saves, shots and substitutions on a tablet, second by second. It works offline and syncs when the signal returns.', icon: 'tablet-portrait' },
+  { key: 'verify', title: 'Second-analyst check', body: 'A second analyst confirms each event. Disagreements are flagged for the match supervisor, so nothing reaches fans unchecked.', icon: 'shield-checkmark' },
+  { key: 'publish', title: 'Supervisor publishes', body: 'The supervisor publishes the match. Results, player stats, suspensions and fantasy points update everywhere at once.', icon: 'checkmark-done' },
+  { key: 'fans', title: 'Fans, clubs and FUFA', body: 'Fans get live goals and points in the app. Clubs and the federation get a clean, searchable record of every match.', icon: 'people' },
+] as const;

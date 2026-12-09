@@ -1,5 +1,6 @@
 import { PLAYER_STATUS_LABEL } from '@kiwanja/core';
 import { AvailabilityBanner } from '../../components/Availability';
+import { FollowButton } from '../../components/season';
 import { useQuery } from '@tanstack/react-query';
 import { POSITION_LABELS } from '@kiwanja/core';
 import { Link, useParams } from 'react-router-dom';
@@ -24,14 +25,18 @@ export function PlayerPage() {
   const { player: p, stats: s } = data;
   return (
     <div className="space-y-6">
-      <div className="overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${p.club.primaryColor}, #0B1A14 70%)` }}>
+      <div className="overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${p.club.primaryColor}, #0A1F3C 70%)` }}>
         <div className="flex flex-wrap items-center gap-5 p-6">
           <div className="rounded-2xl bg-white/10 p-3">
             <Shirt primary={p.club.primaryColor} secondary={p.club.secondaryColor} gk={p.position === 'GK'} size={84} />
           </div>
           <div className="flex-1">
             <div className="flex items-center gap-2 text-sm text-white/70">
-              <ClubCrest club={p.club} size={22} /> {p.club.name} · #{p.shirtNumber ?? '-'}
+              <Link to={`/clubs/${p.club.id}`} className="flex items-center gap-2 hover:text-white">
+                <ClubCrest club={p.club} size={22} /> {p.club.name}
+              </Link>
+              · #{p.shirtNumber ?? '-'}
+              <FollowButton kind="player" id={p.id} light className="ml-auto" />
             </div>
             <h1 className="mt-1 font-display text-3xl font-extrabold">
               {p.firstName} {p.lastName}
@@ -39,7 +44,7 @@ export function PlayerPage() {
             <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
               <span className="chip bg-white/15 text-white">{POSITION_LABELS[p.position]}</span>
               <span className="chip bg-gold text-ink">{price(p.price)}</span>
-              <span className={`chip ${p.status === 'AVAILABLE' ? 'bg-pitch text-white' : 'bg-clay text-white'}`}>{PLAYER_STATUS_LABEL[p.status as keyof typeof PLAYER_STATUS_LABEL] ?? p.status}</span>
+              <span className={`chip ${p.status === 'AVAILABLE' ? 'bg-win text-white' : 'bg-clay text-white'}`}>{PLAYER_STATUS_LABEL[p.status as keyof typeof PLAYER_STATUS_LABEL] ?? p.status}</span>
               <OriginBadge origin={p.origin} />
             </div>
             <AvailabilityBanner player={p} className="mt-3 max-w-xl" />
@@ -145,7 +150,7 @@ export function PlayerPage() {
                 {p.priceChanges.map((c) => (
                   <div key={c.id} className="flex justify-between text-xs">
                     <span>{date(c.createdAt)} · {c.reason}</span>
-                    <span className={c.newPrice > c.oldPrice ? 'text-pitch' : 'text-clay'}>
+                    <span className={c.newPrice > c.oldPrice ? 'text-win' : 'text-clay'}>
                       {price(c.oldPrice)} → {price(c.newPrice)}
                     </span>
                   </div>

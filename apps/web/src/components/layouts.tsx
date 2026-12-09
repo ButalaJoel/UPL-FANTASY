@@ -6,6 +6,7 @@ import {
   BarChart3,
   Bell,
   CalendarDays,
+  CircleDot,
   ClipboardCheck,
   Database,
   Home,
@@ -13,13 +14,13 @@ import {
   ListChecks,
   LogOut,
   Menu,
+  MoreHorizontal,
   Newspaper,
   Radio,
+  Search,
   Settings,
   Shield,
   Shirt as ShirtIcon,
-  Trophy,
-  User,
   Users,
   Wand2,
   X,
@@ -29,18 +30,75 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/auth';
 import { useLiveUpdates } from '../hooks/live';
 import { api } from '../lib/api';
-import { Avatar, Logo } from './brand';
+import { Avatar, Logo, LogoMark } from './brand';
+import { Intro } from './Intro';
+import { CompetitionBar } from './season';
+import { Onboarding } from './Onboarding';
 
-const PUBLIC_NAV = [
-  { to: '/', label: 'Home', icon: Home, end: true },
-  { to: '/news', label: 'News', icon: Newspaper },
-  { to: '/my-team', label: 'My Team', icon: ShirtIcon },
-  { to: '/players', label: 'Players', icon: Users },
-  { to: '/fixtures', label: 'Fixtures', icon: CalendarDays },
-  { to: '/leagues', label: 'Leagues', icon: Trophy },
-  { to: '/stats', label: 'Statistics', icon: BarChart3 },
-  { to: '/profile', label: 'Profile', icon: User },
+type Section = { key: string; to: string; label: string; icon?: typeof Home; league?: boolean; match: (path: string) => boolean; subs?: { to: string; label: string }[] };
+const starts = (path: string, ...prefixes: string[]) => prefixes.some((p) => path === p || path.startsWith(`${p}/`));
+
+/**
+ * Five sections, like the big league apps: fewer choices at the bottom of the screen,
+ * with each section's pages one tap away in the strip under the header.
+ */
+export const SECTIONS: Section[] = [
+  { key: 'news', to: '/', label: 'News', icon: Newspaper, match: (p) => p === '/' || starts(p, '/news') },
+  {
+    key: 'fantasy',
+    to: '/fantasy',
+    label: 'Fantasy',
+    icon: ShirtIcon,
+    match: (p) => starts(p, '/fantasy', '/my-team', '/transfers', '/leagues', '/cups', '/teams', '/create-team', '/rules') || p === '/players',
+    subs: [
+      { to: '/fantasy', label: 'Overview' },
+      { to: '/my-team', label: 'My Team' },
+      { to: '/transfers', label: 'Transfers' },
+      { to: '/leagues', label: 'Leagues' },
+      { to: '/players', label: 'Player prices' },
+      { to: '/rules', label: 'How to play' },
+    ],
+  },
+  {
+    key: 'season',
+    to: '/fixtures',
+    label: 'Season',
+    league: true,
+    match: (p) => starts(p, '/fixtures', '/table', '/stats', '/match'),
+    subs: [
+      { to: '/fixtures', label: 'Fixtures' },
+      { to: '/table', label: 'Table' },
+      { to: '/stats', label: 'Stats' },
+    ],
+  },
+  { key: 'explore', to: '/explore', label: 'Explore', icon: Search, match: (p) => starts(p, '/explore', '/clubs', '/data') || p.startsWith('/players/') },
+  { key: 'more', to: '/more', label: 'More', icon: MoreHorizontal, match: (p) => starts(p, '/more', '/profile', '/notifications', '/login', '/register', '/forgot-password', '/reset-password') },
 ];
+
+function SectionIcon({ s, active }: { s: Section; active: boolean }) {
+  if (s.league) return <LogoMark className={clsx('h-7 w-7 transition', !active && 'opacity-50 grayscale')} />;
+  const Icon = s.icon!;
+  return <Icon className="h-6 w-6" strokeWidth={active ? 2.4 : 1.8} />;
+}
+
+/** The strip under the header: the pages inside the current section (and the competition picker on Season). */
+function SubNav() {
+  const { pathname } = useLocation();
+  const section = SECTIONS.find((s) => s.match(pathname));
+  if (!section?.subs || !section.subs.some((t) => t.to === pathname)) return null;
+  return (
+    <div className="border-b border-ink/10 bg-white">
+      <div className="scrollbar-none mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4">
+        {section.subs.map((t) => (
+          <NavLink key={t.to} to={t.to} end className={({ isActive }) => clsx('shrink-0 border-b-[3px] px-3 py-3 text-sm font-bold transition', isActive ? 'border-pitch text-ink' : 'border-transparent text-ink/50 hover:text-ink')}>
+            {t.label}
+          </NavLink>
+        ))}
+      </div>
+      {section.key === 'season' && <CompetitionBar />}
+    </div>
+  );
+}
 
 function Toasts() {
   const { toasts, dismiss } = useLiveUpdates();
@@ -82,19 +140,24 @@ function NotificationBell() {
 
 export function PublicLayout() {
   const { user, signOut } = useAuth();
+  const { pathname } = useLocation();
   return (
     <div className="min-h-screen pb-20 md:pb-0">
       <header className="sticky top-0 z-40 bg-ink/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4">
           <Link to="/">
-            <Logo sub="Fantasy" light />
+            <Logo sub={BRAND.league} light />
           </Link>
           <nav className="hidden items-center gap-1 md:flex">
-            {PUBLIC_NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => clsx('rounded-lg px-3 py-1.5 text-sm font-semibold transition', isActive ? 'bg-white/10 text-gold' : 'text-white/70 hover:text-white')}>
-                {n.label}
-              </NavLink>
-            ))}
+            {SECTIONS.map((n) => {
+              const active = n.match(pathname);
+              return (
+                <Link key={n.key} to={n.to} className={clsx('flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-semibold transition', active ? 'bg-white/10 text-gold' : 'text-white/70 hover:text-white')}>
+                  {n.league && <LogoMark className="h-5 w-5 rounded" />}
+                  {n.label}
+                </Link>
+              );
+            })}
           </nav>
           <div className="flex items-center gap-1">
             <NotificationBell />
@@ -115,21 +178,29 @@ export function PublicLayout() {
           </div>
         </div>
       </header>
+      <SubNav />
       <Toasts />
+      <Onboarding />
+      <Intro />
       <main className="mx-auto max-w-6xl px-4 py-5 md:py-8">
         <Outlet />
       </main>
       <footer className="mx-auto hidden max-w-6xl px-4 pb-8 text-xs text-ink/40 md:block">
+        <Link to="/data" className="mr-2 font-semibold text-pitch">How our data is collected</Link>
         {BRAND.name}: {BRAND.disclaimer}
       </footer>
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 backdrop-blur md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <div className="grid grid-cols-7">
-          {PUBLIC_NAV.filter((n) => n.to !== '/stats').map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => clsx('flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold tracking-tight', isActive ? 'text-pitch' : 'text-ink/50')}>
-              <n.icon className="h-5 w-5" />
-              {n.label}
-            </NavLink>
-          ))}
+        <div className="grid grid-cols-5">
+          {SECTIONS.map((n) => {
+            const active = n.match(pathname);
+            return (
+              <Link key={n.key} to={n.to} aria-current={active ? 'page' : undefined} className={clsx('flex flex-col items-center gap-1 pb-2 pt-2.5 text-[11px] font-semibold', active ? 'text-ink' : 'text-ink/45')}>
+                <SectionIcon s={n} active={active} />
+                {n.label}
+                <span className={clsx('h-0.5 w-6 rounded-full', active ? 'bg-pitch' : 'bg-transparent')} />
+              </Link>
+            );
+          })}
         </div>
       </nav>
     </div>
@@ -146,6 +217,7 @@ const OPS_NAV: { to: string; label: string; icon: typeof Home; end?: boolean; pe
   { to: '/ops/statistics', label: 'Statistics', icon: BarChart3 },
   { to: '/ops/fantasy', label: 'Fantasy Management', icon: Wand2, perm: 'fantasy.manage' },
   { to: '/ops/news', label: 'News', icon: Newspaper, perm: 'news.manage' },
+  { to: '/ops/statuses', label: 'Statuses', icon: CircleDot, perm: 'news.manage' },
   { to: '/ops/users', label: 'Users', icon: ListChecks, perm: 'users.manage' },
   { to: '/ops/settings', label: 'Settings', icon: Settings, perm: 'audit.view' },
 ];
@@ -214,7 +286,8 @@ export function OpsLayout({ children }: { children?: ReactNode }) {
 export function DataNotice() {
   return (
     <div className="flex items-center gap-2 rounded-xl bg-sky/10 px-3 py-2 text-xs text-sky">
-      <Database className="h-4 w-4 shrink-0" /> All clubs, players and matches in this prototype are fictional sample data.
+      <Database className="h-4 w-4 shrink-0" /> Real 2026/27 StarTimes UPL results, squads and season stats. Live match events are logged by our own analysts.
+      <Link to="/data" className="ml-auto shrink-0 font-semibold underline">How it works</Link>
     </div>
   );
 }

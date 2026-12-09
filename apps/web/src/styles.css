@@ -6,7 +6,7 @@
   html { -webkit-tap-highlight-color: transparent; }
   body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
   h1, h2, h3 { font-family: Sora, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.01em; }
-  :focus-visible { outline: 2px solid #F2B705; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid #EA8023; outline-offset: 2px; }
 }
 
 @layer components {
@@ -24,6 +24,18 @@
   .table th { @apply whitespace-nowrap px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink/50; }
   .table td { @apply whitespace-nowrap px-3 py-2.5; }
   .table tbody tr { @apply border-t border-ink/5; }
+  /* League identity background: deep navy into UPL blue, with an orange glow and an orange stripe (from the UPL badge). */
+  .league-bg {
+    background:
+      linear-gradient(115deg, transparent 0 64%, rgba(234,128,35,.95) 64% 69%, transparent 69% 71%, rgba(234,128,35,.45) 71% 73%, transparent 73%),
+      radial-gradient(ellipse at 100% 0%, rgba(234,128,35,.35) 0%, transparent 50%),
+      linear-gradient(150deg, #0E65AC 0%, #0A3D73 45%, #0A1F3C 100%);
+  }
+  /* Quieter dark panel (hall of fame): navy into UPL blue with an orange glow, no stripes. */
+  .fame-bg {
+    background: radial-gradient(ellipse at 100% 0%, rgba(234,128,35,.3) 0%, transparent 45%), linear-gradient(150deg, #0A1F3C 0%, #0A3D73 100%);
+  }
+  /* A drawn football pitch (team views). */
   .pitch-bg {
     background:
       repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 36px, transparent 36px 72px),
@@ -32,3 +44,19 @@
 }
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
+
+/* Launch animation (components/Intro.tsx). */
+@keyframes intro-pop { 0% { transform: scale(.4); opacity: 0 } 60% { transform: scale(1.08); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes intro-ring { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(2.6); opacity: 0 } }
+@keyframes intro-stripe { 0% { transform: translateX(-110%) skewX(-20deg) } 100% { transform: translateX(110%) skewX(-20deg) } }
+@keyframes intro-rise { 0% { transform: translateY(14px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden } }
+.intro { animation: intro-out .45s ease-in 2.15s forwards; }
+.intro-logo { animation: intro-pop .7s cubic-bezier(.2,.9,.3,1.2) .15s both; }
+.intro-ring { animation: intro-ring 1.4s ease-out .5s both; }
+.intro-stripe { animation: intro-stripe .9s cubic-bezier(.6,0,.3,1) both; }
+.intro-rise { animation: intro-rise .5s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .intro { animation-delay: .6s; }
+  .intro-logo, .intro-ring, .intro-stripe, .intro-rise { animation: none; }
+}

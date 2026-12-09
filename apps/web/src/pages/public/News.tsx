@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ClubCrest } from '../../components/brand';
 import { NewsBody, NewsHero, NewsRow, NewsTile, StoryCarousel } from '../../components/news';
+import { VideoPlayer } from '../../components/newsHub';
 import { Empty, ErrorBox, Loading, Tabs } from '../../components/ui';
 import { useAuth } from '../../hooks/auth';
 
@@ -137,7 +138,13 @@ export function ArticlePage() {
           <Share2 className="h-4 w-4" /> {copied ? 'Link copied' : 'Share'}
         </button>
       </div>
-      {cover && <img src={cover} alt="" className="-mx-4 mt-5 w-[calc(100%+2rem)] max-w-none sm:mx-0 sm:w-full sm:rounded-3xl" />}
+      {a.videoUrl ? (
+        <div className="mt-5">
+          <VideoPlayer url={a.videoUrl} poster={a.coverImageUrl} />
+        </div>
+      ) : (
+        cover && <img src={cover} alt="" className="-mx-4 mt-5 w-[calc(100%+2rem)] max-w-none sm:mx-0 sm:w-full sm:rounded-3xl" />
+      )}
       {a.body && (
         <div className="mt-6">
           <NewsBody body={a.body} />
@@ -157,9 +164,9 @@ export function ArticlePage() {
           {clubs.data
             ?.filter((c) => a.clubIds.includes(c.id))
             .map((c) => (
-              <span key={c.id} className="inline-flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 text-sm font-semibold shadow-card ring-1 ring-ink/5">
+              <Link key={c.id} to={`/clubs/${c.id}`} className="inline-flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 text-sm font-semibold shadow-card ring-1 ring-ink/5 hover:ring-pitch">
                 <ClubCrest club={c} size={24} /> {c.name}
-              </span>
+              </Link>
             ))}
         </div>
       )}

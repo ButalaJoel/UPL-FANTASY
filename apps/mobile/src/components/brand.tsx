@@ -1,16 +1,15 @@
 import { BRAND, colors, initials, type ClubRef } from '@kiwanja/client';
-import { Text, View } from 'react-native';
-import Svg, { Circle, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { Image, Text, View } from 'react-native';
+import Svg, { Path, Rect, Text as SvgText } from 'react-native-svg';
 
-/** App mark: a centre circle with a "U". Original artwork, not a league or club logo. */
-export function LogoMark({ size = 32 }: { size?: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 64 64">
-      <Rect width="64" height="64" rx="16" fill={colors.ink} />
-      <Circle cx="32" cy="32" r="17" fill="none" stroke={colors.pitch} strokeWidth="5" />
-      <Path d="M24 19v14a8 8 0 0 0 16 0V19" stroke={colors.gold} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    </Svg>
-  );
+/**
+ * League logo: one picture file, assets/brand/league-logo.png. Our placeholder mark in league colours
+ * until the official UPL logo is dropped in (replace the file, keep the name).
+ */
+export const LEAGUE_LOGO = require('../../assets/brand/league-logo.png');
+
+export function LogoMark({ size = 32, dim }: { size?: number; dim?: boolean }) {
+  return <Image source={LEAGUE_LOGO} style={{ width: size, height: size, opacity: dim ? 0.55 : 1 }} resizeMode="contain" accessibilityIgnoresInvertColors />;
 }
 
 export function Logo({ light, sub = BRAND.tagline }: { light?: boolean; sub?: string }) {
@@ -19,7 +18,7 @@ export function Logo({ light, sub = BRAND.tagline }: { light?: boolean; sub?: st
       <LogoMark />
       <View>
         <Text style={{ fontSize: 18, fontWeight: '800', color: light ? colors.white : colors.ink, letterSpacing: -0.3 }}>{BRAND.wordmark}</Text>
-        <Text style={{ fontSize: 9, fontWeight: '700', color: light ? colors.gold : colors.pitch, letterSpacing: 2, textTransform: 'uppercase' }}>{sub}</Text>
+        <Text style={{ fontSize: 9, fontWeight: '700', color: light ? colors.gold : colors.pitch, letterSpacing: 1.6, textTransform: 'uppercase' }}>{sub}</Text>
       </View>
     </View>
   );

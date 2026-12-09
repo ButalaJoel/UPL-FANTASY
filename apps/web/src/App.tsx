@@ -6,9 +6,16 @@ import { Loading } from './components/ui';
 import { useAuth } from './hooks/auth';
 import { useMeta } from './hooks/data';
 import { ForgotPage, LoginPage, RegisterPage, ResetPage } from './pages/public/Auth';
+import { ClubPage } from './pages/public/Club';
+import { TablePage } from './pages/public/Table';
+import { DataStoryPage } from './pages/public/DataStory';
 import { CreateTeamPage } from './pages/public/CreateTeam';
 import { FixturesPage } from './pages/public/Fixtures';
 import { HomePage } from './pages/public/Home';
+import { FantasyHomePage } from './pages/public/FantasyHome';
+import { ExplorePage } from './pages/public/Explore';
+import { MorePage } from './pages/public/More';
+import { RulesPage } from './pages/public/Rules';
 import { CupPage, LeaguePage, LeaguesPage } from './pages/public/Leagues';
 import { MatchCentrePage } from './pages/public/MatchCentre';
 import { MyTeamPage, TeamViewPage } from './pages/public/MyTeam';
@@ -26,6 +33,7 @@ import { FixtureSetupPage } from './pages/ops/FixtureSetup';
 import { OpsFixturesPage } from './pages/ops/Fixtures';
 import { LiveMatchesPage } from './pages/ops/LiveMatches';
 import { OpsNewsPage } from './pages/ops/News';
+import { OpsStatusesPage } from './pages/ops/Statuses';
 import { OverviewPage } from './pages/ops/Overview';
 import { OpsPlayersPage } from './pages/ops/Players';
 import { OpsSettingsPage } from './pages/ops/Settings';
@@ -69,6 +77,10 @@ export function App() {
         <Route path="register" element={<RegisterPage />} />
         <Route path="forgot-password" element={<ForgotPage />} />
         <Route path="reset-password" element={<ResetPage />} />
+        <Route path="fantasy" element={<FantasyHomePage />} />
+        <Route path="explore" element={<ExplorePage />} />
+        <Route path="more" element={<MorePage />} />
+        <Route path="rules" element={<RulesPage />} />
         <Route path="news" element={<NewsPage />} />
         <Route path="news/:slug" element={<ArticlePage />} />
         <Route path="players" element={<PlayersPage />} />
@@ -76,6 +88,9 @@ export function App() {
         <Route path="fixtures" element={<FixturesPage />} />
         <Route path="match/:id" element={<MatchCentrePage />} />
         <Route path="stats" element={<StatsPage />} />
+        <Route path="table" element={<TablePage />} />
+        <Route path="data" element={<DataStoryPage />} />
+        <Route path="clubs/:id" element={<ClubPage />} />
         <Route path="leagues" element={<LeaguesPage />} />
         <Route path="leagues/:id" element={<LeaguePage />} />
         <Route path="cups/:id" element={<CupPage />} />
@@ -99,6 +114,7 @@ export function App() {
         <Route path="statistics" element={<OpsStatisticsPage />} />
         <Route path="fantasy" element={<OpsFantasyPage />} />
         <Route path="news" element={<OpsNewsPage />} />
+        <Route path="statuses" element={<OpsStatusesPage />} />
         <Route path="users" element={<OpsUsersPage />} />
         <Route path="settings" element={<OpsSettingsPage />} />
       </Route>

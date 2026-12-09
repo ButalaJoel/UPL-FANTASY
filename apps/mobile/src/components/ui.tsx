@@ -96,7 +96,7 @@ export function OriginChip({ origin }: { origin: string }) {
 }
 
 export function StatusChip({ status }: { status: string }) {
-  const s = { PENDING: [colors.goldLight, '#8A6A00'], VERIFIED: [colors.pitchLight, colors.pitchDark], DISPUTED: [colors.clayLight, colors.clay] }[status];
+  const s = { PENDING: [colors.goldLight, '#8A6A00'], VERIFIED: [colors.winLight, colors.winDark], DISPUTED: [colors.clayLight, colors.clay] }[status];
   if (!s) return null;
   return <Chip label={status === 'VERIFIED' ? '✓' : status.toLowerCase()} color={s[0]} textColor={s[1]} />;
 }
@@ -241,7 +241,7 @@ export const styles = StyleSheet.create({
   segment: { flex: 1, paddingVertical: 8, borderRadius: radius.sm, alignItems: 'center' },
   segmentOn: { backgroundColor: colors.white, shadowColor: colors.ink, shadowOpacity: 0.08, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   segmentText: { fontSize: 13, fontWeight: '700', color: colors.muted },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(11,26,20,.45)' },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(10,31,60,.45)' },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, maxHeight: '92%', backgroundColor: colors.paper, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, paddingHorizontal: space.lg, paddingTop: space.sm },
   grabber: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: colors.line, marginBottom: space.sm },
   sheetHeader: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginBottom: space.md },

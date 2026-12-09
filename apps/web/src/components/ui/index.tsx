@@ -106,7 +106,7 @@ export function OriginBadge({ origin }: { origin: string }) {
 
 const EVENT_STYLE: Record<string, string> = {
   PENDING: 'bg-gold-50 text-gold-600 ring-1 ring-gold/30',
-  VERIFIED: 'bg-pitch-50 text-pitch-700',
+  VERIFIED: 'bg-win-50 text-win-700',
   DISPUTED: 'bg-clay-50 text-clay-600 ring-1 ring-clay/30',
   REJECTED: 'bg-ink/5 text-ink/50 line-through',
   VOIDED: 'bg-ink/5 text-ink/50 line-through',
@@ -118,7 +118,7 @@ export function StatusChip({ status }: { status: string }) {
 }
 
 export function PosChip({ pos }: { pos: string }) {
-  const s = { GK: 'bg-gold-50 text-gold-600', DEF: 'bg-pitch-50 text-pitch-700', MID: 'bg-sky/10 text-sky', FWD: 'bg-clay-50 text-clay-600' }[pos];
+  const s = { GK: 'bg-gold-50 text-gold-600', DEF: 'bg-win-50 text-win-700', MID: 'bg-sky/10 text-sky', FWD: 'bg-clay-50 text-clay-600' }[pos];
   return <span className={clsx('chip w-10 justify-center', s)}>{pos}</span>;
 }
 

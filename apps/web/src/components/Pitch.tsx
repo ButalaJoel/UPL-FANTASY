@@ -67,7 +67,7 @@ export function Pitch({ starters, bench, onSelect, benchLabel = 'Bench' }: { sta
         </div>
       </div>
       {bench && bench.length > 0 && (
-        <div className="bg-pitch-700 px-2 pb-4 pt-2">
+        <div className="bg-grass-700 px-2 pb-4 pt-2">
           <div className="mb-2 text-center text-[11px] font-bold uppercase tracking-widest text-white/60">{benchLabel}</div>
           <div className="flex justify-center gap-1 sm:gap-4">
             {bench.map((s, i) => (

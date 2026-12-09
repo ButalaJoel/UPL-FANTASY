@@ -17,6 +17,8 @@ export interface NewsSummary {
   /** Set when the story was imported from another website, e.g. "Uganda Premier League". */
   sourceName: string | null;
   sourceUrl: string | null;
+  /** Highlights and interviews: an .mp4 link or a YouTube page. */
+  videoUrl?: string | null;
   status: 'DRAFT' | 'PUBLISHED';
   publishedAt: string | null;
   updatedAt: string;
@@ -80,6 +82,10 @@ export const useNewsFeed = (category?: string, limit = 20, club?: string) =>
     getNextPageParam: (last) => last.nextBefore,
     staleTime: 60_000,
   });
+
+/** Articles with a video (highlights, interviews), newest first. */
+export const useVideoFeed = (limit = 12) =>
+  useQuery({ queryKey: ['news', 'videos', limit], queryFn: () => api<NewsFeed>(`/news?video=1&limit=${limit}`), staleTime: 60_000 });
 
 export const useNewsArticle = (slug: string | undefined) => useQuery({ queryKey: ['news', 'article', slug], queryFn: () => api<NewsArticle>(`/news/${slug}`), enabled: !!slug });
 

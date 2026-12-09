@@ -61,7 +61,7 @@ export default function CreateTeam() {
         title="Save squad"
         disabled={!complete || name.trim().length < 3}
         loading={createTeam.isPending}
-        onPress={() => createTeam.mutate({ name: name.trim(), playerIds: picked.map((p) => p.id) }, { onSuccess: () => router.replace('/team') })}
+        onPress={() => createTeam.mutate({ name: name.trim(), playerIds: picked.map((p) => p.id) }, { onSuccess: () => router.replace('/fantasy?view=team') })}
       />
       <Sheet open={!!slotPos} onClose={() => setSlotPos(null)} title={`Add a ${slotPos} · ${price(left)} left`} tall>
         <View style={{ flex: 1 }}>

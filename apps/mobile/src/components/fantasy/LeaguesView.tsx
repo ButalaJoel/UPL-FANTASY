@@ -1,3 +1,4 @@
+import type React from 'react';
 import { BRAND, colors, useAuth, useCups, useLeagueMutations, useMyLeagues, usePublicLeagues, type League } from '@kiwanja/client';
 import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
@@ -23,7 +24,7 @@ function LeagueRow({ l, right }: { l: League; right?: React.ReactNode }) {
   );
 }
 
-export default function Leagues() {
+export function LeaguesView({ seg }: { seg?: React.ReactNode }) {
   const { user } = useAuth();
   const mine = useMyLeagues(!!user);
   const pub = usePublicLeagues();
@@ -38,6 +39,7 @@ export default function Leagues() {
   };
   return (
     <Screen onRefresh={refresh} refreshing={mine.isRefetching}>
+      {seg}
       {user && (
         <Row>
           <Button style={{ flex: 1 }} variant="ghost" icon="key-outline" title="Join with code" onPress={() => setSheet('join')} />

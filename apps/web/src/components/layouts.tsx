@@ -51,7 +51,7 @@ export const SECTIONS: Section[] = [
     icon: ShirtIcon,
     match: (p) => starts(p, '/fantasy', '/my-team', '/transfers', '/leagues', '/cups', '/teams', '/create-team', '/rules') || p === '/players',
     subs: [
-      { to: '/fantasy', label: 'Overview' },
+      { to: '/fantasy', label: 'Home' },
       { to: '/my-team', label: 'My Team' },
       { to: '/transfers', label: 'Transfers' },
       { to: '/leagues', label: 'Leagues' },

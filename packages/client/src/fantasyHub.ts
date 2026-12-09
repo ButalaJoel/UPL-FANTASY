@@ -1,0 +1,102 @@
+/**
+ * Logic behind the Fantasy tab, shared by web and mobile: the hub data (gameweek numbers,
+ * Team of the Week, trends, prices, fixture difficulty) and the "before the deadline" checklist.
+ */
+import { formatPrice, type Position } from '@kiwanja/core';
+import { useQuery } from '@tanstack/react-query';
+import { api } from './api';
+import type { ClubRef, MyTeamResponse } from './types';
+
+export interface HubPlayer {
+  id: string;
+  firstName: string;
+  lastName: string;
+  position: Position;
+  price: number;
+  status: string;
+  club: ClubRef & { id: string; name: string };
+}
+
+export interface TickerFixture {
+  fixtureId: string;
+  gameweek: number | null;
+  kickoffAt: string;
+  home: boolean;
+  opponent: (ClubRef & { id: string }) | null;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+}
+
+export interface FantasyHub {
+  teams: number;
+  gameweek: { id: string; number: number; name: string; status: string; average: number; highest: number; managers: number } | null;
+  nextGameweek: { id: string; number: number; name: string; deadlineAt: string } | null;
+  teamOfTheWeek: { formation: string; total: number; players: { player: HubPlayer; points: number }[] } | null;
+  star: { player: HubPlayer; points: number } | null;
+  mostCaptained: { player: HubPlayer; pct: number }[];
+  mostSelected: { player: HubPlayer; pct: number }[];
+  transfersGameweek: { number: number; name: string } | null;
+  transfersIn: { player: HubPlayer; count: number }[];
+  transfersOut: { player: HubPlayer; count: number }[];
+  risers: { player: HubPlayer; oldPrice: number; newPrice: number }[];
+  fallers: { player: HubPlayer; oldPrice: number; newPrice: number }[];
+  ticker: { club: ClubRef & { id: string; name: string }; position: number; fixtures: TickerFixture[]; ease: number }[];
+}
+
+export const useFantasyHub = () => useQuery({ queryKey: ['fantasy', 'hub'], queryFn: () => api<FantasyHub>('/fantasy/hub'), staleTime: 60_000 });
+
+/** Fixture difficulty colours, 1 (easy, green) to 5 (hard, deep red), with readable text on each. */
+export const DIFFICULTY_COLORS: Record<number, { bg: string; fg: string; label: string }> = {
+  1: { bg: '#0A6E36', fg: '#FFFFFF', label: 'Very easy' },
+  2: { bg: '#5BC27F', fg: '#0A1F3C', label: 'Easy' },
+  3: { bg: '#E4E8EE', fg: '#0A1F3C', label: 'Medium' },
+  4: { bg: '#F08A8A', fg: '#0A1F3C', label: 'Hard' },
+  5: { bg: '#9B1C1C', fg: '#FFFFFF', label: 'Very hard' },
+};
+
+export const playerShortName = (p: Pick<HubPlayer, 'firstName' | 'lastName'>) => p.lastName || p.firstName;
+
+export interface DeadlineTask {
+  key: string;
+  tone: 'ok' | 'warn' | 'info';
+  title: string;
+  detail: string;
+  /** Where the fix lives. */
+  action: 'pick' | 'transfers' | null;
+}
+
+const UNAVAILABLE = new Set(['INJURED', 'SUSPENDED', 'UNAVAILABLE', 'ILL', 'LEFT']);
+
+/**
+ * A short checklist for the coming deadline, made from your own squad: players who can't play
+ * in your eleven, the captain, free transfers waiting to be used and money in the bank.
+ */
+export function deadlineChecklist(data: MyTeamResponse | undefined): DeadlineTask[] {
+  if (!data?.team || !data.nextGameweek) return [];
+  const tasks: DeadlineTask[] = [];
+  const starters = data.squad.filter((s) => s.slot <= 11);
+  const doubtful = starters.filter((s) => UNAVAILABLE.has(s.player.status) || (s.player.chanceOfPlaying != null && s.player.chanceOfPlaying < 75));
+  const captain = data.squad.find((s) => s.isCaptain);
+  const noGame = starters.filter((s) => !s.nextOpponent);
+
+  if (doubtful.length)
+    tasks.push({
+      key: 'doubtful',
+      tone: 'warn',
+      title: `${doubtful.length} starter${doubtful.length > 1 ? 's' : ''} may not play`,
+      detail: doubtful.map((s) => s.player.lastName).join(', '),
+      action: 'pick',
+    });
+  if (!captain) tasks.push({ key: 'captain', tone: 'warn', title: 'Choose a captain', detail: 'Your captain scores double points.', action: 'pick' });
+  else if (UNAVAILABLE.has(captain.player.status))
+    tasks.push({ key: 'captain', tone: 'warn', title: `Change your captain`, detail: `${captain.player.lastName} is flagged as ${captain.player.status.toLowerCase()}.`, action: 'pick' });
+  else tasks.push({ key: 'captain', tone: 'ok', title: `Captain: ${captain.player.lastName}`, detail: captain.nextOpponent ? `Next: ${captain.nextOpponent}` : 'Set for the deadline', action: 'pick' });
+  if (noGame.length)
+    tasks.push({ key: 'blank', tone: 'warn', title: `${noGame.length} starter${noGame.length > 1 ? 's have' : ' has'} no match`, detail: noGame.map((s) => s.player.lastName).join(', '), action: 'pick' });
+
+  const info = data.transfersInfo;
+  if (info.unlimited) tasks.push({ key: 'transfers', tone: 'info', title: 'Unlimited free transfers', detail: 'Change as many players as you like until the first deadline.', action: 'transfers' });
+  else if (data.team.freeTransfers > 0)
+    tasks.push({ key: 'transfers', tone: 'info', title: `${data.team.freeTransfers} free transfer${data.team.freeTransfers > 1 ? 's' : ''} to use`, detail: `In the bank: ${formatPrice(data.team.bank)}. Extra transfers cost ${info.hitCost} points each.`, action: 'transfers' });
+  if (!doubtful.length && !noGame.length && captain) tasks.unshift({ key: 'ready', tone: 'ok', title: 'Your eleven is ready', detail: 'Every starter has a match and is fit.', action: null });
+  return tasks;
+}

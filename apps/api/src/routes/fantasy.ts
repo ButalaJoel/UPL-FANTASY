@@ -6,6 +6,7 @@ import { requireAuth } from '../lib/auth.js';
 import { ah, notFound, parse } from '../lib/http.js';
 import { currentSeason, getGameRules } from '../lib/settings.js';
 import { createTeam, myTeam, saveLineup, transfers } from '../services/fantasy.js';
+import { fantasyHub } from '../services/fantasyHub.js';
 import { currentGameweek, nextGameweek } from '../services/gameweeks.js';
 import { teamRank } from '../services/leagues.js';
 
@@ -168,6 +169,15 @@ fantasyRouter.get(
         return { gameweek: s.gameweek.number, gameweekId: s.gameweekId, status: s.gameweek.status, points: s.provisionalPoints, confirmed: s.confirmedPoints, transferCost: s.transferCost, transfers: s.transfersMade, average: avg.get(s.gameweekId) ?? 0, total: running };
       }),
     });
+  }),
+);
+
+/** The Fantasy home page: gameweek numbers, Team of the Week, trends, prices and fixture difficulty. Public. */
+fantasyRouter.get(
+  '/hub',
+  ah(async (_req, res) => {
+    const season = await currentSeason();
+    res.json(await fantasyHub(season.id));
   }),
 );
 

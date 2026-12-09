@@ -894,6 +894,11 @@ model NewsArticle {
   isStory       Boolean    @default(false)
   storyLabel    String?
   featured      Boolean    @default(false)
+  /// Clubs the article is about (used for club filters and club pages).
+  clubIds       String[]   @default([])
+  /// Set for articles imported from another website (e.g. "Uganda Premier League"), with a link back.
+  sourceName    String?
+  sourceUrl     String?    @unique
   status        NewsStatus @default(DRAFT)
   publishedAt   DateTime?
   authorId      String?

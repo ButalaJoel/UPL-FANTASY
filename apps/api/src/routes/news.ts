@@ -39,16 +39,18 @@ newsRouter.get(
   ah(async (req, res) => {
     const category = NEWS_CATEGORIES.find((c) => c === req.query.category);
     const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
+    const club = typeof req.query.club === 'string' && req.query.club ? req.query.club : null;
     const before = req.query.before ? new Date(String(req.query.before)) : null;
     const where: Prisma.NewsArticleWhereInput = {
       ...live(),
       ...(category ? { category } : {}),
+      ...(club ? { clubIds: { has: club } } : {}),
       ...(before && !Number.isNaN(before.getTime()) ? { publishedAt: { lt: before } } : {}),
     };
     const rows = await prisma.newsArticle.findMany({ where, orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }], take: limit + 1, include: { author: authorSelect } });
     const items = rows.slice(0, limit).map(toSummary);
     // The pinned article leads the first page of the unfiltered feed.
-    const featured = !category && !before ? await prisma.newsArticle.findFirst({ where: { ...live(), featured: true }, orderBy: { publishedAt: 'desc' }, include: { author: authorSelect } }) : null;
+    const featured = !category && !club && !before ? await prisma.newsArticle.findFirst({ where: { ...live(), featured: true }, orderBy: { publishedAt: 'desc' }, include: { author: authorSelect } }) : null;
     res.json({
       featured: featured ? toSummary(featured) : items[0] ?? null,
       items,

@@ -3,6 +3,7 @@ import { createApp } from './app.js';
 import { config } from './config.js';
 import { prisma } from './db.js';
 import { initRealtime } from './lib/realtime.js';
+import { runNewsImport } from './services/newsImport.js';
 import { recomputeFixture } from './services/scoringPipeline.js';
 
 const app = createApp();
@@ -21,6 +22,14 @@ setInterval(async () => {
     console.error('live tick failed', e);
   }
 }, 60_000).unref();
+
+/**
+ * News from upl.co.ug and fufa.co.ug: checked a minute after start, then every 20 minutes.
+ * Switch it off, or make imports wait as drafts, in Data Ops > News.
+ */
+const importNews = () => runNewsImport().catch((e) => console.error('news-import failed', e));
+setTimeout(importNews, 60_000).unref();
+setInterval(importNews, 20 * 60_000).unref();
 
 server.listen(config.port, () => {
   console.log(`UPL Fantasy API listening on http://localhost:${config.port}`);

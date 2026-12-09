@@ -13,6 +13,7 @@ import { fantasyRouter } from './routes/fantasy.js';
 import { ingestRouter } from './routes/ingest.js';
 import { leaguesRouter } from './routes/leagues.js';
 import { newsRouter } from './routes/news.js';
+import { statusAdminRouter, statusRouter } from './routes/statuses.js';
 import { notificationsRouter } from './routes/notifications.js';
 import { fantasyAdminRouter } from './routes/ops/fantasyAdmin.js';
 import { footballRouter } from './routes/ops/football.js';
@@ -52,6 +53,8 @@ export function createApp() {
   app.use('/api/leagues', leaguesRouter);
   app.use('/api/notifications', notificationsRouter);
   app.use('/api/news', newsRouter);
+  app.use('/api/statuses', statusRouter);
+  app.use('/api/ops/statuses', statusAdminRouter);
   app.use('/api/votes', votesRouter);
   // Data operations platform (role-restricted)
   app.use('/api/ops/football', footballRouter);

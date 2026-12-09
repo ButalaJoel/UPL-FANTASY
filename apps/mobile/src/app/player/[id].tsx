@@ -124,7 +124,7 @@ export default function PlayerScreen() {
 
 const styles = StyleSheet.create({
   hero: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 24, overflow: 'hidden' },
-  heroShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(10,11,13,.55)' },
+  heroShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(10,31,60,.55)' },
   heroName: { color: colors.white, fontSize: 24, fontWeight: '900' },
   heroSub: { color: 'rgba(255,255,255,.75)', fontSize: 12 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line },

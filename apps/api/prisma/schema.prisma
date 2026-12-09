@@ -172,6 +172,7 @@ model User {
   leaguesOwned   FantasyLeague[]
   newsArticles   NewsArticle[]
   newsImages     NewsImage[]
+  statuses       Status[]
   syncLogs       SyncLog[]
   fanVotes       FanVote[]
 
@@ -317,6 +318,7 @@ model Club {
   homeMatches Fixture[]   @relation("home")
   awayMatches Fixture[]   @relation("away")
   fans        User[]
+  statuses    Status[]
 
   @@map("clubs")
 }
@@ -899,6 +901,8 @@ model NewsArticle {
   /// Set for articles imported from another website (e.g. "Uganda Premier League"), with a link back.
   sourceName    String?
   sourceUrl     String?    @unique
+  /// Video for highlights and interviews: an https link to an .mp4 or a YouTube page.
+  videoUrl      String?
   status        NewsStatus @default(DRAFT)
   publishedAt   DateTime?
   authorId      String?
@@ -939,4 +943,30 @@ model FanVote {
   @@unique([userId, gameweekId])
   @@index([gameweekId, playerId])
   @@map("fan_votes")
+}
+
+enum StatusKind {
+  PHOTO
+  VIDEO
+  TEXT
+}
+
+/// A status at the top of the News tab (photo, video or text card), posted by the league or for a club.
+/// Each one expires, like statuses in social apps.
+model Status {
+  id         String     @id @default(cuid())
+  kind       StatusKind
+  text       String?
+  mediaUrl   String?
+  background String?
+  clubId     String?
+  linkUrl    String?
+  authorId   String?
+  createdAt  DateTime   @default(now())
+  expiresAt  DateTime
+  club       Club?      @relation(fields: [clubId], references: [id], onDelete: Cascade)
+  author     User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([expiresAt])
+  @@map("statuses")
 }

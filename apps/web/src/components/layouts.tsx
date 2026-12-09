@@ -6,6 +6,7 @@ import {
   BarChart3,
   Bell,
   CalendarDays,
+  CircleDot,
   ClipboardCheck,
   Database,
   Home,
@@ -42,19 +43,20 @@ const starts = (path: string, ...prefixes: string[]) => prefixes.some((p) => pat
  * with each section's pages one tap away in the strip under the header.
  */
 export const SECTIONS: Section[] = [
-  { key: 'latest', to: '/', label: 'Latest', icon: Newspaper, match: (p) => p === '/' || starts(p, '/news') },
+  { key: 'news', to: '/', label: 'News', icon: Newspaper, match: (p) => p === '/' || starts(p, '/news') },
   {
     key: 'fantasy',
     to: '/fantasy',
     label: 'Fantasy',
     icon: ShirtIcon,
-    match: (p) => starts(p, '/fantasy', '/my-team', '/transfers', '/leagues', '/cups', '/teams', '/create-team') || p === '/players',
+    match: (p) => starts(p, '/fantasy', '/my-team', '/transfers', '/leagues', '/cups', '/teams', '/create-team', '/rules') || p === '/players',
     subs: [
       { to: '/fantasy', label: 'Overview' },
       { to: '/my-team', label: 'My Team' },
       { to: '/transfers', label: 'Transfers' },
       { to: '/leagues', label: 'Leagues' },
       { to: '/players', label: 'Player prices' },
+      { to: '/rules', label: 'How to play' },
     ],
   },
   {
@@ -74,7 +76,7 @@ export const SECTIONS: Section[] = [
 ];
 
 function SectionIcon({ s, active }: { s: Section; active: boolean }) {
-  if (s.league) return <LogoMark className={clsx('h-6 w-6 rounded-md transition', !active && 'opacity-60 grayscale')} />;
+  if (s.league) return <LogoMark className={clsx('h-7 w-7 transition', !active && 'opacity-50 grayscale')} />;
   const Icon = s.icon!;
   return <Icon className="h-6 w-6" strokeWidth={active ? 2.4 : 1.8} />;
 }
@@ -215,6 +217,7 @@ const OPS_NAV: { to: string; label: string; icon: typeof Home; end?: boolean; pe
   { to: '/ops/statistics', label: 'Statistics', icon: BarChart3 },
   { to: '/ops/fantasy', label: 'Fantasy Management', icon: Wand2, perm: 'fantasy.manage' },
   { to: '/ops/news', label: 'News', icon: Newspaper, perm: 'news.manage' },
+  { to: '/ops/statuses', label: 'Statuses', icon: CircleDot, perm: 'news.manage' },
   { to: '/ops/users', label: 'Users', icon: ListChecks, perm: 'users.manage' },
   { to: '/ops/settings', label: 'Settings', icon: Settings, perm: 'audit.view' },
 ];

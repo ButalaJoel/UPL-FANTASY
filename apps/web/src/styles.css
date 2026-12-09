@@ -6,7 +6,7 @@
   html { -webkit-tap-highlight-color: transparent; }
   body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
   h1, h2, h3 { font-family: Sora, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.01em; }
-  :focus-visible { outline: 2px solid #FFCD00; outline-offset: 2px; }
+  :focus-visible { outline: 2px solid #EA8023; outline-offset: 2px; }
 }
 
 @layer components {
@@ -24,12 +24,16 @@
   .table th { @apply whitespace-nowrap px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink/50; }
   .table td { @apply whitespace-nowrap px-3 py-2.5; }
   .table tbody tr { @apply border-t border-ink/5; }
-  /* League identity background: near-black with the UPL red glow and a black-yellow-red stripe. */
+  /* League identity background: deep navy into UPL blue, with an orange glow and an orange stripe (from the UPL badge). */
   .league-bg {
     background:
-      linear-gradient(115deg, transparent 0 62%, rgba(255,205,0,.95) 62% 64%, transparent 64% 66%, rgba(200,16,46,.95) 66% 70%, transparent 70%),
-      radial-gradient(ellipse at 0% 0%, rgba(200,16,46,.55) 0%, transparent 55%),
-      linear-gradient(160deg, #1A1C21 0%, #0A0B0D 70%);
+      linear-gradient(115deg, transparent 0 64%, rgba(234,128,35,.95) 64% 69%, transparent 69% 71%, rgba(234,128,35,.45) 71% 73%, transparent 73%),
+      radial-gradient(ellipse at 100% 0%, rgba(234,128,35,.35) 0%, transparent 50%),
+      linear-gradient(150deg, #0E65AC 0%, #0A3D73 45%, #0A1F3C 100%);
+  }
+  /* Quieter dark panel (hall of fame): navy into UPL blue with an orange glow, no stripes. */
+  .fame-bg {
+    background: radial-gradient(ellipse at 100% 0%, rgba(234,128,35,.3) 0%, transparent 45%), linear-gradient(150deg, #0A1F3C 0%, #0A3D73 100%);
   }
   /* A drawn football pitch (team views). */
   .pitch-bg {

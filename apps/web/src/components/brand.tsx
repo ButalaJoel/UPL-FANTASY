@@ -34,8 +34,8 @@ export function ClubCrest({ club, size = 28 }: { club?: { shortName: string; pri
 
 /** Shirt shape in club colours for pitch views. */
 export function Shirt({ primary, secondary, gk, size = 44 }: { primary: string; secondary: string; gk?: boolean; size?: number }) {
-  const body = gk ? '#FFCD00' : primary;
-  const trim = gk ? '#0A0B0D' : secondary;
+  const body = gk ? '#EA8023' : primary;
+  const trim = gk ? '#0A1F3C' : secondary;
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden className="drop-shadow">
       <path d="M16 4 L8 8 L2 18 L9 22 L12 18 V44 H36 V18 L39 22 L46 18 L40 8 L32 4 C30 8 18 8 16 4 Z" fill={body} stroke="rgba(0,0,0,.25)" strokeWidth="1" />
@@ -54,7 +54,7 @@ export function Avatar({ name, color, url, size = 36 }: { name: string; color?: 
     .toUpperCase();
   if (url) return <img src={url} alt="" style={{ width: size, height: size }} className="rounded-full object-cover" />;
   return (
-    <span style={{ width: size, height: size, background: color ?? '#C8102E', fontSize: size * 0.38 }} className="inline-flex shrink-0 items-center justify-center rounded-full font-display font-bold text-white">
+    <span style={{ width: size, height: size, background: color ?? '#0E65AC', fontSize: size * 0.38 }} className="inline-flex shrink-0 items-center justify-center rounded-full font-display font-bold text-white">
       {initials}
     </span>
   );

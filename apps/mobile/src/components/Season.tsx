@@ -1,11 +1,13 @@
 import { colors, COMPETITIONS, useFollow, type Competition, type FormResult, type TableRow } from '@kiwanja/client';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ClubCrest, LogoMark } from './brand';
 import { Ionicons } from './ui';
 
-const FORM_BG: Record<FormResult, string> = { W: colors.win, D: 'rgba(10,11,13,.15)', L: colors.clay };
+const BIG_LEAGUE_LOGO = require('../../assets/brand/big-league.png');
+
+const FORM_BG: Record<FormResult, string> = { W: colors.win, D: 'rgba(10,31,60,.15)', L: colors.clay };
 
 export function FormPills({ form, size = 18 }: { form: FormResult[]; size?: number }) {
   if (!form.length) return <Text style={{ color: colors.muted, fontSize: 12 }}>-</Text>;
@@ -114,7 +116,7 @@ export function CompetitionBar() {
               style={[compStyles.chip, c.live && compStyles.chipLive, picked && compStyles.chipSoon]}
               accessibilityState={{ selected: c.live }}
             >
-              {c.live ? <LogoMark size={20} /> : <View style={compStyles.dot}><Text style={compStyles.dotText}>{c.short.slice(0, 2).toUpperCase()}</Text></View>}
+              {c.logo === 'league' ? <LogoMark size={22} /> : c.logo === 'big-league' ? <Image source={BIG_LEAGUE_LOGO} style={{ width: 22, height: 22 }} resizeMode="contain" /> : <View style={compStyles.dot}><Text style={compStyles.dotText}>{c.short.slice(0, 2).toUpperCase()}</Text></View>}
               <Text style={[compStyles.label, c.live && { color: colors.white }]}>{c.short}</Text>
               {!c.live ? <Text style={compStyles.soon}>SOON</Text> : null}
             </Pressable>
@@ -140,5 +142,5 @@ const compStyles = StyleSheet.create({
   dotText: { fontSize: 8, fontWeight: '800', color: colors.muted },
   label: { fontSize: 12, fontWeight: '800', color: colors.ink },
   soon: { fontSize: 8, fontWeight: '800', color: colors.muted, letterSpacing: 0.6 },
-  note: { backgroundColor: colors.goldLight, borderRadius: 12, padding: 10, borderWidth: 1, borderColor: 'rgba(255,205,0,.5)' },
+  note: { backgroundColor: colors.goldLight, borderRadius: 12, padding: 10, borderWidth: 1, borderColor: 'rgba(234,128,35,.5)' },
 });

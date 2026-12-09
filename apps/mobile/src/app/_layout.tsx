@@ -112,6 +112,7 @@ export default function RootLayout() {
           <Stack.Screen name="history" options={{ title: 'Season history' }} />
           <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
           <Stack.Screen name="data" options={{ title: 'Our data' }} />
+          <Stack.Screen name="rules" options={{ title: 'How to play' }} />
           <Stack.Screen name="welcome" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }} />
         </Stack>
         <LiveBanner />

@@ -19,6 +19,7 @@ export function toSummary(a: NewsArticle & { author?: { displayName: string } | 
     clubIds: a.clubIds,
     sourceName: a.sourceName,
     sourceUrl: a.sourceUrl,
+    videoUrl: a.videoUrl,
     status: a.status,
     publishedAt: a.publishedAt,
     updatedAt: a.updatedAt,

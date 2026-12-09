@@ -12,7 +12,7 @@ import { Empty, ErrorBox, Field, Loading, Modal, PageHeader, Spinner, Tabs } fro
  * Shrinks a picture in the browser before upload (longest side 1600px, JPEG), so a phone photo of
  * several MB becomes a few hundred KB. GIFs are sent as they are so animations survive.
  */
-async function pictureToDataUrl(file: File): Promise<string> {
+export async function pictureToDataUrl(file: File): Promise<string> {
   const raw = await new Promise<string>((resolve, reject) => {
     const r = new FileReader();
     r.onload = () => resolve(String(r.result));
@@ -44,6 +44,7 @@ interface Draft {
   body: string;
   category: NewsCategory;
   coverImageUrl: string;
+  videoUrl: string;
   isStory: boolean;
   storyLabel: string;
   featured: boolean;
@@ -53,7 +54,7 @@ interface Draft {
   status?: 'DRAFT' | 'PUBLISHED';
   slug?: string;
 }
-const blank: Draft = { title: '', summary: '', body: '', category: 'News', coverImageUrl: '', isStory: false, storyLabel: '', featured: false, clubIds: [] };
+const blank: Draft = { title: '', summary: '', body: '', category: 'News', coverImageUrl: '', videoUrl: '', isStory: false, storyLabel: '', featured: false, clubIds: [] };
 const fromArticle = (a: NewsArticle): Draft => ({
   id: a.id,
   slug: a.slug,
@@ -63,6 +64,7 @@ const fromArticle = (a: NewsArticle): Draft => ({
   body: a.body,
   category: (NEWS_CATEGORIES as readonly string[]).includes(a.category) ? (a.category as NewsCategory) : 'News',
   coverImageUrl: a.coverImageUrl ?? '',
+  videoUrl: a.videoUrl ?? '',
   isStory: a.isStory,
   storyLabel: a.storyLabel ?? '',
   featured: a.featured,
@@ -228,6 +230,7 @@ function Editor({ id, onDone, onOpen }: { id?: string; onDone: () => void; onOpe
         body: d.body,
         category: d.category,
         coverImageUrl: d.coverImageUrl || null,
+        videoUrl: d.videoUrl || null,
         isStory: d.isStory,
         storyLabel: d.storyLabel || null,
         featured: d.featured,
@@ -252,6 +255,7 @@ function Editor({ id, onDone, onOpen }: { id?: string; onDone: () => void; onOpe
     summary: d.summary || null,
     category: d.category,
     coverImageUrl: d.coverImageUrl || null,
+    videoUrl: d.videoUrl || null,
     isStory: d.isStory,
     storyLabel: d.storyLabel || null,
     featured: d.featured,
@@ -343,6 +347,9 @@ function Editor({ id, onDone, onOpen }: { id?: string; onDone: () => void; onOpe
               </button>
             </div>
           )}
+          <Field label="Video (optional)" hint="A YouTube link or an https link to an .mp4 file. Articles with a video show in Highlights and the video archive.">
+            <input className="input" placeholder="https://www.youtube.com/watch?v=..." value={d.videoUrl} onChange={(e) => set({ videoUrl: e.target.value.trim() })} />
+          </Field>
           <Field label="Summary" hint="One or two sentences shown on cards and in stories.">
             <textarea className="input" rows={2} maxLength={300} value={d.summary} onChange={(e) => set({ summary: e.target.value })} />
           </Field>

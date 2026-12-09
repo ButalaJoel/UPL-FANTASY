@@ -33,7 +33,7 @@ newsRouter.get(
   }),
 );
 
-/** The feed: optional ?category=, ?limit= (max 50) and ?before= (ISO date, for "load more"). */
+/** The feed: optional ?category=, ?club=, ?video=1 (only articles with a video), ?limit= (max 50) and ?before= (ISO date, for "load more"). */
 newsRouter.get(
   '/',
   ah(async (req, res) => {
@@ -41,8 +41,10 @@ newsRouter.get(
     const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
     const club = typeof req.query.club === 'string' && req.query.club ? req.query.club : null;
     const before = req.query.before ? new Date(String(req.query.before)) : null;
+    const video = req.query.video === '1';
     const where: Prisma.NewsArticleWhereInput = {
       ...live(),
+      ...(video ? { videoUrl: { not: null } } : {}),
       ...(category ? { category } : {}),
       ...(club ? { clubIds: { has: club } } : {}),
       ...(before && !Number.isNaN(before.getTime()) ? { publishedAt: { lt: before } } : {}),
@@ -50,7 +52,7 @@ newsRouter.get(
     const rows = await prisma.newsArticle.findMany({ where, orderBy: [{ publishedAt: 'desc' }, { id: 'desc' }], take: limit + 1, include: { author: authorSelect } });
     const items = rows.slice(0, limit).map(toSummary);
     // The pinned article leads the first page of the unfiltered feed.
-    const featured = !category && !club && !before ? await prisma.newsArticle.findFirst({ where: { ...live(), featured: true }, orderBy: { publishedAt: 'desc' }, include: { author: authorSelect } }) : null;
+    const featured = !category && !club && !before && !video ? await prisma.newsArticle.findFirst({ where: { ...live(), featured: true }, orderBy: { publishedAt: 'desc' }, include: { author: authorSelect } }) : null;
     res.json({
       featured: featured ? toSummary(featured) : items[0] ?? null,
       items,

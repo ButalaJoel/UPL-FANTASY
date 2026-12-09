@@ -76,7 +76,7 @@ export function ClubPage() {
   const coming = data.fixtures.filter((f) => !['FULL_TIME', 'COMPLETED', 'PUBLISHED'].includes(f.status));
   return (
     <div className="space-y-5">
-      <div className="relative overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${club.primaryColor} 0%, ${club.primaryColor} 45%, #0A0B0D 100%)` }}>
+      <div className="relative overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${club.primaryColor} 0%, ${club.primaryColor} 45%, #0A1F3C 100%)` }}>
         <div className="flex items-center justify-between p-4">
           <Link to="/table" className="rounded-full bg-black/20 p-2 hover:bg-black/30" aria-label="Back to the table">
             <ArrowLeft className="h-5 w-5" />

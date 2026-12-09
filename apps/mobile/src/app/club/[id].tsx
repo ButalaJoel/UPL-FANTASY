@@ -21,7 +21,7 @@ function FormStrip({ clubId, list, upcoming }: { clubId: string; list: Fixture[]
         const opp = home ? f.awayClub : f.homeClub;
         const us = home ? f.homeScore : f.awayScore;
         const them = home ? f.awayScore : f.homeScore;
-        const bg = upcoming ? colors.faint : us > them ? colors.win : us < them ? colors.clay : 'rgba(10,11,13,.15)';
+        const bg = upcoming ? colors.faint : us > them ? colors.win : us < them ? colors.clay : 'rgba(10,31,60,.15)';
         const fg = upcoming || us === them ? colors.ink : colors.white;
         return (
           <Pressable key={f.id} onPress={() => router.push(`/match/${f.id}`)} style={{ flex: 1, alignItems: 'center', gap: 4 }}>
@@ -230,7 +230,7 @@ export default function ClubScreen() {
 
 const styles = StyleSheet.create({
   hero: { borderRadius: 24, padding: 18, overflow: 'hidden' },
-  heroShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(10,11,13,.35)' },
+  heroShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(10,31,60,.35)' },
   crestBox: { backgroundColor: 'rgba(255,255,255,.92)', borderRadius: 20, padding: 8 },
   name: { color: colors.white, fontSize: 24, fontWeight: '900', letterSpacing: -0.4 },
   sub: { color: 'rgba(255,255,255,.8)', fontSize: 12 },

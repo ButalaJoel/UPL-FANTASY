@@ -25,7 +25,7 @@ export function PlayerPage() {
   const { player: p, stats: s } = data;
   return (
     <div className="space-y-6">
-      <div className="overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${p.club.primaryColor}, #0A0B0D 70%)` }}>
+      <div className="overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${p.club.primaryColor}, #0A1F3C 70%)` }}>
         <div className="flex flex-wrap items-center gap-5 p-6">
           <div className="rounded-2xl bg-white/10 p-3">
             <Shirt primary={p.club.primaryColor} secondary={p.club.secondaryColor} gk={p.position === 'GK'} size={84} />

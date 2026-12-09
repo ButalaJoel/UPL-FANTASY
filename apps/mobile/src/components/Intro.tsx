@@ -56,17 +56,17 @@ export function Intro() {
         <View style={{ width: 70, backgroundColor: colors.pitch }} />
       </Animated.View>
       <View pointerEvents="none" style={styles.center}>
-        <Animated.View style={[styles.ring, { opacity: ring.interpolate({ inputRange: [0, 1], outputRange: [0.9, 0] }), transform: [{ scale: ring.interpolate({ inputRange: [0, 1], outputRange: [0.7, 2.6] }) }] }]} />
+        <Animated.View style={[styles.ring, { opacity: ring.interpolate({ inputRange: [0, 1], outputRange: [0.9, 0] }), transform: [{ scale: ring.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1.9] }) }] }]} />
         <Animated.Image source={LEAGUE_LOGO} resizeMode="contain" style={[styles.logo, { opacity: logo, transform: [{ scale: logo.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }] }]} />
       </View>
-      <Animated.View pointerEvents="none" style={{ alignItems: 'center', marginTop: 28, opacity: text, transform: [{ translateY: text.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }}>
+      <Animated.View pointerEvents="none" style={{ alignItems: 'center', marginTop: 44, opacity: text, transform: [{ translateY: text.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }] }}>
         <Animated.Text style={styles.word}>{BRAND.wordmark}</Animated.Text>
         <Animated.Text style={styles.league}>{BRAND.league.toUpperCase()}</Animated.Text>
       </Animated.View>
       <View pointerEvents="none" style={styles.flag}>
-        <View style={{ flex: 1, backgroundColor: '#2E323A' }} />
-        <View style={{ flex: 1, backgroundColor: colors.gold }} />
         <View style={{ flex: 1, backgroundColor: colors.pitch }} />
+        <View style={{ flex: 1, backgroundColor: colors.white }} />
+        <View style={{ flex: 1, backgroundColor: colors.gold }} />
       </View>
     </Animated.View>
   );
@@ -76,8 +76,8 @@ const styles = StyleSheet.create({
   root: { backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center', zIndex: 100, elevation: 100 },
   stripes: { position: 'absolute', top: -200, bottom: -200, flexDirection: 'row', gap: 18 },
   center: { alignItems: 'center', justifyContent: 'center' },
-  ring: { position: 'absolute', width: 140, height: 140, borderRadius: 70, borderWidth: 4, borderColor: colors.gold },
-  logo: { width: 140, height: 140 },
+  ring: { position: 'absolute', width: 150, height: 150, borderRadius: 75, borderWidth: 4, borderColor: colors.gold },
+  logo: { width: 170, height: 170 },
   word: { color: colors.white, fontSize: 38, fontWeight: '800', letterSpacing: -0.5 },
   league: { color: colors.gold, fontSize: 11, fontWeight: '800', letterSpacing: 4, marginTop: 4 },
   flag: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 6, flexDirection: 'row' },

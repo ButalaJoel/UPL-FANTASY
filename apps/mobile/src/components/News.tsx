@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Ionicons } from '@/components/ui';
+import { useArticleLinker } from '@/components/NewsHub';
 
 const openArticle = (slug: string) => router.push(`/news/${slug}`);
 
@@ -120,7 +121,7 @@ export function StoryCarousel({ stories, light }: { stories: NewsSummary[] | und
 const STORY_MS = 6000;
 
 /** Full-screen stories: tap right for next, left for previous; hold to pause. Each advances on its own. */
-function StoryViewer({ stories, index, onClose }: { stories: NewsSummary[]; index: number | null; onClose: () => void }) {
+export function StoryViewer({ stories, index, onClose }: { stories: NewsSummary[]; index: number | null; onClose: () => void }) {
   const insets = useSafeAreaInsets();
   const [i, setI] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -205,7 +206,10 @@ function BodyImage({ url, caption }: { url: string; caption: string }) {
   );
 }
 
+/** Article text: club and player names link to their pages, fantasy words to "How to play" (each once). */
 export function NewsBody({ body }: { body: string }) {
+  const link = useArticleLinker();
+  const used = new Set<string>();
   return (
     <View style={{ gap: 16 }}>
       {parseNewsBody(body).map((b, i) =>
@@ -217,7 +221,7 @@ export function NewsBody({ body }: { body: string }) {
           <BodyImage key={i} url={b.url} caption={b.caption} />
         ) : (
           <Text key={i} style={styles.bodyText}>
-            {b.text}
+            {link(b.text, used)}
           </Text>
         ),
       )}
@@ -229,7 +233,7 @@ const styles = StyleSheet.create({
   placeholder: { backgroundColor: colors.pitch, alignItems: 'center', justifyContent: 'center', gap: 4 },
   placeholderText: { color: 'rgba(255,255,255,.9)', fontSize: 11, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', textAlign: 'center', paddingHorizontal: 6 },
   tile: { borderRadius: 18, overflow: 'hidden', backgroundColor: colors.ink, justifyContent: 'flex-end' },
-  tileFade: { backgroundColor: 'rgba(10,11,13,.82)', padding: 12, paddingTop: 10 },
+  tileFade: { backgroundColor: 'rgba(10,31,60,.82)', padding: 12, paddingTop: 10 },
   kicker: { color: colors.gold, fontSize: 10, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
   tileTitle: { color: colors.white, fontSize: 15, fontWeight: '800', lineHeight: 19, marginTop: 2 },
   heroSummary: { color: 'rgba(255,255,255,.75)', fontSize: 13, marginTop: 6 },
@@ -244,8 +248,8 @@ const styles = StyleSheet.create({
   storyInner: { borderRadius: 999, padding: 2, backgroundColor: colors.paper },
   storyCircle: { width: 68, height: 68, borderRadius: 34, overflow: 'hidden', backgroundColor: colors.ink },
   storyCaption: { fontSize: 12, fontWeight: '800', color: colors.ink, textAlign: 'center', lineHeight: 15 },
-  storyShadeTop: { position: 'absolute', top: 0, left: 0, right: 0, height: 140, backgroundColor: 'rgba(10,11,13,.45)' },
-  storyShadeBottom: { position: 'absolute', bottom: 0, left: 0, right: 0, height: '45%', backgroundColor: 'rgba(10,11,13,.7)' },
+  storyShadeTop: { position: 'absolute', top: 0, left: 0, right: 0, height: 140, backgroundColor: 'rgba(10,31,60,.45)' },
+  storyShadeBottom: { position: 'absolute', bottom: 0, left: 0, right: 0, height: '45%', backgroundColor: 'rgba(10,31,60,.7)' },
   tapLeft: { position: 'absolute', top: 100, bottom: 200, left: 0, width: '33%' },
   tapRight: { position: 'absolute', top: 100, bottom: 200, right: 0, width: '67%' },
   storyTop: { position: 'absolute', left: 12, right: 12, gap: 12 },
@@ -257,5 +261,5 @@ const styles = StyleSheet.create({
   storyTitle: { color: colors.white, fontSize: 26, fontWeight: '800', lineHeight: 31 },
   storySummary: { color: 'rgba(255,255,255,.8)', fontSize: 14, lineHeight: 20 },
   bodyHeading: { fontSize: 20, fontWeight: '800', color: colors.ink, marginTop: 4 },
-  bodyText: { fontSize: 17, lineHeight: 27, color: 'rgba(10,11,13,.85)' },
+  bodyText: { fontSize: 17, lineHeight: 27, color: 'rgba(10,31,60,.85)' },
 });

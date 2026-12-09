@@ -124,7 +124,7 @@ export function CompetitionBar() {
             className={clsx('flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-xs font-bold ring-1 transition', c.live ? 'bg-ink text-white ring-ink' : soon?.id === c.id ? 'bg-gold-50 text-ink ring-gold' : 'bg-white text-ink/60 ring-ink/10 hover:ring-ink/30')}
             aria-pressed={c.live}
           >
-            {c.live ? <LogoMark className="h-5 w-5 rounded" /> : <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-[9px] font-extrabold text-ink/60">{c.short.slice(0, 2).toUpperCase()}</span>}
+            {c.logo === 'league' ? <LogoMark className="h-5 w-5" /> : c.logo === 'big-league' ? <img src="/brand/big-league.png" alt="" className="h-5 w-5 object-contain" /> : <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-[9px] font-extrabold text-ink/60">{c.short.slice(0, 2).toUpperCase()}</span>}
             {c.short}
             {!c.live && <span className="rounded-full bg-ink/5 px-1.5 py-0.5 text-[9px] uppercase tracking-wide text-ink/50">Soon</span>}
           </button>

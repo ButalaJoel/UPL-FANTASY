@@ -14,8 +14,7 @@ export const BRAND = {
    * The league logo is one picture file, used everywhere (header, Season tab icon, launch animation):
    *   web:    apps/web/public/brand/league-logo.png
    *   mobile: apps/mobile/assets/brand/league-logo.png
-   * To use the official UPL logo, replace both files with it (square PNG, 512x512 or bigger).
-   * The current file is our own placeholder mark in league colours.
+   * It holds the StarTimes UPL badge JOE supplied (Dec 2026). Using it in public needs the league's permission.
    */
   logoWeb: '/brand/league-logo.png',
   analysts: 'UPL Fantasy analysts',
@@ -27,12 +26,20 @@ export const BRAND = {
  * Competitions on the Season tab. Only the UPL has data today; the others are listed so fans can see
  * where the app is going, and switch on one by one as we start collecting their results.
  */
-export const COMPETITIONS = [
-  { id: 'upl', name: 'StarTimes Uganda Premier League', short: 'UPL', tier: 'Top flight', live: true },
-  { id: 'big-league', name: 'FUFA Big League', short: 'Big League', tier: 'Second tier', live: false },
+export interface Competition {
+  id: string;
+  name: string;
+  short: string;
+  tier: string;
+  live: boolean;
+  /** Which logo file to show: the league's own, or the Big League's. Others show their initials. */
+  logo?: 'league' | 'big-league';
+}
+export const COMPETITIONS: readonly Competition[] = [
+  { id: 'upl', name: 'StarTimes Uganda Premier League', short: 'UPL', tier: 'Top flight', live: true, logo: 'league' },
+  { id: 'big-league', name: 'FUFA Big League', short: 'Big League', tier: 'Second tier', live: false, logo: 'big-league' },
   { id: 'uganda-cup', name: 'Uganda Cup', short: 'Uganda Cup', tier: 'National cup', live: false },
   { id: 'fufa-drum', name: 'FUFA Drum', short: 'FUFA Drum', tier: 'Provinces', live: false },
   { id: 'masaza', name: 'Masaza Cup', short: 'Masaza', tier: 'Buganda counties', live: false },
   { id: 'fwsl', name: 'FUFA Women Super League', short: 'Women', tier: 'Women', live: false },
-] as const;
-export type Competition = (typeof COMPETITIONS)[number];
+];

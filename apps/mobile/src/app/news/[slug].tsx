@@ -1,8 +1,9 @@
 import { colors, newsImageUrl, sourceSite, timeAgo, useClubs, useNewsArticle } from '@kiwanja/client';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Image, Linking, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { ClubCrest } from '@/components/brand';
 import { NewsBody, NewsTile } from '@/components/News';
+import { ArticleVideo } from '@/components/NewsHub';
 import { Empty, Ionicons, Loading, Screen } from '@/components/ui';
 import { currentServer } from '@/lib/session';
 
@@ -26,7 +27,7 @@ export default function ArticleScreen() {
           ),
         }}
       />
-      {cover ? <Image source={{ uri: cover }} style={styles.cover} resizeMode="cover" /> : null}
+      {a.videoUrl ? <ArticleVideo url={a.videoUrl} poster={a.coverImageUrl} /> : cover ? <Image source={{ uri: cover }} style={styles.cover} resizeMode="cover" /> : null}
       <View style={{ paddingHorizontal: 16, gap: 10 }}>
         <Text style={styles.kicker}>{a.category}</Text>
         <Text style={styles.title}>{a.title}</Text>
@@ -51,10 +52,10 @@ export default function ArticleScreen() {
             {clubs.data
               ?.filter((c) => a.clubIds.includes(c.id))
               .map((c) => (
-                <View key={c.id} style={styles.clubChip}>
+                <Pressable key={c.id} onPress={() => router.push(`/club/${c.id}`)} style={styles.clubChip}>
                   <ClubCrest club={c} size={22} />
                   <Text style={styles.clubName}>{c.name}</Text>
-                </View>
+                </Pressable>
               ))}
           </View>
         ) : null}
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
   cover: { width: '100%', aspectRatio: 16 / 10, backgroundColor: colors.ink },
   kicker: { color: colors.pitch, fontSize: 11, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase', marginTop: 6 },
   title: { fontSize: 28, fontWeight: '800', color: colors.ink, lineHeight: 33, letterSpacing: -0.5 },
-  summary: { fontSize: 17, color: 'rgba(10,11,13,.7)', lineHeight: 24 },
+  summary: { fontSize: 17, color: 'rgba(10,31,60,.7)', lineHeight: 24 },
   meta: { fontSize: 12, color: colors.muted },
   rule: { height: StyleSheet.hairlineWidth, backgroundColor: colors.line, marginVertical: 4 },
   h2: { fontSize: 20, fontWeight: '800', color: colors.ink },

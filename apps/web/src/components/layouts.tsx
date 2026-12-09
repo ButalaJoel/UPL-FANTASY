@@ -49,14 +49,16 @@ export const SECTIONS: Section[] = [
     to: '/fantasy',
     label: 'Fantasy',
     icon: ShirtIcon,
-    match: (p) => starts(p, '/fantasy', '/my-team', '/transfers', '/leagues', '/cups', '/teams', '/create-team', '/rules') || p === '/players',
+    match: (p) => starts(p, '/fantasy', '/my-team', '/transfers', '/leagues', '/cups', '/teams', '/create-team', '/rules', '/set-pieces', '/prizes') || p === '/players',
     subs: [
       { to: '/fantasy', label: 'Home' },
       { to: '/my-team', label: 'My Team' },
       { to: '/transfers', label: 'Transfers' },
       { to: '/leagues', label: 'Leagues' },
       { to: '/players', label: 'Player prices' },
-      { to: '/rules', label: 'How to play' },
+      { to: '/set-pieces', label: 'Set pieces' },
+      { to: '/prizes', label: 'Prizes' },
+      { to: '/rules', label: 'Help & rules' },
     ],
   },
   {

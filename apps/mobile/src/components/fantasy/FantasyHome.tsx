@@ -12,6 +12,8 @@ import {
   useMyTeam,
   useNewsFeed,
   useOverall,
+  useSetPieces,
+  useVideoFeed,
   type FantasyHub,
   type HubPlayer,
 } from '@kiwanja/client';
@@ -22,7 +24,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar, ClubCrest, LogoMark } from '@/components/brand';
 import { Countdown } from '@/components/Countdown';
-import { CardStrip, HubEmpty, HubSection, StatsProviderBadge } from '@/components/NewsHub';
+import { PrizesList, SetPieceCard } from '@/components/fantasy/FantasyExtras';
+import { CardStrip, HubEmpty, HubSection, StatsProviderBadge, VideoCard } from '@/components/NewsHub';
 import { Pitch, type PitchSlot } from '@/components/Pitch';
 import { Card, Ionicons, Loading, Screen, Segmented, type IconName } from '@/components/ui';
 
@@ -53,9 +56,14 @@ export function FantasyHome({ seg, onTeam, onLeagues }: { seg: React.ReactNode; 
     { icon: 'shirt-outline', label: 'Pick team', onPress: user ? onTeam : () => router.push('/login') },
     { icon: 'swap-horizontal', label: 'Transfers', onPress: () => router.push(user ? '/transfers' : '/login') },
     { icon: 'trophy-outline', label: 'Leagues', onPress: onLeagues },
+    { icon: 'calendar-outline', label: 'Fixtures', onPress: () => router.push('/fixtures') },
     { icon: 'pricetags-outline', label: 'Prices', onPress: () => router.push('/players') },
-    { icon: 'stats-chart-outline', label: 'History', onPress: () => router.push(user ? '/history' : '/login') },
-    { icon: 'book-outline', label: 'How to play', onPress: () => router.push('/rules') },
+    { icon: 'stats-chart-outline', label: 'Stats', onPress: () => router.push({ pathname: '/fixtures', params: { view: 'stats' } }) },
+    { icon: 'locate-outline', label: 'Set pieces', onPress: () => router.push('/set-pieces') },
+    { icon: 'gift-outline', label: 'Prizes', onPress: () => router.push('/prizes') },
+    { icon: 'notifications-outline', label: 'Alerts', onPress: () => router.push(user ? '/notifications' : '/login') },
+    { icon: 'time-outline', label: 'History', onPress: () => router.push(user ? '/history' : '/login') },
+    { icon: 'help-circle-outline', label: 'Help', onPress: () => router.push('/rules') },
   ];
 
   return (
@@ -127,22 +135,43 @@ export function FantasyHome({ seg, onTeam, onLeagues }: { seg: React.ReactNode; 
           </>
         ) : null}
 
+        <SetPiecesPreview />
+
         <LeaguesSnapshot onLeagues={onLeagues} />
 
-        <HubSection title={ownTips.length ? 'Fantasy tips' : 'Latest news'} kicker="Scout report" action="See all" onAction={() => router.push('/')}>
+        <HubSection title={ownTips.length ? 'Fantasy tips and news' : 'Latest news'} kicker="Scout report" action="See all" onAction={() => router.push('/')}>
           {tips.length ? <CardStrip items={tips} /> : <HubEmpty>Captain picks, injury news and team reveals appear here.</HubEmpty>}
         </HubSection>
 
-        <Pressable onPress={() => router.push('/rules')} style={({ pressed }) => [styles.howTo, pressed && { opacity: 0.85 }]}>
-          <View style={styles.stripeA} />
-          <View style={styles.stripeB} />
-          <Ionicons name="book-outline" size={28} color={colors.gold} />
-          <View style={{ flex: 1 }}>
-            <Text style={styles.howToTitle}>New to UPL Fantasy?</Text>
-            <Text style={styles.howToText}>Squad rules, captains, transfers and how every point is scored.</Text>
-          </View>
-          <Ionicons name="arrow-forward" size={20} color={colors.white} />
-        </Pressable>
+        <MustSeeMoments />
+
+        <HubSection title="UPL Fantasy prizes" kicker="Play to win" action="All prizes" onAction={() => router.push('/prizes')}>
+          <PrizesList compact />
+        </HubSection>
+
+        <HubSection title="Help and rules" kicker="Need a hand?">
+          <Card style={{ padding: 0, gap: 0 }}>
+            {(
+              [
+                { icon: 'book-outline', title: 'How to play', text: 'Squad, budget, captains and chips.', go: () => router.push('/rules') },
+                { icon: 'calculator-outline', title: 'How points are scored', text: 'Every action and what it is worth.', go: () => router.push({ pathname: '/rules', params: { section: 'scoring' } }) },
+                { icon: 'swap-horizontal', title: 'Transfers and deadlines', text: 'Free transfers and when teams lock.', go: () => router.push({ pathname: '/rules', params: { section: 'transfers' } }) },
+                { icon: 'analytics-outline', title: 'Where our data comes from', text: 'Analysts at every stadium.', go: () => router.push('/data') },
+              ] as { icon: IconName; title: string; text: string; go: () => void }[]
+            ).map((l, i) => (
+              <Pressable key={l.title} onPress={l.go} style={({ pressed }) => [styles.task, i > 0 && styles.taskLine, pressed && { opacity: 0.7 }]}>
+                <View style={styles.leagueIcon}>
+                  <Ionicons name={l.icon} size={18} color={colors.pitch} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.taskTitle}>{l.title}</Text>
+                  <Text style={styles.small}>{l.text}</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={16} color={colors.muted} />
+              </Pressable>
+            ))}
+          </Card>
+        </HubSection>
       </View>
     </Screen>
   );
@@ -510,6 +539,39 @@ function LeaguesSnapshot({ onLeagues }: { onLeagues: () => void }) {
           </Pressable>
         ))}
       </Card>
+    </HubSection>
+  );
+}
+
+function SetPiecesPreview() {
+  const { data } = useSetPieces();
+  const known = (data?.clubs ?? []).filter((c) => c.penalties.length || c.freeKicks.length || c.corners.length);
+  return (
+    <HubSection title="Set-piece takers" kicker="Penalties, free kicks, corners" action="All clubs" onAction={() => router.push('/set-pieces')}>
+      {known.length ? known.slice(0, 2).map((c) => <SetPieceCard key={c.club.id} row={c} />) : <HubEmpty>Our analysts confirm each club's penalty, free-kick and corner takers from the matches they cover.</HubEmpty>}
+    </HubSection>
+  );
+}
+
+/** The week's best moments: "Matchweek Moments" posts, or the latest highlight videos. */
+function MustSeeMoments() {
+  const moments = useNewsFeed('Matchweek Moments', 6);
+  const videos = useVideoFeed(6);
+  const own = moments.data?.pages[0]?.items ?? [];
+  const vids = videos.data?.items ?? [];
+  return (
+    <HubSection title="Must-see moments" kicker="Goals, saves and big points" action="See all" onAction={() => router.push('/')}>
+      {own.length ? (
+        <CardStrip items={own} />
+      ) : vids.length ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
+          {vids.map((a) => (
+            <VideoCard key={a.id} a={a} width={240} />
+          ))}
+        </ScrollView>
+      ) : (
+        <HubEmpty>The week's best goals, saves and celebrations appear here.</HubEmpty>
+      )}
     </HubSection>
   );
 }

@@ -113,6 +113,8 @@ export default function RootLayout() {
           <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
           <Stack.Screen name="data" options={{ title: 'Our data' }} />
           <Stack.Screen name="rules" options={{ title: 'How to play' }} />
+          <Stack.Screen name="set-pieces" options={{ title: 'Set-piece takers' }} />
+          <Stack.Screen name="prizes" options={{ title: 'UPL Fantasy prizes' }} />
           <Stack.Screen name="welcome" options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }} />
         </Stack>
         <LiveBanner />

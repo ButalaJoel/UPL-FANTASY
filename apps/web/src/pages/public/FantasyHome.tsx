@@ -1,10 +1,11 @@
-import { DIFFICULTY_COLORS, deadlineChecklist, playerShortName, useAuth, useFantasyHub, useMyLeagues, useMyTeam, useNewsFeed, useOverall, type FantasyHub, type HubPlayer } from '@kiwanja/client';
+import { DIFFICULTY_COLORS, deadlineChecklist, playerShortName, useAuth, useFantasyHub, useMyLeagues, useMyTeam, useNewsFeed, useOverall, useSetPieces, useVideoFeed, type FantasyHub, type HubPlayer } from '@kiwanja/client';
 import clsx from 'clsx';
-import { AlertTriangle, ArrowDownRight, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Crown, Info, LineChart, Shirt, Star, Tag, Trophy, Users } from 'lucide-react';
+import { AlertTriangle, Bell, CalendarDays, Gift, HelpCircle, PlayCircle, Target, ArrowDownRight, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Crown, Info, LineChart, Shirt, Star, Tag, Trophy, Users } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Avatar, ClubCrest, LogoMark } from '../../components/brand';
-import { CardStrip, HubEmpty, HubSection, StatsProviderBadge } from '../../components/newsHub';
+import { CardStrip, HubEmpty, HubSection, StatsProviderBadge, VideoCard } from '../../components/newsHub';
+import { PrizesList, SetPieceCard } from './FantasyExtras';
 import { Pitch, type PitchSlot } from '../../components/Pitch';
 import { Countdown, Loading, Tabs } from '../../components/ui';
 import { useMeta } from '../../hooks/data';
@@ -14,9 +15,13 @@ const LINKS = [
   { to: '/my-team', label: 'Pick team', icon: Shirt },
   { to: '/transfers', label: 'Transfers', icon: ArrowLeftRight },
   { to: '/leagues', label: 'Leagues', icon: Trophy },
+  { to: '/fixtures', label: 'Fixtures', icon: CalendarDays },
   { to: '/players', label: 'Prices', icon: Tag },
-  { to: '/stats', label: 'Stats', icon: LineChart },
-  { to: '/rules', label: 'How to play', icon: BookOpen },
+  { to: '/stats', label: 'Player stats', icon: LineChart },
+  { to: '/set-pieces', label: 'Set pieces', icon: Target },
+  { to: '/prizes', label: 'Prizes', icon: Gift },
+  { to: '/notifications', label: 'Alerts', icon: Bell },
+  { to: '/rules', label: 'Help & rules', icon: BookOpen },
 ];
 
 /**
@@ -81,7 +86,7 @@ export function FantasyHomePage() {
         </HubSection>
       )}
 
-      <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-6 sm:px-0">
+      <div className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-5 sm:px-0">
         {LINKS.map((l) => (
           <Link key={l.to} to={l.to} className="card flex shrink-0 flex-col items-center gap-1.5 px-4 py-3 text-center transition hover:ring-pitch/40 sm:px-2">
             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-pitch-50 text-pitch">
@@ -111,20 +116,41 @@ export function FantasyHomePage() {
         </>
       ) : null}
 
+      <SetPiecesPreview />
+
       <LeaguesSnapshot />
 
-      <HubSection title={ownTips.length ? 'Fantasy tips' : 'Latest news'} kicker="Scout report" to="/news">
+      <HubSection title={ownTips.length ? 'Fantasy tips and news' : 'Latest news'} kicker="Scout report" to="/news">
         {tips.length ? <CardStrip items={tips} /> : <HubEmpty>Captain picks, injury news and team reveals. Post them in Data Ops under "Fantasy Tips".</HubEmpty>}
       </HubSection>
 
-      <Link to="/rules" className="league-bg relative flex items-center gap-4 overflow-hidden rounded-3xl p-5 text-white shadow-card">
-        <BookOpen className="h-8 w-8 shrink-0 text-gold" />
-        <span className="min-w-0 flex-1">
-          <span className="block font-display text-lg font-extrabold">New to UPL Fantasy?</span>
-          <span className="block text-sm text-white/75">Squad rules, captains, transfers and how every point is scored.</span>
-        </span>
-        <ArrowRight className="h-5 w-5 shrink-0" />
-      </Link>
+      <MustSeeMoments />
+
+      <HubSection title="UPL Fantasy prizes" kicker="Play to win" to="/prizes" action="All prizes">
+        <PrizesList compact />
+      </HubSection>
+
+      <HubSection title="Help and rules" kicker="Need a hand?">
+        <div className="grid gap-2 sm:grid-cols-2">
+          {[
+            { to: '/rules', icon: BookOpen, title: 'How to play', text: 'Squad, budget, captains and chips.' },
+            { to: '/rules#scoring', icon: LineChart, title: 'How points are scored', text: 'Every action and what it is worth.' },
+            { to: '/rules#transfers', icon: ArrowLeftRight, title: 'Transfers and deadlines', text: 'Free transfers, extra transfers and when teams lock.' },
+            { to: '/data', icon: HelpCircle, title: 'Where our data comes from', text: 'How analysts at every stadium log each match.' },
+          ].map((l) => (
+            <Link key={l.title} to={l.to} className="card flex items-center gap-3 p-3 hover:ring-pitch/40">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pitch-50 text-pitch">
+                <l.icon className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold">{l.title}</span>
+                <span className="block truncate text-xs text-ink/55">{l.text}</span>
+              </span>
+              <ArrowRight className="h-4 w-4 text-ink/30" />
+            </Link>
+          ))}
+        </div>
+      </HubSection>
     </div>
   );
 }
@@ -492,6 +518,51 @@ function LeaguesSnapshot() {
         ))}
         {!overall.data?.rows.length && <HubEmpty>No teams yet.</HubEmpty>}
       </div>
+    </HubSection>
+  );
+}
+
+/** Clubs whose takers are confirmed, first. */
+function SetPiecesPreview() {
+  const { data } = useSetPieces();
+  const known = (data?.clubs ?? []).filter((c) => c.penalties.length || c.freeKicks.length || c.corners.length);
+  return (
+    <HubSection title="Set-piece takers" kicker="Penalties, free kicks, corners" to="/set-pieces" action="All clubs">
+      {known.length ? (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {known.slice(0, 3).map((c) => (
+            <SetPieceCard key={c.club.id} row={c} />
+          ))}
+        </div>
+      ) : (
+        <HubEmpty>Our analysts confirm each club's penalty, free-kick and corner takers from the matches they cover. Set them in Data Ops under Fantasy.</HubEmpty>
+      )}
+    </HubSection>
+  );
+}
+
+/** The best moments of the week: "Matchweek Moments" posts, or the latest highlight videos. */
+function MustSeeMoments() {
+  const moments = useNewsFeed('Matchweek Moments', 6);
+  const videos = useVideoFeed(6);
+  const own = moments.data?.pages[0]?.items ?? [];
+  const vids = videos.data?.items ?? [];
+  return (
+    <HubSection title="Must-see moments" kicker="Goals, saves and big points" to="/news">
+      {own.length ? (
+        <CardStrip items={own} />
+      ) : vids.length ? (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {vids.slice(0, 3).map((a) => (
+            <VideoCard key={a.id} a={a} />
+          ))}
+        </div>
+      ) : (
+        <HubEmpty>
+          <PlayCircle className="mx-auto mb-1 h-6 w-6" />
+          The week's best goals, saves and celebrations. Post them in Data Ops under "Matchweek Moments".
+        </HubEmpty>
+      )}
     </HubSection>
   );
 }

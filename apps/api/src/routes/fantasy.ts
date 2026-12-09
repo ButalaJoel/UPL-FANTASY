@@ -6,7 +6,7 @@ import { requireAuth } from '../lib/auth.js';
 import { ah, notFound, parse } from '../lib/http.js';
 import { currentSeason, getGameRules } from '../lib/settings.js';
 import { createTeam, myTeam, saveLineup, transfers } from '../services/fantasy.js';
-import { fantasyHub } from '../services/fantasyHub.js';
+import { fantasyHub, prizes, setPieces } from '../services/fantasyHub.js';
 import { currentGameweek, nextGameweek } from '../services/gameweeks.js';
 import { teamRank } from '../services/leagues.js';
 
@@ -178,6 +178,20 @@ fantasyRouter.get(
   ah(async (_req, res) => {
     const season = await currentSeason();
     res.json(await fantasyHub(season.id));
+  }),
+);
+
+fantasyRouter.get(
+  '/set-pieces',
+  ah(async (_req, res) => {
+    res.json(await setPieces());
+  }),
+);
+
+fantasyRouter.get(
+  '/prizes',
+  ah(async (_req, res) => {
+    res.json(await prizes());
   }),
 );
 

@@ -2,8 +2,8 @@
  * Logic behind the Fantasy tab, shared by web and mobile: the hub data (gameweek numbers,
  * Team of the Week, trends, prices, fixture difficulty) and the "before the deadline" checklist.
  */
-import { formatPrice, type Position } from '@kiwanja/core';
-import { useQuery } from '@tanstack/react-query';
+import { formatPrice, type FantasyPrizes, type Position, type SetPieceTakers } from '@kiwanja/core';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from './api';
 import type { ClubRef, MyTeamResponse } from './types';
 
@@ -100,3 +100,35 @@ export function deadlineChecklist(data: MyTeamResponse | undefined): DeadlineTas
   if (!doubtful.length && !noGame.length && captain) tasks.unshift({ key: 'ready', tone: 'ok', title: 'Your eleven is ready', detail: 'Every starter has a match and is fit.', action: null });
   return tasks;
 }
+
+// ---------- Set-piece takers and prizes ----------
+
+export interface SetPieceClub {
+  club: ClubRef & { id: string; name: string };
+  penalties: HubPlayer[];
+  freeKicks: HubPlayer[];
+  corners: HubPlayer[];
+  note: string | null;
+}
+export const useSetPieces = () => useQuery({ queryKey: ['fantasy', 'set-pieces'], queryFn: () => api<{ updatedAt: string | null; clubs: SetPieceClub[] }>('/fantasy/set-pieces'), staleTime: 300_000 });
+export const usePrizes = () => useQuery({ queryKey: ['fantasy', 'prizes'], queryFn: () => api<FantasyPrizes & { updatedAt: string | null }>('/fantasy/prizes'), staleTime: 300_000 });
+
+export function useFantasyContentAdmin() {
+  const qc = useQueryClient();
+  return {
+    saveSetPieces: useMutation({
+      mutationFn: ({ clubId, ...body }: { clubId: string } & SetPieceTakers) => api(`/ops/fantasy/set-pieces/${clubId}`, { method: 'PUT', body }),
+      onSuccess: () => qc.invalidateQueries({ queryKey: ['fantasy', 'set-pieces'] }),
+    }),
+    savePrizes: useMutation({
+      mutationFn: (body: FantasyPrizes) => api('/ops/fantasy/prizes', { method: 'PUT', body }),
+      onSuccess: () => qc.invalidateQueries({ queryKey: ['fantasy', 'prizes'] }),
+    }),
+  };
+}
+
+export const SET_PIECE_KINDS = [
+  { key: 'penalties', label: 'Penalties', short: 'PEN' },
+  { key: 'freeKicks', label: 'Free kicks', short: 'FK' },
+  { key: 'corners', label: 'Corners', short: 'COR' },
+] as const;

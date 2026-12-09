@@ -13,6 +13,7 @@ import { CreateTeamPage } from './pages/public/CreateTeam';
 import { FixturesPage } from './pages/public/Fixtures';
 import { HomePage } from './pages/public/Home';
 import { FantasyHomePage } from './pages/public/FantasyHome';
+import { PrizesPage, SetPiecesPage } from './pages/public/FantasyExtras';
 import { ExplorePage } from './pages/public/Explore';
 import { MorePage } from './pages/public/More';
 import { RulesPage } from './pages/public/Rules';
@@ -78,6 +79,8 @@ export function App() {
         <Route path="forgot-password" element={<ForgotPage />} />
         <Route path="reset-password" element={<ResetPage />} />
         <Route path="fantasy" element={<FantasyHomePage />} />
+        <Route path="set-pieces" element={<SetPiecesPage />} />
+        <Route path="prizes" element={<PrizesPage />} />
         <Route path="explore" element={<ExplorePage />} />
         <Route path="more" element={<MorePage />} />
         <Route path="rules" element={<RulesPage />} />

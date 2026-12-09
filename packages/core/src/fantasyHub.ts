@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import type { Position } from './football.js';
 
 /**
@@ -45,3 +46,38 @@ export function fixtureDifficulty(opponentRank: number, clubCount: number, home:
   const adjusted = Math.min(1, Math.max(0, strength + (home ? -0.1 : 0.1)));
   return (1 + Math.min(4, Math.floor(adjusted * 5))) as 1 | 2 | 3 | 4 | 5;
 }
+
+// ---------- Set-piece takers and prizes (edited in Data Ops, shown on the Fantasy tab) ----------
+
+/** Who takes a club's penalties, direct free kicks and corners, in order. Player ids. */
+export const setPieceTakersSchema = z.object({
+  penalties: z.array(z.string()).max(3).default([]),
+  freeKicks: z.array(z.string()).max(3).default([]),
+  corners: z.array(z.string()).max(3).default([]),
+  note: z.string().max(200).nullish(),
+});
+export type SetPieceTakers = z.infer<typeof setPieceTakersSchema>;
+
+export const fantasyPrizeSchema = z.object({
+  title: z.string().min(1).max(60),
+  prize: z.string().min(1).max(120),
+  detail: z.string().max(200).nullish(),
+});
+export const fantasyPrizesSchema = z.object({
+  intro: z.string().max(400).nullish(),
+  confirmed: z.boolean().default(false),
+  items: z.array(fantasyPrizeSchema).max(12),
+});
+export type FantasyPrizes = z.infer<typeof fantasyPrizesSchema>;
+
+/** Shown until the league and its sponsors confirm the real prizes in Data Ops. */
+export const DEFAULT_FANTASY_PRIZES: FantasyPrizes = {
+  intro: 'Prizes for the best UPL Fantasy managers, given out with the league and its partners.',
+  confirmed: false,
+  items: [
+    { title: 'Season champion', prize: 'Grand prize and a trophy at the UPL awards', detail: 'Highest total points at the end of the season.' },
+    { title: 'Runners-up', prize: 'Prizes for 2nd and 3rd place', detail: 'Second and third in the overall league.' },
+    { title: 'Manager of the Month', prize: 'Monthly prize', detail: 'Most points across the gameweeks of each month.' },
+    { title: 'Gameweek winner', prize: 'Match tickets and league merchandise', detail: 'Highest score in a single gameweek.' },
+  ],
+};

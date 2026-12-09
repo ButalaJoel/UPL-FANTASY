@@ -1,11 +1,12 @@
 import { Router } from 'express';
-import { cupCreateSchema, gameRulesSchema, leagueCreateSchema, scoringRuleSchema } from '@kiwanja/core';
+import { cupCreateSchema, fantasyPrizesSchema, gameRulesSchema, leagueCreateSchema, scoringRuleSchema, setPieceTakersSchema } from '@kiwanja/core';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '../../db.js';
 import { audit } from '../../lib/audit.js';
 import { requirePermission } from '../../lib/auth.js';
 import { ah, conflict, parse } from '../../lib/http.js';
 import { currentSeason, getGameRules } from '../../lib/settings.js';
+import { savePrizes, saveSetPieces } from '../../services/fantasyHub.js';
 import { createCup, uniqueCode } from '../../services/leagues.js';
 import { recomputeAll } from '../../services/scoringPipeline.js';
 
@@ -124,6 +125,29 @@ fantasyAdminRouter.delete(
   ah(async (req, res) => {
     await prisma.fantasyCup.delete({ where: { id: req.params.id } });
     await audit(req.user!.id, 'cup.delete', 'fantasy_cup', req.params.id);
+    res.json({ ok: true });
+  }),
+);
+
+/** Penalty, free-kick and corner takers for one club, shown to fans on the Fantasy tab. */
+fantasyAdminRouter.put(
+  '/set-pieces/:clubId',
+  ah(async (req, res) => {
+    const body = parse(setPieceTakersSchema, req.body);
+    await prisma.club.findUniqueOrThrow({ where: { id: req.params.clubId } });
+    await saveSetPieces(req.params.clubId, body, req.user!.id);
+    await audit(req.user!.id, 'fantasy.setPieces.update', 'club', req.params.clubId, body);
+    res.json({ ok: true });
+  }),
+);
+
+/** The UPL Fantasy prizes list. */
+fantasyAdminRouter.put(
+  '/prizes',
+  ah(async (req, res) => {
+    const body = parse(fantasyPrizesSchema, req.body);
+    await savePrizes(body, req.user!.id);
+    await audit(req.user!.id, 'fantasy.prizes.update', 'app_setting', 'fantasy.prizes', body);
     res.json({ ok: true });
   }),
 );

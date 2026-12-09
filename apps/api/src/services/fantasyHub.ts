@@ -1,5 +1,7 @@
-import { bestXI, fixtureDifficulty } from '@kiwanja/core';
+import { bestXI, DEFAULT_FANTASY_PRIZES, fantasyPrizesSchema, fixtureDifficulty, setPieceTakersSchema, type FantasyPrizes, type SetPieceTakers } from '@kiwanja/core';
+import { z } from 'zod';
 import { prisma } from '../db.js';
+import { badRequest } from '../lib/http.js';
 import { getGameRules } from '../lib/settings.js';
 import { leagueTable } from '../routes/public.js';
 import { currentGameweek, nextGameweek } from './gameweeks.js';
@@ -109,4 +111,45 @@ export async function fantasyHub(seasonId: string) {
     fallers: moves.filter((m) => m.newPrice < m.oldPrice).slice(0, 8),
     ticker,
   };
+}
+
+const SET_PIECES_KEY = 'fantasy.setPieces';
+const PRIZES_KEY = 'fantasy.prizes';
+
+async function storedSetPieces(): Promise<{ value: Record<string, SetPieceTakers>; updatedAt: Date | null }> {
+  const row = await prisma.appSetting.findUnique({ where: { key: SET_PIECES_KEY } });
+  const parsed = z.record(setPieceTakersSchema).safeParse(row?.value ?? {});
+  return { value: parsed.success ? parsed.data : {}, updatedAt: row?.updatedAt ?? null };
+}
+
+/** Every club with its penalty, free-kick and corner takers (empty lists until an analyst sets them). */
+export async function setPieces() {
+  const [{ value, updatedAt }, clubs] = await Promise.all([storedSetPieces(), prisma.club.findMany({ select: clubLite, orderBy: { name: 'asc' } })]);
+  const ids = Object.values(value).flatMap((v) => [...v.penalties, ...v.freeKicks, ...v.corners]);
+  const players = await prisma.player.findMany({ where: { id: { in: ids } }, select: playerSelect });
+  const byId = new Map(players.map((p) => [p.id, p]));
+  const list = (xs: string[] | undefined) => (xs ?? []).flatMap((id) => (byId.get(id) ? [byId.get(id)!] : []));
+  return {
+    updatedAt,
+    clubs: clubs.map((club) => ({ club, penalties: list(value[club.id]?.penalties), freeKicks: list(value[club.id]?.freeKicks), corners: list(value[club.id]?.corners), note: value[club.id]?.note ?? null })),
+  };
+}
+
+export async function saveSetPieces(clubId: string, takers: SetPieceTakers, userId: string) {
+  const { value } = await storedSetPieces();
+  const ids = [...takers.penalties, ...takers.freeKicks, ...takers.corners];
+  const wrong = await prisma.player.count({ where: { id: { in: ids }, clubId: { not: clubId } } });
+  if (wrong) throw badRequest('Set-piece takers must play for the club');
+  value[clubId] = takers;
+  await prisma.appSetting.upsert({ where: { key: SET_PIECES_KEY }, create: { key: SET_PIECES_KEY, value, updatedById: userId }, update: { value, updatedById: userId } });
+}
+
+export async function prizes(): Promise<FantasyPrizes & { updatedAt: Date | null }> {
+  const row = await prisma.appSetting.findUnique({ where: { key: PRIZES_KEY } });
+  const parsed = fantasyPrizesSchema.safeParse(row?.value);
+  return { ...(parsed.success ? parsed.data : DEFAULT_FANTASY_PRIZES), updatedAt: row?.updatedAt ?? null };
+}
+
+export async function savePrizes(value: FantasyPrizes, userId: string) {
+  await prisma.appSetting.upsert({ where: { key: PRIZES_KEY }, create: { key: PRIZES_KEY, value, updatedById: userId }, update: { value, updatedById: userId } });
 }

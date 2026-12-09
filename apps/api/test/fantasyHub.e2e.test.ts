@@ -31,3 +31,47 @@ describe('fantasy hub', () => {
     for (const row of body.ticker) for (const f of row.fixtures) expect(f.difficulty).toBeGreaterThanOrEqual(1);
   });
 });
+
+describe('deadline reminders', () => {
+  it('sends one reminder per stage to every manager', async () => {
+    const { sendDeadlineReminders } = await import('../src/services/deadlineReminders.js');
+    const { body } = await request(app).get('/api/fantasy/hub');
+    if (!body.nextGameweek) return;
+    const deadline = new Date(body.nextGameweek.deadlineAt).getTime();
+    const teams = await prisma.fantasyTeam.count();
+    await prisma.appSetting.deleteMany({ where: { key: { startsWith: 'fantasy.reminders.' } } });
+    expect(await sendDeadlineReminders(new Date(deadline - 3 * 86400_000))).toBe(0);
+    expect(await sendDeadlineReminders(new Date(deadline - 20 * 3600_000))).toBe(teams);
+    expect(await sendDeadlineReminders(new Date(deadline - 19 * 3600_000))).toBe(0);
+    expect(await sendDeadlineReminders(new Date(deadline - 3600_000))).toBe(teams);
+    await prisma.notification.deleteMany({ where: { type: 'DEADLINE' } });
+    await prisma.appSetting.deleteMany({ where: { key: { startsWith: 'fantasy.reminders.' } } });
+  });
+});
+
+describe('set pieces and prizes', () => {
+  it('lists every club and shows placeholder prizes until they are confirmed', async () => {
+    const sp = await request(app).get('/api/fantasy/set-pieces');
+    expect(sp.status).toBe(200);
+    expect(sp.body.clubs).toHaveLength(await prisma.club.count());
+    const pr = await request(app).get('/api/fantasy/prizes');
+    expect(pr.body.items.length).toBeGreaterThan(0);
+  });
+
+  it('only lets fantasy admins set takers, and only from the club', async () => {
+    const login = async (email: string) => (await request(app).post('/api/auth/login').send({ email, password: 'uplfantasy123' })).body.token as string;
+    const admin = await login('admin@uplfantasy.test');
+    const fan = await login('fan@uplfantasy.test');
+    const club = await prisma.club.findFirstOrThrow({ where: { players: { some: {} } } });
+    const [p] = await prisma.player.findMany({ where: { clubId: club.id }, take: 1 });
+    const other = await prisma.player.findFirstOrThrow({ where: { clubId: { not: club.id } } });
+    const put = (t: string, body: object) => request(app).put(`/api/ops/fantasy/set-pieces/${club.id}`).set({ Authorization: `Bearer ${t}` }).send(body);
+    expect((await put(fan, { penalties: [p.id] })).status).toBe(403);
+    expect((await put(admin, { penalties: [other.id] })).status).toBe(400);
+    expect((await put(admin, { penalties: [p.id], corners: [p.id] })).status).toBe(200);
+    const sp = await request(app).get('/api/fantasy/set-pieces');
+    const row = sp.body.clubs.find((c: { club: { id: string } }) => c.club.id === club.id);
+    expect(row.penalties[0].id).toBe(p.id);
+    await prisma.appSetting.deleteMany({ where: { key: 'fantasy.setPieces' } });
+  });
+});

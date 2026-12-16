@@ -41,6 +41,7 @@ import { OpsSettingsPage } from './pages/ops/Settings';
 import { OpsStatisticsPage } from './pages/ops/Statistics';
 import { OpsUsersPage } from './pages/ops/Users';
 import { VerifyPage } from './pages/ops/Verify';
+import { MatchOverlayPage, OverlayDemoPage } from './pages/overlay/MatchOverlay';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -62,6 +63,7 @@ function RequireOps({ children }: { children: ReactNode }) {
 
 export function App() {
   const meta = useMeta();
+  if (typeof window !== 'undefined' && window.location.pathname.startsWith('/overlay/demo')) return <OverlayDemoPage />;
   if (meta.isLoading) return <SplashLoader name={BRAND.name} />;
   if (meta.error)
     return (
@@ -72,6 +74,8 @@ export function App() {
     );
   return (
     <Routes>
+      <Route path="overlay/match/:id" element={<MatchOverlayPage />} />
+      <Route path="overlay/demo" element={<OverlayDemoPage />} />
       <Route element={<PublicLayout />}>
         <Route index element={<HomePage />} />
         <Route path="login" element={<LoginPage />} />

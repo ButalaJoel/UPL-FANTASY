@@ -4,11 +4,11 @@ import clsx from 'clsx';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ClubCrest } from '../../components/brand';
-import { GoalAlert, ScoreBug, StartingXI, useGoalWatcher } from '../../components/broadcast';
+import { GoalAlert, PlayerOfTheMatch, ScoreBug, StartingXI, useGoalWatcher } from '../../components/broadcast';
 import { Empty, ErrorBox, Loading, OriginBadge, StatusChip, Tabs } from '../../components/ui';
 import { useMatchRoom } from '../../hooks/live';
 import { api } from '../../lib/api';
-import { STATUS_LABEL, dateTime, isLive, shortName } from '../../lib/format';
+import { STATUS_LABEL, dateTime, isFinished, isLive, shortName } from '../../lib/format';
 import { EVENT_ICON, useMatchClock, type MatchEventRow, type MatchStateResponse } from '../../lib/match';
 
 const label = (e: MatchEventRow) => {
@@ -58,6 +58,8 @@ export function MatchCentrePage() {
   const scorerEvent = goal
     ? [...data.events].filter((e) => e.side === goal.side && e.code === 'GOAL').sort((a, b) => b.sequence - a.sequence)[0]
     : undefined;
+  const best = isFinished(f.status) ? [...data.points].sort((a, b) => b.confirmedPoints + b.provisionalPoints * 0.001 - (a.confirmedPoints + a.provisionalPoints * 0.001))[0] : undefined;
+  const bestPts = best ? (best.confirmedPoints || best.provisionalPoints) : 0;
   const clockLabel = f.status === 'FIRST_HALF' || f.status === 'SECOND_HALF' ? clock.label : STATUS_LABEL[f.status];
   return (
     <div className="space-y-5">
@@ -106,6 +108,16 @@ export function MatchCentrePage() {
           Source: {f.source?.name ?? BRAND.analysts} {pending > 0 && <>· {pending} event(s) awaiting verification (provisional)</>}
         </div>
       </section>
+
+      {best && bestPts > 0 && (
+        <PlayerOfTheMatch
+          club={best.player.clubId === f.awayClubId ? f.awayClub : f.homeClub}
+          name={`${best.player.firstName} ${best.player.lastName}`}
+          shirtNumber={best.player.shirtNumber}
+          caption="Top fantasy scorer"
+          stat={`${bestPts} fantasy points · ${best.minutes} minutes`}
+        />
+      )}
 
       <Tabs
         value={tab}

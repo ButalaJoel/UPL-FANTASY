@@ -40,6 +40,13 @@ const CSS = `
 @keyframes upl-slide-r{from{opacity:0;transform:translateX(110%)}to{opacity:1;transform:none}}
 @keyframes upl-rise{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.upl-md-ball{display:none}.upl-md-title,.upl-md-num,.upl-md-line,.upl-md-sub,.upl-slide-l,.upl-slide-r,.upl-pop,.upl-rise{animation:none}}
+
+.upl-lt{animation:upl-lt 6s cubic-bezier(.3,.7,.3,1) both}
+.upl-lt-bar{animation:upl-md-line .5s cubic-bezier(.3,.7,.3,1) both}
+.upl-potm-num{animation:upl-potm-num .9s cubic-bezier(.2,1.2,.4,1) .1s both}
+@keyframes upl-lt{0%{opacity:0;transform:translateX(-60px)}8%,90%{opacity:1;transform:none}100%{opacity:0;transform:translateX(-30px)}}
+@keyframes upl-potm-num{from{opacity:0;transform:scale(1.8)}to{opacity:.18;transform:none}}
+@media (prefers-reduced-motion: reduce){.upl-lt,.upl-lt-bar,.upl-potm-num{animation:none}}
 @media (prefers-reduced-motion: reduce){.upl-bug-flip,.upl-roll-in,.upl-ga,.upl-ga-bg,.upl-ga-word,.upl-ga-word2,.upl-ga-crest,.upl-ga-name,.upl-ga-min{animation:none}}
 `;
 let injected = false;
@@ -204,3 +211,53 @@ export function StartingXI({ club, rows, renderRow }: { club: ClubLike; rows: Xi
   );
 }
 type ReactNodeLike = import('react').ReactNode;
+
+export type LowerThirdKind = 'GOAL' | 'SUB' | 'YELLOW' | 'RED' | 'VAR';
+const KIND_STYLE: Record<LowerThirdKind, { label: string; bg: string; fg: string }> = {
+  GOAL: { label: 'GOAL', bg: '#F2B705', fg: '#0B1A14' },
+  SUB: { label: 'SUB', bg: '#0E7C66', fg: '#ffffff' },
+  YELLOW: { label: 'YELLOW', bg: '#FFD400', fg: '#0B1A14' },
+  RED: { label: 'RED', bg: '#E4572E', fg: '#ffffff' },
+  VAR: { label: 'VAR CHECK', bg: '#3A86FF', fg: '#ffffff' },
+};
+
+/** Broadcast lower third: club stripe, event tag, one or two lines. Plays in and out over six seconds. */
+export function LowerThird({ club, kind, minute, lines }: { club?: ClubLike | null; kind: LowerThirdKind; minute?: number | null; lines: { text: string; tone?: 'in' | 'out' }[] }) {
+  useCss();
+  const k = KIND_STYLE[kind];
+  return (
+    <div className="upl-lt flex items-stretch overflow-hidden rounded-2xl bg-white text-ink shadow-[0_20px_40px_-12px_rgba(0,0,0,.6)]" role="status">
+      <span className="upl-lt-bar w-3" style={{ background: club?.primaryColor ?? '#0B1A14' }} />
+      <span className="flex items-center px-5 font-display text-xl font-extrabold tracking-wider" style={{ background: k.bg, color: k.fg }}>{k.label}</span>
+      {club && <span className="flex items-center px-4"><ClubCrest club={club} size={44} /></span>}
+      <span className="flex flex-col justify-center gap-0.5 py-3 pr-6">
+        {lines.map((l, i) => (
+          <span key={i} className="flex items-center gap-2 font-display text-2xl font-extrabold leading-tight">
+            {l.tone === 'in' && <span className="text-pitch">▲</span>}
+            {l.tone === 'out' && <span className="text-clay">▼</span>}
+            {l.text}
+          </span>
+        ))}
+      </span>
+      {minute != null && <span className="flex items-center bg-ink px-5 font-mono text-xl text-gold">{minute}'</span>}
+    </div>
+  );
+}
+
+/** Player of the match card in the club's colours, giant shirt number behind the name. */
+export function PlayerOfTheMatch({ club, name, shirtNumber, stat, caption = 'Player of the match' }: { club: ClubLike; name: string; shirtNumber?: number | null; stat?: string; caption?: string }) {
+  useCss();
+  return (
+    <section className="relative overflow-hidden rounded-3xl p-6 text-white shadow-card" style={{ background: `linear-gradient(135deg, ${club.primaryColor} 0%, color-mix(in srgb, ${club.primaryColor} 55%, #000) 100%)` }}>
+      {shirtNumber != null && <span className="upl-potm-num pointer-events-none absolute -right-4 -top-10 font-display text-[11rem] font-extrabold leading-none" aria-hidden="true">{shirtNumber}</span>}
+      <p className="upl-slide-l font-mono text-xs uppercase tracking-widest text-gold">{caption}</p>
+      <div className="mt-3 flex items-center gap-3">
+        <span className="upl-pop" style={{ animationDelay: '.25s' }}><ClubCrest club={club} size={52} /></span>
+        <div>
+          <p className="upl-rise font-display text-3xl font-extrabold leading-none tracking-tight" style={{ animationDelay: '.35s' }}>{name}</p>
+          {stat && <p className="upl-rise mt-1 text-sm text-white/80" style={{ animationDelay: '.5s' }}>{stat}</p>}
+        </div>
+      </div>
+    </section>
+  );
+}

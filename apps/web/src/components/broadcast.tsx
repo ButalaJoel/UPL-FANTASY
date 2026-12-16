@@ -23,6 +23,23 @@ const CSS = `
 @keyframes upl-ga-word{from{opacity:0;transform:scale(2.2,.4)}to{opacity:1;transform:none}}
 @keyframes upl-ga-crest{from{opacity:0;transform:scale(.2) rotate(-20deg)}to{opacity:1;transform:none}}
 @keyframes upl-ga-name{from{opacity:0;transform:translateX(-60%)}to{opacity:1;transform:none}}
+
+.upl-md-ball{animation:upl-md-ball 1s cubic-bezier(.6,0,.9,.6) both}
+.upl-md-title{animation:upl-md-title .5s cubic-bezier(.2,1.4,.4,1) .85s both}
+.upl-md-num{animation:upl-ga-crest .55s cubic-bezier(.2,1.6,.4,1) 1s both}
+.upl-md-line{animation:upl-md-line .45s cubic-bezier(.3,.7,.3,1) 1.3s both;transform-origin:0 50%}
+.upl-md-sub{animation:upl-ga-name .45s ease 1.45s both}
+.upl-slide-l{animation:upl-slide-l .5s cubic-bezier(.3,.7,.3,1) both}
+.upl-slide-r{animation:upl-slide-r .5s cubic-bezier(.3,.7,.3,1) both}
+.upl-pop{animation:upl-ga-crest .45s cubic-bezier(.2,1.6,.4,1) both}
+.upl-rise{animation:upl-rise .4s cubic-bezier(.3,.7,.3,1) both}
+@keyframes upl-md-ball{from{transform:translate(40%,-30%) scale(.1) rotate(0)}85%{opacity:1}to{transform:translate(-10%,10%) scale(5) rotate(540deg);opacity:0}}
+@keyframes upl-md-title{from{opacity:0;letter-spacing:.5em;transform:scale(1.5)}to{opacity:1}}
+@keyframes upl-md-line{from{transform:scaleX(0)}to{transform:none}}
+@keyframes upl-slide-l{from{opacity:0;transform:translateX(-110%)}to{opacity:1;transform:none}}
+@keyframes upl-slide-r{from{opacity:0;transform:translateX(110%)}to{opacity:1;transform:none}}
+@keyframes upl-rise{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.upl-md-ball{display:none}.upl-md-title,.upl-md-num,.upl-md-line,.upl-md-sub,.upl-slide-l,.upl-slide-r,.upl-pop,.upl-rise{animation:none}}
 @media (prefers-reduced-motion: reduce){.upl-bug-flip,.upl-roll-in,.upl-ga,.upl-ga-bg,.upl-ga-word,.upl-ga-word2,.upl-ga-crest,.upl-ga-name,.upl-ga-min{animation:none}}
 `;
 let injected = false;
@@ -99,3 +116,91 @@ export function GoalAlert({ club, scorer, minute, scoreline, onDone }: {
     </div>
   );
 }
+
+const BALL = (
+  <svg viewBox="0 0 48 48" className="h-full w-full">
+    <circle cx="24" cy="24" r="22" fill="#fff" />
+    <path d="M24,17 L30.7,21.8 L28.1,29.7 L19.9,29.7 L17.3,21.8Z M33.1,11.5 L30.7,4.2 L36.9,-0.3 L43.1,4.2 L40.8,11.5Z M38.7,28.8 L44.9,24.3 L51.1,28.8 L48.7,36.1 L41.1,36.1Z M24,39.5 L30.2,44 L27.8,51.3 L20.2,51.3 L17.8,44Z M9.3,28.8 L6.9,36.1 L-0.7,36.1 L-3.1,28.8 L3.1,24.3Z M14.9,11.5 L7.2,11.5 L4.9,4.2 L11.1,-0.3 L17.3,4.2Z" fill="#0B1A14" clipPath="circle(21px at 24px 24px)" />
+    <circle cx="24" cy="24" r="22" fill="none" stroke="#0B1A14" strokeWidth="2" />
+  </svg>
+);
+
+/** Matchday intro banner: a ball flies at the camera, then the matchday number locks on. Plays once when it mounts. */
+export function MatchdayBanner({ number, subtitle }: { number: number; subtitle?: string }) {
+  useCss();
+  return (
+    <section className="relative overflow-hidden rounded-3xl px-6 py-8 text-center text-white shadow-card" style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 30%,#123a2d 0%,#0B1A14 60%,#050d0a 100%)' }} aria-label={`Matchday ${number}`}>
+      <div className="upl-md-ball pointer-events-none absolute left-1/2 top-1/2 h-12 w-12" aria-hidden="true">{BALL}</div>
+      <p className="upl-md-title font-display text-2xl font-extrabold tracking-[.08em]">MATCHDAY</p>
+      <p className="upl-md-num font-display text-7xl font-extrabold leading-none tracking-tighter text-gold">{number}</p>
+      <div className="upl-md-line mx-auto mt-3 h-1 w-24 rounded bg-gold" />
+      {subtitle && <p className="upl-md-sub mt-3 font-mono text-xs text-pitch-100/80">{subtitle}</p>}
+    </section>
+  );
+}
+
+type ResultFixture = { id: string; homeScore: number; awayScore: number; homeClub: ClubLike; awayClub: ClubLike };
+
+/** Full-time result cards, one per match, each split in the two clubs' colours. Cards slide in one after another. */
+export function ResultsStack({ fixtures, onOpen }: { fixtures: ResultFixture[]; onOpen?: (id: string) => void }) {
+  useCss();
+  return (
+    <div className="space-y-2">
+      {fixtures.map((f, i) => (
+        <button key={f.id} type="button" onClick={() => onOpen?.(f.id)} className={`${i % 2 ? 'upl-slide-r' : 'upl-slide-l'} flex h-14 w-full overflow-hidden rounded-2xl text-left font-display font-extrabold text-white shadow-card`} style={{ animationDelay: `${i * 0.12}s` }}>
+          <span className="flex flex-1 items-center gap-2 px-3" style={{ background: f.homeClub.primaryColor }}>
+            <ClubCrest club={f.homeClub} size={26} /> {f.homeClub.shortName}
+          </span>
+          <span className="upl-pop flex w-20 items-center justify-center bg-ink text-xl tabular-nums" style={{ animationDelay: `${i * 0.12 + 0.3}s` }}>
+            {f.homeScore}<span className="mx-1 text-gold">–</span>{f.awayScore}
+          </span>
+          <span className="flex flex-1 items-center justify-end gap-2 px-3" style={{ background: f.awayClub.primaryColor }}>
+            {f.awayClub.shortName} <ClubCrest club={f.awayClub} size={26} />
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+type XiRow = { id: string; playerId: string; shirtNumber: number | null; position: string; player: { firstName: string; lastName: string } };
+const LINE_Y: Record<string, number> = { GK: 88, DEF: 68, MID: 44, FWD: 18 };
+
+/** Club-coloured Starting XI card: names stagger in beside a small pitch with the shape the positions make. */
+export function StartingXI({ club, rows, renderRow }: { club: ClubLike; rows: XiRow[]; renderRow?: (r: XiRow, i: number) => ReactNodeLike }) {
+  useCss();
+  const lines: Record<string, XiRow[]> = { GK: [], DEF: [], MID: [], FWD: [] };
+  rows.forEach((r) => (lines[r.position] ?? lines.MID).push(r));
+  const counts = [lines.DEF.length, lines.MID.length, lines.FWD.length].filter(Boolean).join('-');
+  return (
+    <div className="overflow-hidden rounded-2xl text-white" style={{ background: club.primaryColor }}>
+      <div className="flex items-end justify-between px-4 pt-4">
+        <div className="upl-slide-l">
+          <p className="font-display text-3xl font-extrabold leading-[.85] tracking-tight">STARTING<br />XI</p>
+          <p className="mt-1 font-mono text-[11px] opacity-80">{(club.name ?? club.shortName).toUpperCase()}{counts && ` · ${counts}`}</p>
+        </div>
+        <ClubCrest club={club} size={40} />
+      </div>
+      <div className="flex gap-3 p-4">
+        <ol className="flex-1 space-y-1">
+          {rows.map((r, i) => (
+            <li key={r.id} className="upl-rise flex items-center gap-2 text-sm font-semibold" style={{ animationDelay: `${0.15 + i * 0.06}s` }}>
+              {renderRow ? renderRow(r, i) : (<><span className="inline-flex h-6 w-7 items-center justify-center rounded-md bg-white font-mono text-xs font-bold" style={{ color: club.primaryColor }}>{r.shirtNumber ?? '–'}</span>{r.player.firstName.charAt(0)}. {r.player.lastName}</>)}
+            </li>
+          ))}
+        </ol>
+        <div className="relative h-48 w-28 shrink-0 rounded-xl border-2 border-white/50 bg-black/15" aria-hidden="true">
+          <div className="absolute inset-x-0 top-1/2 border-t-2 border-white/40" />
+          {Object.entries(lines).flatMap(([pos, list]) =>
+            list.map((r, j) => (
+              <span key={r.id} className="upl-pop absolute flex h-5 w-5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white font-mono text-[9px] font-bold" style={{ left: `${((j + 1) / (list.length + 1)) * 100}%`, top: `${LINE_Y[pos] ?? 50}%`, color: club.primaryColor, animationDelay: `${0.3 + j * 0.05}s` }}>
+                {r.shirtNumber ?? ''}
+              </span>
+            )),
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+type ReactNodeLike = import('react').ReactNode;

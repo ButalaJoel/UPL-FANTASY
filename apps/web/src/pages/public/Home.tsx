@@ -1,7 +1,8 @@
 import { buildHallOfFame, useAuth, useClubs, useNewsFeed, useNewsStories, useSeasonStats, useStatuses, useTable, useVideoFeed, type NewsSummary } from '@kiwanja/client';
 import { useQuery } from '@tanstack/react-query';
 import { Radio } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { MatchdayBanner, ResultsStack } from '../../components/broadcast';
 import { ClubCrest, LogoMark } from '../../components/brand';
 import { FixtureRow } from '../../components/FixtureRow';
 import { NewsRow } from '../../components/news';
@@ -12,7 +13,7 @@ import { LeagueTable } from '../../components/season';
 import { Loading } from '../../components/ui';
 import { useMeta, type Fixture } from '../../hooks/data';
 import { api } from '../../lib/api';
-import { isLive } from '../../lib/format';
+import { isFinished, isLive } from '../../lib/format';
 
 export interface Standings {
   gameweek: { id: string; number: number; status: string } | null;
@@ -58,6 +59,11 @@ export function HomePage() {
   const archive = vids.slice(1);
   const fame = buildHallOfFame(table.data?.rows, stats.data);
   const liveFixtures = fixtures.data?.filter((f) => isLive(f.status)) ?? [];
+  const finishedFixtures = fixtures.data?.filter((f) => isFinished(f.status)) ?? [];
+  const navigate = useNavigate();
+  const matchdaySubtitle = fixtures.data?.length
+    ? `${fixtures.data.length} matches · ${new Date(fixtures.data[0].kickoffAt).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}`
+    : undefined;
   const followed = new Set(user?.followedClubIds ?? []);
   const clubList = [...(clubs.data ?? [])].sort((a, b) => Number(followed.has(b.id)) - Number(followed.has(a.id)));
   const momentItems = items(moments).length ? items(moments) : all.filter((a) => a.category === 'Player of the Week' || a.category === 'Team of the Week').slice(0, 6);
@@ -87,6 +93,14 @@ export function HomePage() {
             <NewsCard key={a.id} a={a} />
           ))}
         </div>
+      )}
+
+      {current && !!fixtures.data?.length && liveFixtures.length === 0 && finishedFixtures.length === 0 && <MatchdayBanner number={current.number} subtitle={matchdaySubtitle} />}
+
+      {finishedFixtures.length > 0 && liveFixtures.length === 0 && (
+        <HubSection title="Full time" kicker={current?.name}>
+          <ResultsStack fixtures={finishedFixtures} onOpen={(id) => navigate(`/match/${id}`)} />
+        </HubSection>
       )}
 
       {(liveFixtures.length > 0 || fixtures.data?.length) && (

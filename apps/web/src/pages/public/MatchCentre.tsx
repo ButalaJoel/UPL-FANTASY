@@ -4,7 +4,7 @@ import clsx from 'clsx';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ClubCrest } from '../../components/brand';
-import { GoalAlert, ScoreBug, useGoalWatcher } from '../../components/broadcast';
+import { GoalAlert, ScoreBug, StartingXI, useGoalWatcher } from '../../components/broadcast';
 import { Empty, ErrorBox, Loading, OriginBadge, StatusChip, Tabs } from '../../components/ui';
 import { useMatchRoom } from '../../hooks/live';
 import { api } from '../../lib/api';
@@ -148,7 +148,21 @@ export function MatchCentrePage() {
                   <ClubCrest club={club} size={24} /> {club.name}
                 </h3>
                 {rows.length === 0 && <p className="text-sm text-ink/50">Line-up not yet registered.</p>}
-                {[true, false].map((starter) => (
+                {rows.some((r) => r.isStarter) && (
+                  <div className="mb-3">
+                    <StartingXI
+                      club={club}
+                      rows={rows.filter((r) => r.isStarter)}
+                      renderRow={(r) => (
+                        <Link to={`/players/${r.playerId}`} className="flex flex-1 items-center gap-2 hover:underline">
+                          <span className="inline-flex h-6 w-7 items-center justify-center rounded-md bg-white font-mono text-xs font-bold" style={{ color: club.primaryColor }}>{r.shirtNumber ?? '–'}</span>
+                          {r.player.firstName.charAt(0)}. {r.player.lastName}
+                        </Link>
+                      )}
+                    />
+                  </div>
+                )}
+                {[false].map((starter) => (
                   <div key={String(starter)} className="mb-2">
                     {rows.some((r) => r.isStarter === starter) && <div className="mb-1 mt-2 text-xs font-bold uppercase text-ink/40">{starter ? 'Starting XI' : 'Substitutes'}</div>}
                     {rows

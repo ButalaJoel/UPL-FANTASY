@@ -1,9 +1,11 @@
 import clsx from 'clsx';
-import { AlertTriangle, Loader2, X } from 'lucide-react';
+import { AlertTriangle, X } from 'lucide-react';
+import { BrandSpinner } from './loaders';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ORIGIN_LABELS, type RecordOrigin } from '@kiwanja/core';
 
-export const Spinner = ({ className }: { className?: string }) => <Loader2 className={clsx('animate-spin text-pitch', className ?? 'h-5 w-5')} />;
+export const Spinner = ({ className }: { className?: string }) => <BrandSpinner className={clsx('text-pitch', className ?? 'h-5 w-5')} />;
+export * from './loaders';
 
 export function Loading({ label = 'Loading' }: { label?: string }) {
   return (

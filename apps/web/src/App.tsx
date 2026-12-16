@@ -2,7 +2,7 @@ import { BRAND } from '@kiwanja/client';
 import type { ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { OpsLayout, PublicLayout } from './components/layouts';
-import { Loading } from './components/ui';
+import { Loading, SplashLoader } from './components/ui';
 import { useAuth } from './hooks/auth';
 import { useMeta } from './hooks/data';
 import { ForgotPage, LoginPage, RegisterPage, ResetPage } from './pages/public/Auth';
@@ -62,7 +62,7 @@ function RequireOps({ children }: { children: ReactNode }) {
 
 export function App() {
   const meta = useMeta();
-  if (meta.isLoading) return <Loading label={`Starting ${BRAND.name}`} />;
+  if (meta.isLoading) return <SplashLoader name={BRAND.name} />;
   if (meta.error)
     return (
       <div className="mx-auto max-w-md p-8 text-center">

@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ClubCrest } from '../../components/brand';
+import { GoalAlert, ScoreBug, useGoalWatcher } from '../../components/broadcast';
 import { Empty, ErrorBox, Loading, OriginBadge, StatusChip, Tabs } from '../../components/ui';
 import { useMatchRoom } from '../../hooks/live';
 import { api } from '../../lib/api';
@@ -47,14 +48,34 @@ export function MatchCentrePage() {
   const { data, isLoading, error } = useQuery({ queryKey: ['match', id], queryFn: () => api<MatchStateResponse>(`/matches/${id}`) });
   const clock = useMatchClock(data);
   const [tab, setTab] = useState<'timeline' | 'lineups' | 'stats' | 'points'>('timeline');
+  const [goal, clearGoal] = useGoalWatcher(data?.fixture.homeScore, data?.fixture.awayScore);
   if (isLoading) return <Loading />;
   if (error || !data) return <ErrorBox error={error} />;
   const f = data.fixture;
   const live = isLive(f.status);
   const keyEvents = data.events.filter((e) => !['PASS_COMPLETE', 'PASS_FAILED', 'TACKLE', 'INTERCEPTION', 'CLEARANCE', 'FOUL', 'OFFSIDE', 'CORNER', 'KEY_PASS', 'BIG_CHANCE_CREATED', 'SHOT_OFF_TARGET', 'SHOT_BLOCKED'].includes(e.code));
   const pending = data.events.filter((e) => e.status === 'PENDING' || e.status === 'DISPUTED').length;
+  const scorerEvent = goal
+    ? [...data.events].filter((e) => e.side === goal.side && e.code === 'GOAL').sort((a, b) => b.sequence - a.sequence)[0]
+    : undefined;
+  const clockLabel = f.status === 'FIRST_HALF' || f.status === 'SECOND_HALF' ? clock.label : STATUS_LABEL[f.status];
   return (
     <div className="space-y-5">
+      {live && (
+        <div className="sticky top-2 z-30 flex justify-center">
+          <ScoreBug home={f.homeClub} away={f.awayClub} homeScore={f.homeScore} awayScore={f.awayScore} clock={clockLabel} goalSide={goal?.side} goalKey={goal?.key} />
+        </div>
+      )}
+      {goal && live && (
+        <GoalAlert
+          key={goal.key}
+          club={goal.side === 'HOME' ? f.homeClub : f.awayClub}
+          scorer={scorerEvent?.player ? `${scorerEvent.player.firstName.charAt(0)}. ${scorerEvent.player.lastName}` : null}
+          minute={scorerEvent?.minute ?? null}
+          scoreline={`${f.homeClub.shortName} ${f.homeScore}–${f.awayScore} ${f.awayClub.shortName}`}
+          onDone={clearGoal}
+        />
+      )}
       <section className="overflow-hidden rounded-3xl bg-ink text-white shadow-card">
         <div className="flex items-center justify-between px-5 pt-4 text-xs text-white/60">
           <span>{f.gameweek?.name} · {dateTime(f.kickoffAt)} · {f.venue}</span>

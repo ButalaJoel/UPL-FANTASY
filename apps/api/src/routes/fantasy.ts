@@ -1,11 +1,12 @@
 import { Router } from 'express';
-import { lineupSubmitSchema, squadSubmitSchema, transferSubmitSchema } from '@kiwanja/core';
+import { chipSubmitSchema, lineupSubmitSchema, squadSubmitSchema, transferSubmitSchema } from '@kiwanja/core';
 import { z } from 'zod';
 import { prisma } from '../db.js';
 import { requireAuth } from '../lib/auth.js';
 import { ah, notFound, parse } from '../lib/http.js';
 import { currentSeason, getGameRules } from '../lib/settings.js';
-import { createTeam, myTeam, saveLineup, transfers } from '../services/fantasy.js';
+import { chipStates, createTeam, myTeam, saveLineup, setChip, transfers, upcomingByClub } from '../services/fantasy.js';
+import { aggregateOrEmpty, playerAggregates } from '../services/playerStats.js';
 import { fantasyHub, prizes, setPieces } from '../services/fantasyHub.js';
 import { currentGameweek, nextGameweek } from '../services/gameweeks.js';
 import { teamRank } from '../services/leagues.js';
@@ -16,15 +17,27 @@ const playerInclude = { club: { select: { id: true, name: true, shortName: true,
 
 /** One team's picks and points for a gameweek (anyone can view, like on FPL). */
 async function teamGameweek(teamId: string, gameweekId: string) {
-  const [picks, score, points] = await Promise.all([
+  const gw = await prisma.gameweek.findUniqueOrThrow({ where: { id: gameweekId }, select: { number: true } });
+  const [picks, score, points, chip, stats, wildcard] = await Promise.all([
     prisma.fantasyGameweekPick.findMany({ where: { teamId, gameweekId }, include: { player: { include: playerInclude } }, orderBy: { slot: 'asc' } }),
     prisma.fantasyGameweekScore.findUnique({ where: { teamId_gameweekId: { teamId, gameweekId } } }),
     prisma.playerFixturePoints.findMany({ where: { gameweekId, player: { gameweekPicks: { some: { teamId, gameweekId } } } }, include: { fixture: { select: { id: true, status: true, homeClubId: true, awayClubId: true } } } }),
+    prisma.fantasyChip.findFirst({ where: { teamId, gameweekNumber: gw.number } }),
+    prisma.fantasyGameweekScore.aggregate({ where: { gameweekId }, _avg: { provisionalPoints: true }, _max: { provisionalPoints: true }, _count: true }),
+    prisma.fantasyTransfer.findFirst({ where: { teamId, gameweekId, isWildcard: true }, select: { id: true } }),
   ]);
+  // Gameweek rank by points before hits, the same measure as the average and highest.
+  const gameweekRank = score ? (await prisma.fantasyGameweekScore.count({ where: { gameweekId, provisionalPoints: { gt: score.provisionalPoints } } })) + 1 : null;
   const breakdown = (score?.breakdown ?? null) as { provisional?: { lines: { playerId: string; multiplier: number; points: number; counted: boolean; subbedIn: boolean; subbedOut: boolean }[]; autoSubs: unknown[]; multiplierTo: string | null } } | null;
   const lineFor = (id: string) => breakdown?.provisional?.lines.find((l) => l.playerId === id);
   return {
     gameweekId,
+    gameweek: gw.number,
+    chip: chip?.chip ?? (wildcard ? 'WILDCARD' : null),
+    average: Math.round(stats._avg.provisionalPoints ?? 0),
+    highest: stats._max.provisionalPoints ?? 0,
+    managers: stats._count,
+    gameweekRank,
     score: score ? { provisional: score.provisionalPoints, confirmed: score.confirmedPoints, transferCost: score.transferCost, transfersMade: score.transfersMade, net: score.provisionalPoints - score.transferCost } : null,
     autoSubs: breakdown?.provisional?.autoSubs ?? [],
     multiplierTo: breakdown?.provisional?.multiplierTo ?? null,
@@ -69,11 +82,18 @@ fantasyRouter.get(
       opp.set(f.homeClubId, `${f.awayClub.shortName} (H)`);
       opp.set(f.awayClubId, `${f.homeClub.shortName} (A)`);
     }
-    const live = current && current.status !== 'UPCOMING' ? await teamGameweek(team.id, current.id) : null;
+    const [live, upcoming, aggregates, chips] = await Promise.all([
+      current && current.status !== 'UPCOMING' ? teamGameweek(team.id, current.id) : null,
+      upcomingByClub(season.id, 3),
+      playerAggregates(squad.map((s) => s.playerId)),
+      chipStates(team, next?.number ?? null, rules),
+    ]);
     res.json({
       team,
       rank,
-      squad: squad.map((s) => ({ ...s, nextOpponent: opp.get(s.player.clubId) ?? null })),
+      squad: squad.map((s) => ({ ...s, nextOpponent: opp.get(s.player.clubId) ?? null, nextFixtures: upcoming.get(s.player.clubId) ?? [], player: { ...s.player, stats: aggregateOrEmpty(aggregates, s.playerId) } })),
+      chips,
+      upcoming: Object.fromEntries(upcoming),
       squadValue: squad.reduce((s, x) => s + x.player.price, 0),
       currentGameweek: current,
       nextGameweek: next,
@@ -115,6 +135,15 @@ fantasyRouter.put(
   ah(async (req, res) => {
     const body = parse(lineupSubmitSchema, req.body);
     res.json(await saveLineup(req.user!.id, body.picks));
+  }),
+);
+
+fantasyRouter.post(
+  '/chips',
+  requireAuth,
+  ah(async (req, res) => {
+    const body = parse(chipSubmitSchema, req.body);
+    res.json(await setChip(req.user!.id, body.chip, body.active));
   }),
 );
 

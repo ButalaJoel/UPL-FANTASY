@@ -31,7 +31,7 @@ function Pill({ label, on, onPress }: { label: string; on: boolean; onPress: () 
 }
 
 /** Search, filter and sort all players. `action` renders the per-row button (add, buy...). */
-export function PlayerMarket({ action, lockedPosition, header }: { action?: (p: Player) => ReactNode; lockedPosition?: string; header?: ReactNode }) {
+export function PlayerMarket({ action, lockedPosition, header, extra }: { action?: (p: Player) => ReactNode; lockedPosition?: string; header?: ReactNode; extra?: (p: Player) => ReactNode }) {
   const [f, setF] = useState<PlayerFilters>({ sort: 'totalPoints' });
   const position = lockedPosition ?? f.position;
   const { data, isLoading } = usePlayers({ position, club: f.club, sort: f.sort });
@@ -95,6 +95,7 @@ export function PlayerMarket({ action, lockedPosition, header }: { action?: (p: 
                 {availabilityText(p)}
               </Text>
             ) : null}
+            {extra ? <View style={{ marginTop: 3 }}>{extra(p)}</View> : null}
           </Pressable>
           <View style={{ alignItems: 'flex-end' }}>
             <Text style={styles.price}>{price(p.price)}</Text>

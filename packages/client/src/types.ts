@@ -132,7 +132,25 @@ export interface SquadEntry {
   isViceCaptain: boolean;
   purchasePrice: number;
   nextOpponent: string | null;
+  /** The club's next three matches, coloured by difficulty. */
+  nextFixtures?: UpcomingFixture[];
   player: Player;
+}
+export interface UpcomingFixture {
+  gameweek: number | null;
+  opponent: string;
+  home: boolean;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+}
+export type ChipCode = 'WILDCARD' | 'BENCH_BOOST' | 'TRIPLE_CAPTAIN';
+export interface ChipState {
+  chip: ChipCode;
+  label: string;
+  short: string;
+  help: string;
+  status: 'AVAILABLE' | 'ACTIVE' | 'PLAYED' | 'UNAVAILABLE';
+  gameweek: number | null;
+  left?: number;
 }
 export interface PointsLine {
   code: string;
@@ -158,6 +176,12 @@ export interface LivePick {
   breakdown: { fixtureId: string; provisional: PointsLine[]; confirmed: PointsLine[]; fixtureStatus: string }[];
 }
 export interface TeamGameweekView {
+  gameweek?: number;
+  chip?: ChipCode | null;
+  average?: number;
+  highest?: number;
+  managers?: number;
+  gameweekRank?: number | null;
   score: { provisional: number; confirmed: number; transferCost: number; transfersMade: number; net: number } | null;
   autoSubs: { outId: string; inId: string }[];
   multiplierTo: string | null;
@@ -179,6 +203,9 @@ export interface MyTeamResponse {
   nextGameweek: { id: string; number: number; name: string; deadlineAt: string } | null;
   live: TeamGameweekView | null;
   transfersInfo: TransfersInfo;
+  chips?: ChipState[];
+  /** Next three fixtures for every club, keyed by club id (for players in the transfer market). */
+  upcoming?: Record<string, UpcomingFixture[]>;
 }
 export interface TeamViewResponse {
   team: { name: string; totalPoints: number; user: { displayName: string; avatarColor: string; avatarUrl: string | null } };
@@ -208,7 +235,7 @@ export interface TransferHistoryItem {
   priceIn: number;
   priceOut: number;
 }
-export type LineupDraft = LineupPick & { player: Player; nextOpponent: string | null };
+export type LineupDraft = LineupPick & { player: Player; nextOpponent: string | null; nextFixtures?: UpcomingFixture[] };
 
 // ---------------------------------------------------------------------------------------
 // Players

@@ -18,7 +18,7 @@ export interface MarketFilters {
 }
 
 /** Browse / filter / search all players. `action` renders the per-row button (add, swap...). */
-export function PlayerMarket({ action, lockedPosition, initial, compact, rowClass }: { action?: (p: Player) => ReactNode; lockedPosition?: string; initial?: MarketFilters; compact?: boolean; rowClass?: (p: Player) => string | undefined }) {
+export function PlayerMarket({ action, lockedPosition, initial, compact, rowClass, extra }: { action?: (p: Player) => ReactNode; lockedPosition?: string; initial?: MarketFilters; compact?: boolean; rowClass?: (p: Player) => string | undefined; extra?: (p: Player) => ReactNode }) {
   const [f, setF] = useState<MarketFilters>({ sort: 'totalPoints', ...initial });
   const position = lockedPosition ?? f.position;
   const { data, isLoading } = usePlayers({ position, club: f.club, sort: f.sort, maxPrice: f.maxPrice });
@@ -29,7 +29,7 @@ export function PlayerMarket({ action, lockedPosition, initial, compact, rowClas
   }, [data, f.q]);
   return (
     <div className="flex h-full flex-col">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className={clsx("grid grid-cols-2 gap-2", !compact && "sm:grid-cols-4")}>
         <label className="relative col-span-2">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" />
           <input className="input pl-9" placeholder="Search player" value={f.q ?? ''} onChange={(e) => setF({ ...f, q: e.target.value })} />
@@ -88,6 +88,7 @@ export function PlayerMarket({ action, lockedPosition, initial, compact, rowClas
                   <span>Form {p.stats?.form ?? 0}</span>
                   <span className="hidden sm:inline">Sel. {p.stats?.selectedByPct ?? 0}%</span>
                 </div>
+                {extra?.(p)}
               </div>
               <div className="text-right">
                 <div className="text-sm font-bold tabular-nums">{price(p.price)}</div>

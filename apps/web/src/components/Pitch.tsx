@@ -14,12 +14,18 @@ export interface PitchSlot {
   highlighted?: boolean;
   tag?: ReactNode;
   empty?: boolean;
+  /** Caption colours, e.g. the fixture difficulty of the next match. */
+  captionColor?: { bg: string; fg: string };
+  /** FPL-style flag on the name strip: amber for a doubt, red for out. */
+  alert?: 'amber' | 'red' | null;
+  /** Small ring for a newly bought player. */
+  isNew?: boolean;
 }
 
 function SlotView({ s, onClick }: { s: PitchSlot; onClick?: () => void }) {
   return (
     <button type="button" onClick={onClick} className={clsx('group relative flex w-[72px] flex-col items-center sm:w-[92px]', s.muted && 'opacity-50')} aria-label={s.name ?? `Empty ${s.position} slot`}>
-      <div className={clsx('relative rounded-full p-0.5 transition', s.highlighted && 'ring-4 ring-gold')}>
+      <div className={clsx('relative rounded-full p-0.5 transition group-hover:-translate-y-0.5', s.highlighted && 'ring-4 ring-gold', s.isNew && 'ring-2 ring-win')}>
         {s.empty ? (
           <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed border-white/50 text-white/80 group-hover:border-gold group-hover:text-gold">
             <Plus className="h-5 w-5" />
@@ -31,8 +37,12 @@ function SlotView({ s, onClick }: { s: PitchSlot; onClick?: () => void }) {
         {s.tag && <span className="absolute -left-2 -top-1">{s.tag}</span>}
       </div>
       <div className="mt-1 w-full overflow-hidden rounded-md text-center shadow">
-        <div className="truncate bg-white px-1 py-0.5 text-[11px] font-bold text-ink">{s.empty ? s.position : s.name}</div>
-        {s.caption != null && <div className="bg-ink px-1 py-0.5 text-[11px] font-semibold text-white">{s.caption}</div>}
+        <div className={clsx('truncate px-1 py-0.5 text-[11px] font-bold', s.alert === 'red' ? 'bg-clay text-white' : s.alert === 'amber' ? 'bg-amber-400 text-ink' : 'bg-white text-ink')}>{s.empty ? s.position : s.name}</div>
+        {s.caption != null && (
+          <div className="truncate px-1 py-0.5 text-[11px] font-semibold" style={s.captionColor ? { background: s.captionColor.bg, color: s.captionColor.fg } : { background: '#0A1F3C', color: '#fff' }}>
+            {s.caption}
+          </div>
+        )}
       </div>
     </button>
   );
@@ -73,7 +83,7 @@ export function Pitch({ starters, bench, onSelect, benchLabel = 'Bench' }: { sta
             {bench.map((s, i) => (
               <div key={s.key} className="flex flex-col items-center">
                 <SlotView s={s} onClick={onSelect ? () => onSelect(s.key) : undefined} />
-                <span className="mt-1 text-[10px] font-bold text-white/50">{s.position === 'GK' ? 'GK' : i}</span>
+                <span className="mt-1 text-[10px] font-bold text-white/50">{s.position === 'GK' ? 'GK' : `${i}. ${s.position}`}</span>
               </div>
             ))}
           </div>

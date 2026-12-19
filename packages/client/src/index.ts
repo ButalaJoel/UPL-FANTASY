@@ -11,3 +11,4 @@ export * from './types';
 export * from './news';
 export * from './newsHub';
 export * from './fantasyHub';
+export * from './myTeam';

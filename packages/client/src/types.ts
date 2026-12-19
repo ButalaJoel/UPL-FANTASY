@@ -265,6 +265,8 @@ export interface LeadersResponse {
 // Leagues and cups
 export interface StandingsRow {
   rank: number;
+  /** Rank before this gameweek's points (null until anyone has scored). */
+  lastRank?: number | null;
   teamId: string;
   teamName: string;
   manager: { displayName: string; avatarColor: string; avatarUrl: string | null };
@@ -285,11 +287,17 @@ export interface League {
   visibility: 'PUBLIC' | 'PRIVATE';
   code: string;
   isSystem: boolean;
+  clubId?: string | null;
+  club?: { id: string; name?: string; shortName: string; primaryColor: string; secondaryColor: string } | null;
   startGameweek: number;
   myRank?: number | null;
+  myLastRank?: number | null;
+  category?: LeagueCategory;
+  isOwner?: boolean;
   _count: { members: number };
   owner?: { displayName: string } | null;
 }
+export type LeagueCategory = 'GENERAL' | 'PRIVATE' | 'PUBLIC' | 'H2H';
 export interface H2HData {
   teams: Record<string, { id: string; name: string; user: { displayName: string; avatarColor: string; avatarUrl: string | null } }>;
   matches: { id: string; gameweekNumber: number; teamAId: string | null; teamBId: string | null; scoreA: number; scoreB: number; finished: boolean; live: boolean }[];
@@ -297,6 +305,7 @@ export interface H2HData {
 }
 export interface LeagueResponse {
   league: League;
+  me?: { teamId: string | null; isMember: boolean; isOwner: boolean; canLeave: boolean };
   standings?: Standings;
   h2h?: H2HData;
 }

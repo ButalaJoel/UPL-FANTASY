@@ -31,8 +31,8 @@ export function MyTeamPage() {
   return (
     <div>
       <section className="relative mb-5 overflow-hidden rounded-3xl bg-gradient-to-br from-pitch-700 via-pitch to-pitch-600 p-5 text-white shadow-card sm:p-6">
-        <div className="pointer-events-none absolute -top-8 right-24 h-48 w-4 rotate-[28deg] rounded bg-gold" aria-hidden />
-        <div className="pointer-events-none absolute -top-8 right-12 h-48 w-4 rotate-[28deg] rounded bg-gold/50" aria-hidden />
+        <div className="pointer-events-none absolute -top-10 right-24 h-32 w-4 rotate-[28deg] rounded bg-gold" aria-hidden />
+        <div className="pointer-events-none absolute -top-10 right-12 h-32 w-4 rotate-[28deg] rounded bg-gold/50" aria-hidden />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="text-xs font-bold uppercase tracking-widest text-gold">My team</div>

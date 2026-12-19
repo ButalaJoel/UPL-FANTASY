@@ -17,7 +17,7 @@ import { PrizesPage, SetPiecesPage } from './pages/public/FantasyExtras';
 import { ExplorePage } from './pages/public/Explore';
 import { MorePage } from './pages/public/More';
 import { RulesPage } from './pages/public/Rules';
-import { CupPage, LeaguePage, LeaguesPage } from './pages/public/Leagues';
+import { CupPage, JoinByLinkPage, LeaguePage, LeaguesPage } from './pages/public/Leagues';
 import { MatchCentrePage } from './pages/public/MatchCentre';
 import { MyTeamPage, TeamViewPage } from './pages/public/MyTeam';
 import { ArticlePage, NewsPage } from './pages/public/News';
@@ -95,6 +95,7 @@ export function App() {
         <Route path="data" element={<DataStoryPage />} />
         <Route path="clubs/:id" element={<ClubPage />} />
         <Route path="leagues" element={<LeaguesPage />} />
+        <Route path="leagues/join/:code" element={<JoinByLinkPage />} />
         <Route path="leagues/:id" element={<LeaguePage />} />
         <Route path="cups/:id" element={<CupPage />} />
         <Route path="teams/:id" element={<TeamViewPage />} />

@@ -319,6 +319,7 @@ model Club {
   awayMatches Fixture[]   @relation("away")
   fans        User[]
   statuses    Status[]
+  fanLeagues  FantasyLeague[]
 
   @@map("clubs")
 }
@@ -824,14 +825,18 @@ model FantasyLeague {
   code           String           @unique
   ownerId        String?
   isSystem       Boolean          @default(false)
+  /// Set on the automatic "club fans" leagues (isSystem too): every team whose manager supports the club.
+  clubId         String?
   startGameweek  Int              @default(1)
   createdAt      DateTime         @default(now())
   season         Season           @relation(fields: [seasonId], references: [id])
+  club           Club?            @relation(fields: [clubId], references: [id], onDelete: Cascade)
   owner          User?            @relation(fields: [ownerId], references: [id], onDelete: SetNull)
   members        LeagueMember[]
   h2hMatches     HeadToHeadMatch[]
   cups           FantasyCup[]
 
+  @@unique([seasonId, clubId])
   @@map("fantasy_leagues")
 }
 

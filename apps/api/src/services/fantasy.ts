@@ -35,7 +35,7 @@ export async function createTeam(userId: string, name: string, playerIds: string
     });
     await tx.fantasySquadPlayer.createMany({ data: lineup.map((l) => ({ teamId: t.id, playerId: l.playerId, purchasePrice: priceOf.get(l.playerId)!, slot: l.slot, isCaptain: l.isCaptain, isViceCaptain: l.isViceCaptain })) });
     // Everyone joins the overall league automatically.
-    const overall = await tx.fantasyLeague.findFirst({ where: { seasonId: season.id, isSystem: true } });
+    const overall = await tx.fantasyLeague.findFirst({ where: { seasonId: season.id, isSystem: true, clubId: null } });
     if (overall) await tx.leagueMember.create({ data: { leagueId: overall.id, teamId: t.id } });
     await audit(userId, 'fantasy.team.create', 'fantasy_team', t.id, { name, cost }, tx);
     return t;

@@ -12,3 +12,4 @@ export * from './news';
 export * from './newsHub';
 export * from './fantasyHub';
 export * from './myTeam';
+export * from './leagues';

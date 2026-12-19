@@ -60,6 +60,10 @@ export const authApi = {
   forgot: (email: string) => api<{ message: string; devResetUrl?: string }>('/auth/forgot-password', { body: { email } }),
   updateProfile: (b: Partial<Pick<Me, 'displayName' | 'avatarColor' | 'favouriteClubId' | 'notifyGoals' | 'notifyDeadlines'>>) => api<{ user: Me }>('/auth/me', { method: 'PATCH', body: b }),
   changePassword: (currentPassword: string, newPassword: string) => api('/auth/change-password', { body: { currentPassword, newPassword } }),
+  /** Everything we hold about you (Privacy settings, "Download my data"). */
+  exportData: () => api<Record<string, unknown>>('/auth/me/export'),
+  /** Permanently delete your account. Needs your password. */
+  deleteAccount: (password: string) => api<{ ok: true }>('/auth/me', { method: 'DELETE', body: { password } }),
 };
 
 export const DEMO_ACCOUNTS = [

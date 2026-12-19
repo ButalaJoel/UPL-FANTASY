@@ -13,3 +13,4 @@ export * from './newsHub';
 export * from './fantasyHub';
 export * from './myTeam';
 export * from './leagues';
+export * from './legal';

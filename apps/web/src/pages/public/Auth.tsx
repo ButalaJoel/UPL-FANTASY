@@ -116,6 +116,11 @@ export function RegisterPage() {
           <input className="input" type="password" autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required minLength={8} />
         </Field>
         <ErrorBox error={error} />
+        <p className="text-xs text-ink/60">
+          By creating an account you agree to our{' '}
+          <Link to="/privacy" className="font-semibold text-pitch">Privacy Policy</Link> and{' '}
+          <Link to="/cookies" className="font-semibold text-pitch">Cookie Policy</Link>. Under 18? Ask a parent or guardian first.
+        </p>
         <button className="btn-primary w-full" disabled={busy}>
           {busy ? 'Creating…' : 'Create account'}
         </button>

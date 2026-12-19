@@ -112,6 +112,9 @@ export default function RootLayout() {
           <Stack.Screen name="history" options={{ title: 'Season history' }} />
           <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
           <Stack.Screen name="data" options={{ title: 'Our data' }} />
+          <Stack.Screen name="privacy" options={{ title: 'Privacy Policy' }} />
+          <Stack.Screen name="cookies" options={{ title: 'Cookie Policy' }} />
+          <Stack.Screen name="privacy-settings" options={{ title: 'Privacy settings' }} />
           <Stack.Screen name="rules" options={{ title: 'How to play' }} />
           <Stack.Screen name="set-pieces" options={{ title: 'Set-piece takers' }} />
           <Stack.Screen name="prizes" options={{ title: 'UPL Fantasy prizes' }} />

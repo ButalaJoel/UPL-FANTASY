@@ -1,3 +1,4 @@
+import { CookiePolicyPage, PrivacyPolicyPage, PrivacySettingsPage } from './pages/public/Privacy';
 import { BRAND } from '@kiwanja/client';
 import type { ReactNode } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -93,6 +94,9 @@ export function App() {
         <Route path="stats" element={<StatsPage />} />
         <Route path="table" element={<TablePage />} />
         <Route path="data" element={<DataStoryPage />} />
+        <Route path="privacy" element={<PrivacyPolicyPage />} />
+        <Route path="cookies" element={<CookiePolicyPage />} />
+        <Route path="privacy-settings" element={<PrivacySettingsPage />} />
         <Route path="clubs/:id" element={<ClubPage />} />
         <Route path="leagues" element={<LeaguesPage />} />
         <Route path="leagues/join/:code" element={<JoinByLinkPage />} />

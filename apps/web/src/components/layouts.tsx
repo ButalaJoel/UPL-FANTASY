@@ -188,7 +188,12 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <footer className="mx-auto hidden max-w-6xl px-4 pb-8 text-xs text-ink/40 md:block">
-        <Link to="/data" className="mr-2 font-semibold text-pitch">How our data is collected</Link>
+        <nav className="mb-2 flex flex-wrap gap-x-4 gap-y-1 font-semibold">
+          <Link to="/data" className="text-pitch">How our data is collected</Link>
+          <Link to="/privacy" className="text-pitch">Privacy Policy</Link>
+          <Link to="/cookies" className="text-pitch">Cookie Policy</Link>
+          <Link to="/privacy-settings" className="text-pitch">Manage cookies &amp; privacy</Link>
+        </nav>
         {BRAND.name}: {BRAND.disclaimer}
       </footer>
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-white/95 backdrop-blur md:hidden" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>

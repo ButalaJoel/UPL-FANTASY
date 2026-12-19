@@ -1,6 +1,6 @@
 import { BRAND } from '@kiwanja/client';
 import { useQuery } from '@tanstack/react-query';
-import { Bell, ChevronRight, Database, History, LogIn, LogOut, Settings, Shield, UserPlus } from 'lucide-react';
+import { Bell, ChevronRight, Cookie, Database, FileText, History, LockKeyhole, LogIn, LogOut, Settings, Shield, UserPlus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Avatar, Logo } from '../../components/brand';
@@ -55,6 +55,11 @@ export function MorePage() {
         {user?.canAccessOps && <Item to="/ops" icon={<Shield className="h-5 w-5" />} label="Data Ops" hint="Match data collection for analysts" />}
         <Item to="/data" icon={<Database className="h-5 w-5" />} label="How our data is collected" hint="From the stadium to your phone" />
         {user && <Item onClick={signOut} icon={<LogOut className="h-5 w-5" />} label="Sign out" />}
+      </section>
+      <section className="card divide-y divide-ink/5 overflow-hidden">
+        <Item to="/privacy-settings" icon={<LockKeyhole className="h-5 w-5" />} label="Privacy settings" hint="Cookies, download or delete your data" />
+        <Item to="/privacy" icon={<FileText className="h-5 w-5" />} label="Privacy Policy" />
+        <Item to="/cookies" icon={<Cookie className="h-5 w-5" />} label="Cookie Policy" />
       </section>
       <p className="px-2 text-center text-xs text-ink/40">{BRAND.name}: {BRAND.disclaimer}</p>
     </div>

@@ -160,11 +160,13 @@ async function recomputeGameweekInner(gameweekId: string) {
   const gw = await prisma.gameweek.findUniqueOrThrow({ where: { id: gameweekId } });
   if (gw.status === 'UPCOMING') return; // nobody's line-up is frozen yet
 
-  const [picks, transfers, { clubFixtures, prov, conf }] = await Promise.all([
+  const [picks, transfers, chipRows, { clubFixtures, prov, conf }] = await Promise.all([
     prisma.fantasyGameweekPick.findMany({ where: { gameweekId }, include: { player: { select: { clubId: true } } } }),
     prisma.fantasyTransfer.groupBy({ by: ['teamId'], where: { gameweekId }, _sum: { cost: true }, _count: true }),
+    prisma.fantasyChip.findMany({ where: { gameweekNumber: gw.number, team: { seasonId: gw.seasonId } } }),
     playerGameweekResults(gameweekId),
   ]);
+  const chips = new Map(chipRows.map((c) => [c.teamId, c.chip]));
   const hits = new Map(transfers.map((t) => [t.teamId, { cost: t._sum.cost ?? 0, count: t._count }]));
   const byTeam = new Map<string, typeof picks>();
   for (const p of picks) byTeam.set(p.teamId, [...(byTeam.get(p.teamId) ?? []), p]);
@@ -180,8 +182,9 @@ async function recomputeGameweekInner(gameweekId: string) {
           return [p.playerId, { playerId: p.playerId, points: r?.points ?? 0, minutes: r?.minutes ?? 0, hasFixture: fx.length > 0, allFinished: fx.length > 0 && fx.every((f) => f.finished) }];
         }),
       );
-    const provScore = computeTeamGameweek(lineup, results(prov), gameRules);
-    const confScore = computeTeamGameweek(lineup, results(conf), gameRules);
+    const chip = chips.get(teamId) ?? null;
+    const provScore = computeTeamGameweek(lineup, results(prov), gameRules, { chip });
+    const confScore = computeTeamGameweek(lineup, results(conf), gameRules, { chip });
     const hit = hits.get(teamId) ?? { cost: 0, count: 0 };
     const data = {
       provisionalPoints: provScore.points,

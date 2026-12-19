@@ -17,12 +17,17 @@ export interface PitchSlot {
   highlighted?: boolean;
   tag?: { label: string; color: string };
   empty?: boolean;
+  /** Caption colours, e.g. the fixture difficulty of the next match. */
+  captionColor?: { bg: string; fg: string };
+  /** FPL-style flag on the name strip: amber for a doubt, red for out. */
+  alert?: 'amber' | 'red' | null;
+  isNew?: boolean;
 }
 
 function SlotView({ s, onPress }: { s: PitchSlot; onPress?: () => void }) {
   return (
     <Pressable onPress={onPress} disabled={!onPress} style={[styles.slot, s.muted && { opacity: 0.45 }]} accessibilityRole="button" accessibilityLabel={s.name ?? `Empty ${s.position} place`}>
-      <View style={[styles.shirtWrap, s.highlighted && styles.highlight]}>
+      <View style={[styles.shirtWrap, s.highlighted && styles.highlight, s.isNew && styles.isNew]}>
         {s.empty ? (
           <View style={styles.emptyShirt}>
             <Ionicons name="add" size={22} color="rgba(255,255,255,.85)" />
@@ -42,11 +47,11 @@ function SlotView({ s, onPress }: { s: PitchSlot; onPress?: () => void }) {
         ) : null}
       </View>
       <View style={styles.label}>
-        <Text style={styles.name} numberOfLines={1}>
+        <Text style={[styles.name, s.alert === 'red' && { backgroundColor: colors.clay, color: colors.white }, s.alert === 'amber' && { backgroundColor: '#FBBF24' }]} numberOfLines={1}>
           {s.empty ? s.position : s.name}
         </Text>
         {s.caption != null ? (
-          <Text style={[styles.caption, s.captionTone === 'pending' && { color: colors.gold }]} numberOfLines={1}>
+          <Text style={[styles.caption, s.captionTone === 'pending' && { color: colors.gold }, s.captionColor && { backgroundColor: s.captionColor.bg, color: s.captionColor.fg }]} numberOfLines={1}>
             {s.caption}
           </Text>
         ) : null}
@@ -86,7 +91,7 @@ export function Pitch({ starters, bench, onSelect, benchLabel = 'Bench' }: { sta
             {bench.map((s, i) => (
               <View key={s.key} style={{ alignItems: 'center' }}>
                 <SlotView s={s} onPress={onSelect ? () => onSelect(s.key) : undefined} />
-                <Text style={styles.benchIndex}>{s.position === 'GK' ? 'GK' : i}</Text>
+                <Text style={styles.benchIndex}>{s.position === 'GK' ? 'GK' : `${i}. ${s.position}`}</Text>
               </View>
             ))}
           </View>
@@ -102,7 +107,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
   slot: { width: 70, alignItems: 'center' },
   shirtWrap: { borderRadius: 30, padding: 2 },
-  highlight: { backgroundColor: 'rgba(242,183,5,.55)' },
+  highlight: { backgroundColor: 'rgba(234,128,35,.6)' },
+  isNew: { backgroundColor: 'rgba(18,161,80,.55)' },
   emptyShirt: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,.6)', alignItems: 'center', justifyContent: 'center' },
   badge: { position: 'absolute', right: -4, top: -4, width: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   badgeText: { fontSize: 10, fontWeight: '900', color: colors.ink },

@@ -9,7 +9,7 @@ import type { LineupDraft, Player, SquadEntry } from './types';
 // Pick team (starting XI, bench order, armbands)
 
 export const draftFromSquad = (squad: SquadEntry[]): LineupDraft[] =>
-  squad.map((s) => ({ playerId: s.playerId, position: s.player.position, slot: s.slot, isCaptain: s.isCaptain, isViceCaptain: s.isViceCaptain, player: s.player, nextOpponent: s.nextOpponent }));
+  squad.map((s) => ({ playerId: s.playerId, position: s.player.position, slot: s.slot, isCaptain: s.isCaptain, isViceCaptain: s.isViceCaptain, player: s.player, nextOpponent: s.nextOpponent, nextFixtures: s.nextFixtures }));
 
 const fingerprint = (d: LineupDraft[]) => JSON.stringify([...d].sort((a, b) => a.slot - b.slot).map((x) => [x.playerId, x.slot, x.isCaptain, x.isViceCaptain]));
 export const lineupChanged = (a: LineupDraft[], b: LineupDraft[]) => fingerprint(a) !== fingerprint(b);

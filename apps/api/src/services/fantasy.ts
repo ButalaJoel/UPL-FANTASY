@@ -1,8 +1,9 @@
-import { defaultLineup, transferCost, validateLineup, validateSquad, type Position, type SquadPlayer } from '@kiwanja/core';
+import { CHIP_INFO, CHIPS, defaultLineup, fixtureDifficulty, transferCost, type Chip, type GameRules, validateLineup, validateSquad, type Position, type SquadPlayer } from '@kiwanja/core';
 import { prisma } from '../db.js';
 import { audit } from '../lib/audit.js';
 import { badRequest, conflict, notFound } from '../lib/http.js';
 import { currentSeason, getGameRules } from '../lib/settings.js';
+import { leagueTable } from '../routes/public.js';
 import { nextGameweek } from './gameweeks.js';
 
 export async function myTeam(userId: string) {
@@ -99,6 +100,10 @@ export async function transfers(userId: string, list: { outId: string; inId: str
   const wildcardsLeft = rules.transfers.wildcardsPerSeason - team.wildcardsUsed;
   const wildcardActive = team.wildcardGameweek === gw.number;
   if (useWildcard && !wildcardActive && wildcardsLeft <= 0) issues.push({ code: 'WILDCARD', message: 'No wildcards left this season' });
+  if (useWildcard && !wildcardActive) {
+    const other = await prisma.fantasyChip.findFirst({ where: { teamId: team.id, gameweekNumber: gw.number } });
+    if (other) issues.push({ code: 'CHIP', message: `${CHIP_INFO[other.chip].label} is already active this gameweek: only one chip per gameweek` });
+  }
   const unlimited = !hasPlayed && rules.transfers.unlimitedBeforeFirstDeadline;
   const { cost, freeUsed } = transferCost({ count: list.length, freeTransfers: team.freeTransfers, hitCost: rules.transfers.hitCost, wildcard: useWildcard || wildcardActive, unlimited });
   const preview = { gameweek: gw.number, count: list.length, cost, freeUsed, freeTransfers: team.freeTransfers, bankAfter: bank, unlimited, wildcard: useWildcard || wildcardActive, issues };
@@ -134,4 +139,93 @@ export async function transfers(userId: string, list: { outId: string; inId: str
     await audit(userId, 'fantasy.transfer', 'fantasy_team', team.id, { list, cost, gameweek: gw.number }, tx);
   });
   return { ...preview, applied: true };
+}
+
+// ---------------------------------------------------------------------------------------
+// Chips
+
+export interface ChipState {
+  chip: Chip | 'WILDCARD';
+  label: string;
+  short: string;
+  help: string;
+  /** AVAILABLE: can be played for the next deadline. ACTIVE: queued for it. PLAYED: used in an earlier gameweek. */
+  status: 'AVAILABLE' | 'ACTIVE' | 'PLAYED' | 'UNAVAILABLE';
+  gameweek: number | null;
+  left?: number;
+}
+
+/** The chips bar on Pick Team and Transfers: what each chip is doing for this team. */
+export async function chipStates(team: { id: string; wildcardsUsed: number; wildcardGameweek: number | null }, nextNumber: number | null, rules: GameRules): Promise<ChipState[]> {
+  const played = await prisma.fantasyChip.findMany({ where: { teamId: team.id } });
+  const busy = nextNumber != null && (team.wildcardGameweek === nextNumber || played.some((c) => c.gameweekNumber === nextNumber));
+  const wcLeft = rules.transfers.wildcardsPerSeason - team.wildcardsUsed;
+  const out: ChipState[] = [];
+  if (rules.transfers.wildcardsPerSeason > 0) {
+    const active = nextNumber != null && team.wildcardGameweek === nextNumber;
+    out.push({ chip: 'WILDCARD', ...CHIP_INFO.WILDCARD, status: active ? 'ACTIVE' : wcLeft > 0 && !busy && nextNumber != null ? 'AVAILABLE' : wcLeft > 0 ? 'UNAVAILABLE' : 'PLAYED', gameweek: active ? nextNumber : team.wildcardGameweek, left: wcLeft });
+  }
+  const enabled: Record<Chip, boolean> = { BENCH_BOOST: rules.chips.benchBoost, TRIPLE_CAPTAIN: rules.chips.tripleCaptain };
+  for (const chip of CHIPS) {
+    if (!enabled[chip]) continue;
+    const row = played.find((c) => c.chip === chip);
+    const status: ChipState['status'] = row ? (row.gameweekNumber === nextNumber ? 'ACTIVE' : 'PLAYED') : busy || nextNumber == null ? 'UNAVAILABLE' : 'AVAILABLE';
+    out.push({ chip, ...CHIP_INFO[chip], status, gameweek: row?.gameweekNumber ?? null });
+  }
+  return out;
+}
+
+/** Play or cancel a chip for the next deadline. Cancelling is allowed until the deadline. */
+export async function setChip(userId: string, chip: Chip, active: boolean) {
+  const team = await myTeam(userId);
+  if (!team) throw notFound('Team');
+  const season = await currentSeason();
+  const gw = await nextGameweek(season.id);
+  if (!gw) throw conflict('There is no upcoming gameweek to play a chip in');
+  const rules = await getGameRules();
+  if (!(chip === 'BENCH_BOOST' ? rules.chips.benchBoost : rules.chips.tripleCaptain)) throw badRequest(`${CHIP_INFO[chip].label} is switched off this season`);
+  const existing = await prisma.fantasyChip.findUnique({ where: { teamId_chip: { teamId: team.id, chip } } });
+  if (active) {
+    if (existing) throw conflict(existing.gameweekNumber === gw.number ? `${CHIP_INFO[chip].label} is already active` : `You played ${CHIP_INFO[chip].label} in gameweek ${existing.gameweekNumber}`);
+    const other = await prisma.fantasyChip.findFirst({ where: { teamId: team.id, gameweekNumber: gw.number } });
+    if (other || team.wildcardGameweek === gw.number) throw conflict(`Only one chip per gameweek: ${other ? CHIP_INFO[other.chip].label : 'Wildcard'} is already active`);
+    await prisma.fantasyChip.create({ data: { teamId: team.id, chip, gameweekNumber: gw.number } });
+  } else {
+    if (!existing || existing.gameweekNumber !== gw.number) throw conflict(`${CHIP_INFO[chip].label} is not active for ${gw.name}`);
+    await prisma.fantasyChip.delete({ where: { id: existing.id } });
+  }
+  await audit(userId, active ? 'fantasy.chip.play' : 'fantasy.chip.cancel', 'fantasy_team', team.id, { chip, gameweek: gw.number });
+  return chipStates(team, gw.number, rules);
+}
+
+// ---------------------------------------------------------------------------------------
+// Upcoming fixtures with difficulty, for the shirts on Pick Team and Transfers
+
+export interface UpcomingFixture {
+  gameweek: number | null;
+  opponent: string;
+  home: boolean;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+}
+
+export async function upcomingByClub(seasonId: string, perClub = 3): Promise<Map<string, UpcomingFixture[]>> {
+  const [table, fixtures] = await Promise.all([
+    leagueTable(seasonId),
+    prisma.fixture.findMany({
+      where: { seasonId, status: 'SCHEDULED', kickoffAt: { gte: new Date(Date.now() - 6 * 3600_000) } },
+      orderBy: { kickoffAt: 'asc' },
+      select: { homeClubId: true, awayClubId: true, homeClub: { select: { shortName: true } }, awayClub: { select: { shortName: true } }, gameweek: { select: { number: true } } },
+    }),
+  ]);
+  const rank = new Map(table.map((r, i) => [r.clubId, i + 1]));
+  const out = new Map<string, UpcomingFixture[]>();
+  const add = (clubId: string, f: UpcomingFixture) => {
+    const list = out.get(clubId) ?? [];
+    if (list.length < perClub) out.set(clubId, [...list, f]);
+  };
+  for (const f of fixtures) {
+    add(f.homeClubId, { gameweek: f.gameweek?.number ?? null, opponent: f.awayClub.shortName, home: true, difficulty: fixtureDifficulty(rank.get(f.awayClubId) ?? 9, table.length || 18, true) });
+    add(f.awayClubId, { gameweek: f.gameweek?.number ?? null, opponent: f.homeClub.shortName, home: false, difficulty: fixtureDifficulty(rank.get(f.homeClubId) ?? 9, table.length || 18, false) });
+  }
+  return out;
 }

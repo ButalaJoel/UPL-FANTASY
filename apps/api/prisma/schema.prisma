@@ -712,6 +712,7 @@ model FantasyTeam {
   transfers FantasyTransfer[]
   scores    FantasyGameweekScore[]
   leagues   LeagueMember[]
+  chips     FantasyChip[]
 
   @@unique([userId, seasonId])
   @@index([totalPoints])
@@ -752,6 +753,25 @@ model FantasyGameweekPick {
   @@unique([teamId, gameweekId, playerId])
   @@index([gameweekId])
   @@map("fantasy_gameweek_picks")
+}
+
+enum ChipType {
+  BENCH_BOOST
+  TRIPLE_CAPTAIN
+}
+
+/// A chip played (or queued for the next deadline). Each chip can be played once per season.
+model FantasyChip {
+  id             String      @id @default(cuid())
+  teamId         String
+  chip           ChipType
+  gameweekNumber Int
+  createdAt      DateTime    @default(now())
+  team           FantasyTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, chip])
+  @@index([gameweekNumber])
+  @@map("fantasy_chips")
 }
 
 model FantasyTransfer {

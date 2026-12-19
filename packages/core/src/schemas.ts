@@ -121,6 +121,11 @@ export const transferSubmitSchema = z.object({
   useWildcard: z.boolean().default(false),
 });
 
+export const chipSubmitSchema = z.object({
+  chip: z.enum(['BENCH_BOOST', 'TRIPLE_CAPTAIN']),
+  active: z.boolean(),
+});
+
 export const leagueCreateSchema = z.object({
   name: z.string().min(3).max(40),
   type: z.enum(['CLASSIC', 'H2H']),

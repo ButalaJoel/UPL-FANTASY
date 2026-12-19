@@ -25,6 +25,13 @@ export const gameRulesSchema = z.object({
     wildcardsPerSeason: z.number().int().min(0),
     unlimitedBeforeFirstDeadline: z.boolean(),
   }),
+  /** One-off boosts a manager can play once per season (one chip per gameweek). */
+  chips: z
+    .object({
+      benchBoost: z.boolean(),
+      tripleCaptain: z.boolean(),
+    })
+    .default({ benchBoost: true, tripleCaptain: true }),
   pricing: z.object({
     enabled: z.boolean(),
     /** Net transfers in, as a share of all teams, that triggers a 0.1 change. */
@@ -48,6 +55,7 @@ export const DEFAULT_GAME_RULES: GameRules = {
   captain: { multiplier: 2, viceTakesOver: true },
   autoSubs: true,
   transfers: { freePerGameweek: 1, maxBanked: 5, hitCost: 4, wildcardsPerSeason: 2, unlimitedBeforeFirstDeadline: true },
+  chips: { benchBoost: true, tripleCaptain: true },
   pricing: { enabled: true, thresholdPct: 2, step: 1, maxChangePerGameweek: 3 },
   verification: { provisionalPoints: true },
   matchLength: 90,
@@ -60,4 +68,13 @@ export function formatPrice(tenths: number, rules: Pick<GameRules, 'currency'> =
 export const parseFormation = (f: string): Record<Position, number> => {
   const [d, m, fw] = f.split('-').map(Number);
   return { GK: 1, DEF: d, MID: m, FWD: fw };
+};
+
+/** Chips stored per team (the wildcard keeps its own counter on the team). */
+export const CHIPS = ['BENCH_BOOST', 'TRIPLE_CAPTAIN'] as const;
+export type Chip = (typeof CHIPS)[number];
+export const CHIP_INFO: Record<Chip | 'WILDCARD', { label: string; short: string; help: string }> = {
+  WILDCARD: { label: 'Wildcard', short: 'WC', help: 'Unlimited free transfers for one gameweek. Played from the Transfers page.' },
+  BENCH_BOOST: { label: 'Bench Boost', short: 'BB', help: 'Points from all four substitutes count this gameweek, as well as your starting XI.' },
+  TRIPLE_CAPTAIN: { label: 'Triple Captain', short: 'TC', help: 'Your captain scores three times their points instead of double this gameweek.' },
 };

@@ -1,5 +1,5 @@
 import type { Position } from './football.js';
-import type { GameRules } from './rules.js';
+import type { Chip, GameRules } from './rules.js';
 import type { LineupPick } from './squad.js';
 
 /** One player's result for a gameweek (summed across all of their fixtures that week). */
@@ -35,6 +35,7 @@ export interface TeamGameweekScore {
   captainId: string | null;
   /** Who actually received the captain multiplier. */
   multiplierTo: string | null;
+  chip?: Chip | null;
 }
 
 /** A player "did not play" only once all their fixtures are over (or they have none) with 0 minutes. */
@@ -52,8 +53,10 @@ function formationValid(starters: { position: Position }[], min: GameRules['minF
  * Applies automatic substitutions (bench order, formation rules, goalkeeper-for-goalkeeper)
  * and the captain / vice-captain rules.
  */
-export function computeTeamGameweek(picks: LineupPick[], results: Map<string, PlayerGameweekResult>, rules: GameRules): TeamGameweekScore {
-  const n = rules.squad.startersCount;
+export function computeTeamGameweek(picks: LineupPick[], results: Map<string, PlayerGameweekResult>, rules: GameRules, opts: { chip?: Chip | null } = {}): TeamGameweekScore {
+  // Bench Boost: every squad player counts, so there is nobody to substitute.
+  const n = opts.chip === 'BENCH_BOOST' ? Math.max(rules.squad.startersCount, ...picks.map((p) => p.slot)) : rules.squad.startersCount;
+  const captainMultiplier = opts.chip === 'TRIPLE_CAPTAIN' ? Math.max(3, rules.captain.multiplier) : rules.captain.multiplier;
   const sorted = [...picks].sort((a, b) => a.slot - b.slot);
   let starters = sorted.filter((p) => p.slot <= n);
   const bench = sorted.filter((p) => p.slot > n);
@@ -87,7 +90,7 @@ export function computeTeamGameweek(picks: LineupPick[], results: Map<string, Pl
   const lines: TeamPickLine[] = sorted.map((p) => {
     const base = results.get(p.playerId)?.points ?? 0;
     const isCounted = counted.has(p.playerId);
-    const multiplier = !isCounted ? 0 : p.playerId === multiplierTo ? rules.captain.multiplier : 1;
+    const multiplier = !isCounted ? 0 : p.playerId === multiplierTo ? captainMultiplier : 1;
     return {
       playerId: p.playerId,
       position: p.position,
@@ -109,6 +112,7 @@ export function computeTeamGameweek(picks: LineupPick[], results: Map<string, Pl
     autoSubs,
     captainId: captain?.playerId ?? null,
     multiplierTo,
+    chip: opts.chip ?? null,
   };
 }
 

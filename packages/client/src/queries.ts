@@ -4,6 +4,7 @@ import { useAuth } from './auth';
 import { api } from './api';
 import { setCurrency } from './format';
 import type {
+  ChipState,
   Me,
   CoverageResponse,
   PotwPoll,
@@ -98,6 +99,7 @@ export function useFantasyMutations() {
       onSuccess: refresh,
     }),
     makeTransfers: useMutation({ mutationFn: (b: TransferRequest) => api('/fantasy/transfers', { body: b }), onSuccess: refresh }),
+    setChip: useMutation({ mutationFn: (b: { chip: 'BENCH_BOOST' | 'TRIPLE_CAPTAIN'; active: boolean }) => api<ChipState[]>('/fantasy/chips', { body: b }), onSuccess: refresh }),
   };
 }
 

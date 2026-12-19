@@ -95,6 +95,63 @@ authRouter.post(
   }),
 );
 
+/**
+ * "Download my data": everything we hold about the signed-in user, as one JSON file.
+ * Backs the right of access in Uganda's Data Protection and Privacy Act (see the Privacy Policy in packages/client/src/legal.ts).
+ */
+authRouter.get(
+  '/me/export',
+  requireAuth,
+  ah(async (req, res) => {
+    const id = req.user!.id;
+    const user = await prisma.user.findUniqueOrThrow({
+      where: { id },
+      include: {
+        favouriteClub: { select: { name: true } },
+        fantasyTeams: {
+          include: {
+            season: { select: { name: true } },
+            squad: { include: { player: { select: { firstName: true, lastName: true } } } },
+            picks: true,
+            transfers: true,
+            chips: true,
+            scores: true,
+            leagues: { include: { league: { select: { name: true, code: true } } } },
+          },
+        },
+        leaguesOwned: { select: { name: true, code: true, type: true, createdAt: true } },
+        fanVotes: { include: { player: { select: { firstName: true, lastName: true } }, gameweek: { select: { number: true } } } },
+        notifications: true,
+        auditLogs: { select: { action: true, createdAt: true } },
+      },
+    });
+    const { passwordHash: _hash, ...account } = user;
+    res.setHeader('Content-Disposition', `attachment; filename="upl-fantasy-my-data-${new Date().toISOString().slice(0, 10)}.json"`);
+    res.json({ exportedAt: new Date().toISOString(), note: 'Your password is not included: we only store a one-way hash of it.', account });
+  }),
+);
+
+/**
+ * "Delete my account": removes the user and, through cascades, their fantasy teams, picks, transfers,
+ * chips, scores, league memberships, votes, notifications and reset codes. Leagues they own stay for
+ * the other members (owner set to null) and security log rows lose the link to them.
+ * Staff accounts hold match-data history, so an admin removes those instead.
+ */
+authRouter.delete(
+  '/me',
+  requireAuth,
+  limiter,
+  ah(async (req, res) => {
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    const user = await prisma.user.findUniqueOrThrow({ where: { id: req.user!.id } });
+    if (!password || !(await bcrypt.compare(password, user.passwordHash))) throw badRequest('Password is incorrect');
+    if (user.role !== 'FANTASY_USER') throw conflict('Staff accounts are linked to match data. Ask an admin to remove this account.', 'STAFF_ACCOUNT');
+    await prisma.user.delete({ where: { id: user.id } });
+    await audit(null, 'user.delete.self', 'user');
+    res.json({ ok: true });
+  }),
+);
+
 authRouter.post(
   '/change-password',
   requireAuth,

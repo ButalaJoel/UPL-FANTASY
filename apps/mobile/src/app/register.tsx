@@ -1,7 +1,7 @@
 import { authApi, colors, useAuth } from '@kiwanja/client';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, TextInput } from 'react-native';
+import { KeyboardAvoidingView, Platform, Text, TextInput } from 'react-native';
 import { Button, ErrorView, Screen, T, type, inputStyle } from '@/components/ui';
 
 export default function Register() {
@@ -32,6 +32,11 @@ export default function Register() {
         <TextInput style={inputStyle} placeholder="Email" placeholderTextColor={colors.muted} autoCapitalize="none" keyboardType="email-address" autoComplete="email" value={email} onChangeText={setEmail} />
         <TextInput style={inputStyle} placeholder="Password (8+ characters)" placeholderTextColor={colors.muted} secureTextEntry autoComplete="new-password" value={password} onChangeText={setPassword} />
         <ErrorView error={error} />
+        <Text style={type.small}>
+          By creating an account you agree to our{' '}
+          <Text style={{ color: colors.pitch, fontWeight: '700' }} onPress={() => router.push('/privacy')}>Privacy Policy</Text> and{' '}
+          <Text style={{ color: colors.pitch, fontWeight: '700' }} onPress={() => router.push('/cookies')}>Cookie Policy</Text>. Under 18? Ask a parent or guardian first.
+        </Text>
         <Button title="Create account" loading={busy} disabled={!valid} onPress={submit} />
         <Button variant="ghost" title="I already have an account" onPress={() => router.replace('/login')} />
       </Screen>

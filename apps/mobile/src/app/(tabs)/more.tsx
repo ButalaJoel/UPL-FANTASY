@@ -61,6 +61,11 @@ export default function More() {
         <Item icon="analytics-outline" label="How our data is collected" detail="From the stadium to your phone" onPress={() => router.push('/data')} />
         <Item icon="server-outline" label="Server" detail={currentServer()} onPress={() => router.push('/settings')} />
       </Card>
+      <Card style={{ padding: 0, overflow: 'hidden' }}>
+        <Item icon="lock-closed-outline" label="Privacy settings" detail="Cookies, download or delete your data" onPress={() => router.push('/privacy-settings')} />
+        <Item icon="document-text-outline" label="Privacy Policy" onPress={() => router.push('/privacy')} />
+        <Item icon="finger-print-outline" label="Cookie Policy" onPress={() => router.push('/cookies')} />
+      </Card>
       {user && <Button variant="ghost" icon="log-out-outline" title="Sign out" onPress={() => signOut()} />}
       <Text style={[type.small, { textAlign: 'center' }]}>{BRAND.disclaimer}</Text>
     </Screen>

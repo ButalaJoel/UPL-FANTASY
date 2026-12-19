@@ -103,7 +103,7 @@ fantasyAdminRouter.delete(
   '/leagues/:id',
   ah(async (req, res) => {
     const l = await prisma.fantasyLeague.findUniqueOrThrow({ where: { id: req.params.id } });
-    if (l.isSystem) throw conflict('The overall league cannot be deleted');
+    if (l.isSystem) throw conflict('Automatic leagues (overall and club fans) cannot be deleted');
     await prisma.fantasyLeague.delete({ where: { id: l.id } });
     await audit(req.user!.id, 'league.delete', 'fantasy_league', l.id, { name: l.name });
     res.json({ ok: true });

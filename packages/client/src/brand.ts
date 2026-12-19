@@ -17,6 +17,8 @@ export const BRAND = {
    * It holds the StarTimes UPL badge JOE supplied (Dec 2026). Using it in public needs the league's permission.
    */
   logoWeb: '/brand/league-logo.png',
+  /** The public website, used in league invite links shared from the phone app. */
+  webUrl: 'https://upl-fantasy.onrender.com',
   analysts: 'UPL Fantasy analysts',
   disclaimer:
     'An independent, non-commercial school project. Not affiliated with or endorsed by the Uganda Premier League or FUFA. Results come from public sources; players named like "NEC Keeper 1" are placeholders, not real people.',

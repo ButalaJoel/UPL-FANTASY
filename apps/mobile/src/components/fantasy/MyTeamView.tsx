@@ -134,7 +134,7 @@ function MyPoints({ data }: { data: MyTeamResponse }) {
 
 const styles = StyleSheet.create({
   hero: { backgroundColor: colors.pitch, borderRadius: 24, padding: 18, overflow: 'hidden' },
-  heroDecor: { position: 'absolute', right: 30, top: -30, width: 16, height: 160, borderRadius: 4, backgroundColor: colors.gold, transform: [{ rotate: '28deg' }] },
+  heroDecor: { position: 'absolute', right: 40, top: -50, width: 14, height: 120, borderRadius: 4, backgroundColor: colors.gold, transform: [{ rotate: '28deg' }] },
   eyebrow: { color: colors.gold, fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 1 },
   heroTitle: { color: colors.white, fontSize: 24, fontWeight: '800' },
   heroSub: { color: 'rgba(255,255,255,.7)', fontSize: 13 },

@@ -109,6 +109,8 @@ export const useMyLeagues = (enabled = true) => useQuery({ queryKey: ['leagues',
 export const usePublicLeagues = () => useQuery({ queryKey: ['leagues', 'public'], queryFn: () => api<League[]>('/leagues/public') });
 export const useCups = () => useQuery({ queryKey: ['leagues', 'cups'], queryFn: () => api<CupSummary[]>('/leagues/cups/all') });
 export const useLeague = (id: string | undefined) => useQuery({ queryKey: ['leagues', id], queryFn: () => api<LeagueResponse>(`/leagues/${id}`), enabled: !!id });
+export const useLeagueByCode = (code: string | undefined) =>
+  useQuery({ queryKey: ['leagues', 'code', code], queryFn: () => api<{ id: string; name: string; type: 'CLASSIC' | 'H2H'; startGameweek: number; owner: { displayName: string } | null; _count: { members: number } }>(`/leagues/code/${code}`), enabled: !!code, retry: false });
 export const useCup = (id: string | undefined) => useQuery({ queryKey: ['leagues', 'cup', id], queryFn: () => api<CupResponse>(`/leagues/cups/${id}`), enabled: !!id });
 
 export function useLeagueMutations() {
@@ -119,6 +121,16 @@ export function useLeagueMutations() {
     joinByCode: useMutation({ mutationFn: (code: string) => api<League>('/leagues/join', { body: { code: code.trim().toUpperCase() } }), onSuccess: refresh }),
     joinPublic: useMutation({ mutationFn: (id: string) => api(`/leagues/${id}/join`, { method: 'POST' }), onSuccess: refresh }),
     leave: useMutation({ mutationFn: (id: string) => api(`/leagues/${id}/membership`, { method: 'DELETE' }), onSuccess: refresh }),
+    /** Pick the club whose fans league you play in (also highlights it in tables). */
+    setFavouriteClub: useMutation({
+      mutationFn: (favouriteClubId: string | null) => api('/auth/me', { method: 'PATCH', body: { favouriteClubId } }),
+      onSuccess: () => {
+        qc.invalidateQueries({ queryKey: ['me'] });
+        refresh();
+      },
+    }),
+    rename: useMutation({ mutationFn: (b: { id: string; name: string }) => api(`/leagues/${b.id}`, { method: 'PATCH', body: { name: b.name } }), onSuccess: refresh }),
+    removeTeam: useMutation({ mutationFn: (b: { id: string; teamId: string }) => api(`/leagues/${b.id}/members/${b.teamId}`, { method: 'DELETE' }), onSuccess: refresh }),
   };
 }
 

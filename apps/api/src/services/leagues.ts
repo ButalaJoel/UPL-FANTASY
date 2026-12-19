@@ -13,31 +13,54 @@ export async function uniqueCode() {
   }
 }
 
-/** Classic standings: ranked by season total; also shows the current gameweek score. Always live. */
+/** The overall league is the system league without a club. Club fan leagues are system leagues with a club. */
+export const isOverall = (l: { isSystem: boolean; clubId?: string | null }) => l.isSystem && !l.clubId;
+
+type RankedRow = { rank: number; lastRank: number | null; teamId: string };
+
+/** Rank with ties sharing a place (1, 2, 2, 4), by a score, oldest team first on ties. */
+function rankBy<T extends { id: string }>(rows: T[], score: (r: T) => number): Map<string, number> {
+  const sorted = [...rows].sort((a, b) => score(b) - score(a));
+  const out = new Map<string, number>();
+  let shown = 0;
+  let prev: number | null = null;
+  sorted.forEach((r, i) => {
+    if (score(r) !== prev) shown = i + 1;
+    prev = score(r);
+    out.set(r.id, shown);
+  });
+  return out;
+}
+
+/**
+ * Classic standings: ranked by season total, with the current gameweek score and the rank before this
+ * gameweek (for the up/down arrows, like FPL). Always live.
+ */
 export async function classicStandings(leagueId: string | null, opts: { limit?: number; offset?: number; gameweekId?: string | null } = {}) {
   const season = await currentSeason();
   const gw = opts.gameweekId ? await prisma.gameweek.findUnique({ where: { id: opts.gameweekId } }) : await currentGameweek(season.id);
   const where = leagueId ? { leagues: { some: { leagueId } } } : { seasonId: season.id };
-  const [teams, total] = await Promise.all([
-    prisma.fantasyTeam.findMany({
-      where,
-      select: { ...teamSelect, scores: gw ? { where: { gameweekId: gw.id }, select: { provisionalPoints: true, confirmedPoints: true, transferCost: true } } : false },
-      orderBy: [{ totalPoints: 'desc' }, { createdAt: 'asc' }],
-      take: opts.limit ?? 50,
-      skip: opts.offset ?? 0,
-    }),
-    prisma.fantasyTeam.count({ where }),
-  ]);
-  let rank = opts.offset ?? 0;
-  let prevPts: number | null = null;
-  let shown = rank;
-  const rows = teams.map((t) => {
-    rank += 1;
-    if (t.totalPoints !== prevPts) shown = rank;
-    prevPts = t.totalPoints;
-    const s = (t as { scores?: { provisionalPoints: number; confirmedPoints: number; transferCost: number }[] }).scores?.[0];
+  const teams = await prisma.fantasyTeam.findMany({
+    where,
+    select: { ...teamSelect, scores: gw ? { where: { gameweekId: gw.id }, select: { provisionalPoints: true, confirmedPoints: true, transferCost: true } } : false },
+    orderBy: [{ totalPoints: 'desc' }, { createdAt: 'asc' }],
+  });
+  const gwScore = (t: (typeof teams)[number]) => (t as { scores?: { provisionalPoints: number; confirmedPoints: number; transferCost: number }[] }).scores?.[0];
+  const gwNet = (t: (typeof teams)[number]) => {
+    const s = gwScore(t);
+    return s ? s.provisionalPoints - s.transferCost : 0;
+  };
+  const now = rankBy(teams, (t) => t.totalPoints);
+  // Before this gameweek: everyone's total without this gameweek's points (only once points exist).
+  // No "last rank" in a team's first gameweek, when everyone was still level on zero.
+  const hasHistory = teams.some((t) => gwNet(t) !== 0) && teams.some((t) => t.totalPoints - gwNet(t) !== 0);
+  const before = hasHistory ? rankBy(teams, (t) => t.totalPoints - gwNet(t)) : null;
+  const offset = opts.offset ?? 0;
+  const rows = teams.slice(offset, offset + (opts.limit ?? 50)).map((t) => {
+    const s = gwScore(t);
     return {
-      rank: shown,
+      rank: now.get(t.id)!,
+      lastRank: before?.get(t.id) ?? null,
       teamId: t.id,
       teamName: t.name,
       manager: t.user,
@@ -47,7 +70,28 @@ export async function classicStandings(leagueId: string | null, opts: { limit?: 
       gameweekConfirmed: s ? s.confirmedPoints - s.transferCost : 0,
     };
   });
-  return { gameweek: gw ? { id: gw.id, number: gw.number, status: gw.status } : null, total, rows };
+  return { gameweek: gw ? { id: gw.id, number: gw.number, status: gw.status } : null, total: teams.length, rows };
+}
+
+/** One team's place in a classic league, now and before this gameweek. */
+export async function myPlace(leagueId: string | null, teamId: string): Promise<RankedRow | null> {
+  const s = await classicStandings(leagueId, { limit: 100_000 });
+  const r = s.rows.find((x) => x.teamId === teamId);
+  return r ? { rank: r.rank, lastRank: r.lastRank, teamId } : null;
+}
+
+/** Keep a manager in the fans league of their favourite club (created on first use), and out of the others. */
+export async function syncClubLeague(userId: string, teamId: string) {
+  const [user, season] = await Promise.all([prisma.user.findUnique({ where: { id: userId }, select: { favouriteClub: { select: { id: true, name: true } } } }), currentSeason()]);
+  const club = user?.favouriteClub ?? null;
+  await prisma.leagueMember.deleteMany({ where: { teamId, league: { seasonId: season.id, clubId: { not: null, ...(club ? { notIn: [club.id] } : {}) } } } });
+  if (!club) return;
+  const league =
+    (await prisma.fantasyLeague.findUnique({ where: { seasonId_clubId: { seasonId: season.id, clubId: club.id } } })) ??
+    (await prisma.fantasyLeague
+      .create({ data: { seasonId: season.id, name: `${club.name} fans`, type: 'CLASSIC', visibility: 'PUBLIC', code: await uniqueCode(), isSystem: true, clubId: club.id, startGameweek: 1 } })
+      .catch(() => prisma.fantasyLeague.findUniqueOrThrow({ where: { seasonId_clubId: { seasonId: season.id, clubId: club.id } } })));
+  await prisma.leagueMember.upsert({ where: { leagueId_teamId: { leagueId: league.id, teamId } }, create: { leagueId: league.id, teamId }, update: {} });
 }
 
 export async function teamRank(teamId: string) {

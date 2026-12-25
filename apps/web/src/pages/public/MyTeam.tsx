@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { availabilityLevel, CHIP_INFO } from '@kiwanja/core';
-import { activeChip, applyFormation, canSwap as canSwapIn, currentFormation, DIFFICULTY_COLORS, draftFromSquad, fixtureLabel, lineupChanged, lineupIssues, lineupPayload, makeCaptain, makeViceCaptain, swap as swapIn, useTeamView, type ChipState, type LineupDraft, type MyTeamResponse, type LivePick, type TeamGameweekView } from '@kiwanja/client';
+import { activeChip, applyFormation, canSwap as canSwapIn, comparePath, currentFormation, DIFFICULTY_COLORS, draftFromSquad, fixtureLabel, lineupChanged, lineupIssues, lineupPayload, makeCaptain, makeViceCaptain, swap as swapIn, useTeamView, type ChipState, type LineupDraft, type MyTeamResponse, type LivePick, type TeamGameweekView } from '@kiwanja/client';
 import clsx from 'clsx';
-import { ChevronLeft, ChevronRight, Info, LayoutGrid, List, Repeat, Shirt } from 'lucide-react';
+import { ChevronLeft, ChevronRight, GitCompareArrows, Info, LayoutGrid, List, Repeat, Shirt } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ActiveChipBanner, ChipsBar, difficultyStyle, FixturePills, groupByPosition, icons, PlayerCardHeader, SheetAction, SquadList, type ListRow } from '../../components/myTeam';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
@@ -450,6 +450,9 @@ function PickTeam({ data }: { data: MyTeamResponse }) {
               </div>
               <Link to={`/players/${selected.playerId}`} className="btn-ghost justify-start">
                 {icons.info} View full profile
+              </Link>
+              <Link to={comparePath(selected.playerId)} className="btn-ghost justify-start">
+                <GitCompareArrows className="h-4 w-4" /> Compare with another player
               </Link>
             </div>
           </div>

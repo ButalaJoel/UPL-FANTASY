@@ -299,6 +299,7 @@ export function PickTeam({ data }: { data: MyTeamResponse }) {
             </Row>
             <Divider />
             <Button variant="ghost" icon="information-circle-outline" title="View full profile" onPress={() => (setSel(null), router.push(`/player/${selected.playerId}`))} />
+            <Button variant="ghost" icon="git-compare-outline" title="Compare with another player" onPress={() => (setSel(null), router.push({ pathname: '/compare', params: { a: selected.playerId } }))} />
           </View>
         )}
       </Sheet>

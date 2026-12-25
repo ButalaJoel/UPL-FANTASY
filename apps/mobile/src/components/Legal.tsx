@@ -1,6 +1,6 @@
 import { colors, DEVICE_STORAGE, LEGAL, type LegalSection } from '@kiwanja/client';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 /** Draft banner, policy sections and the device-storage list, shared by the Privacy and Cookie screens. */
 export function DraftNote() {
@@ -25,6 +25,9 @@ export function LegalSections({ sections }: { sections: LegalSection[] }) {
           {s.bullets?.map((b) => (
             <Text key={b} style={styles.p}>•  {b}</Text>
           ))}
+          {s.email ? (
+            <Text accessibilityRole="link" onPress={() => Linking.openURL(`mailto:${s.email}`)} style={[styles.p, { color: colors.pitch, fontWeight: '700' }]}>{s.email}</Text>
+          ) : null}
         </View>
       ))}
     </>

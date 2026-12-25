@@ -29,6 +29,9 @@ function Sections({ sections }: { sections: LegalSection[] }) {
               ))}
             </ul>
           )}
+          {s.email && (
+            <a href={`mailto:${s.email}`} className="mt-2 inline-block text-sm font-semibold text-pitch">{s.email}</a>
+          )}
         </section>
       ))}
     </div>

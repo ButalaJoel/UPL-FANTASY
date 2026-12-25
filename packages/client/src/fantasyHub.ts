@@ -109,6 +109,8 @@ export interface SetPieceClub {
   freeKicks: HubPlayer[];
   corners: HubPlayer[];
   note: string | null;
+  /** Picked from season stats, not checked by an analyst yet. */
+  provisional: boolean;
 }
 export const useSetPieces = () => useQuery({ queryKey: ['fantasy', 'set-pieces'], queryFn: () => api<{ updatedAt: string | null; clubs: SetPieceClub[] }>('/fantasy/set-pieces'), staleTime: 300_000 });
 export const usePrizes = () => useQuery({ queryKey: ['fantasy', 'prizes'], queryFn: () => api<FantasyPrizes & { updatedAt: string | null }>('/fantasy/prizes'), staleTime: 300_000 });

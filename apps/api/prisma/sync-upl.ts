@@ -13,7 +13,8 @@
  *    times of matches not yet started are corrected, and missing matches are added.
  * 3. Gameweeks: a past gameweek whose matches all have results is started and finished, so the next
  *    gameweek can go live when its first match kicks off.
- * 4. Set-piece takers: provisional picks from set-pieces.csv, only for clubs nobody has set in Data Ops.
+ * 4. Home grounds: filled in from clubs.csv for clubs that have none. A ground typed in Data Ops is kept.
+ * 5. Set-piece takers: provisional picks from set-pieces.csv, only for clubs nobody has set in Data Ops.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -38,6 +39,9 @@ const statsOf = (r: Record<string, string>) => {
   return { goals: n('goals'), assists: n('assists'), yellowCards: n('yellow_cards'), redCards: n('red_cards'), appearances: n('appearances'), winPct: n('win_pct'), drawPct: n('draw_pct'), lossPct: n('loss_pct'), ownGoals: n('own_goals'), url: r.upl_url || null };
 };
 
+/** Grounds clubs.csv used to give. A club still on one of these moves to the current ground. */
+const OLD_GROUNDS: Record<string, string> = { KIT: 'Rwamwanja Stadium, Kamwenge' };
+
 const prisma = new PrismaClient();
 
 async function main() {
@@ -50,12 +54,19 @@ async function main() {
   const clubRows = read('clubs.csv');
   const dbClubs = await prisma.club.findMany();
   const lookup = new Map<string, (typeof dbClubs)[number]>();
+  let grounds = 0;
   for (const r of clubRows) {
     const club = dbClubs.find((c) => norm(c.name) === norm(r.name));
     if (!club) continue;
+    if (r.home_ground && club.stadium !== r.home_ground && (!club.stadium || club.stadium === OLD_GROUNDS[r.code])) {
+      await prisma.club.update({ where: { id: club.id }, data: { stadium: r.home_ground } });
+      club.stadium = r.home_ground;
+      grounds++;
+    }
     for (const key of [r.code, r.name, ...(r.also_known_as ?? '').split('|')]) if (key) lookup.set(norm(key), club);
   }
   const clubOf = (name: string) => lookup.get(norm(name));
+  console.log(`sync-upl: clubs: ${grounds} home grounds filled in`);
   const source = await prisma.dataSource.findFirst({ where: { clubs: { some: {} } }, orderBy: { createdAt: 'asc' } }).catch(() => null);
 
   // 1. Players ---------------------------------------------------------------------------

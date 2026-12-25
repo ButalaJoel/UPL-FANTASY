@@ -9,7 +9,8 @@ export interface PitchSlot {
   name?: string;
   club?: { primaryColor: string; secondaryColor: string; shortName: string };
   caption?: ReactNode;
-  badge?: 'C' | 'V' | null;
+  /** Captain, vice-captain, or the top scorer of a Dream Team. */
+  badge?: 'C' | 'V' | '★' | null;
   muted?: boolean;
   highlighted?: boolean;
   tag?: ReactNode;
@@ -33,7 +34,7 @@ function SlotView({ s, onClick }: { s: PitchSlot; onClick?: () => void }) {
         ) : (
           <Shirt primary={s.club?.primaryColor ?? '#ccc'} secondary={s.club?.secondaryColor ?? '#fff'} gk={s.position === 'GK'} />
         )}
-        {s.badge && <span className={clsx('absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold', s.badge === 'C' ? 'bg-gold text-ink' : 'bg-white text-ink')}>{s.badge}</span>}
+        {s.badge && <span className={clsx('absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold', s.badge !== 'V' ? 'bg-gold text-ink' : 'bg-white text-ink')}>{s.badge}</span>}
         {s.tag && <span className="absolute -left-2 -top-1">{s.tag}</span>}
       </div>
       <div className="mt-1 w-full overflow-hidden rounded-md text-center shadow">

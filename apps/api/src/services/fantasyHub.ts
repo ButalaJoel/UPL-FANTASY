@@ -1,10 +1,11 @@
-import { bestXI, DEFAULT_FANTASY_PRIZES, fantasyPrizesSchema, fixtureDifficulty, setPieceTakersSchema, type FantasyPrizes, type SetPieceTakers } from '@kiwanja/core';
+import { DEFAULT_FANTASY_PRIZES, fantasyPrizesSchema, fixtureDifficulty, setPieceTakersSchema, type FantasyPrizes, type SetPieceTakers } from '@kiwanja/core';
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import { prisma } from '../db.js';
 import { badRequest } from '../lib/http.js';
 import { getGameRules } from '../lib/settings.js';
 import { leagueTable } from '../routes/public.js';
+import { dreamEleven } from './dreamTeam.js';
 import { currentGameweek, nextGameweek } from './gameweeks.js';
 import { playerAggregates } from './playerStats.js';
 
@@ -55,10 +56,7 @@ export async function fantasyHub(seasonId: string) {
   const withPlayer = <T extends { playerId: string }>(rows: T[]) => rows.flatMap((r) => (byId.get(r.playerId) ? [{ ...r, player: byId.get(r.playerId)! }] : []));
 
   // Team of the Week: the best eleven of the gameweek in a legal formation.
-  const scored = withPlayer(played.map((p) => ({ playerId: p.playerId, points: p._sum.provisionalPoints ?? 0 }))).map((r) => ({ id: r.playerId, position: r.player.position, points: r.points, player: r.player }));
-  scored.sort((a, b) => b.points - a.points || (aggregates.get(b.id)?.totalPoints ?? 0) - (aggregates.get(a.id)?.totalPoints ?? 0));
-  const xi = bestXI(scored, rules.formations);
-  const star = scored[0] ?? null;
+  const xi = dreamEleven(withPlayer(played.map((p) => ({ playerId: p.playerId, points: p._sum.provisionalPoints ?? 0 }))), (id) => aggregates.get(id)?.totalPoints ?? 0, rules.formations);
 
   // Price changes since the most recent gameweek that had any.
   const latestMoveGw = priceMoves[0]?.gameweekId;
@@ -92,8 +90,8 @@ export async function fantasyHub(seasonId: string) {
       ? { id: reportGw.id, number: reportGw.number, name: reportGw.name, status: reportGw.status, average: Math.round(scores?._avg.provisionalPoints ?? 0), highest: scores?._max.provisionalPoints ?? 0, managers: scores?._count ?? 0 }
       : null,
     nextGameweek: next ? { id: next.id, number: next.number, name: next.name, deadlineAt: next.deadlineAt } : null,
-    teamOfTheWeek: xi ? { formation: xi.formation, total: xi.total, players: xi.players.map((p) => ({ player: p.player, points: p.points })) } : null,
-    star: star ? { player: star.player, points: star.points } : null,
+    teamOfTheWeek: xi ? { formation: xi.formation, total: xi.total, players: xi.players } : null,
+    star: xi?.star ?? null,
     mostCaptained: withPlayer(captains.map((c) => ({ playerId: c.playerId, count: c._count })))
       .sort((a, b) => b.count - a.count)
       .slice(0, 5)

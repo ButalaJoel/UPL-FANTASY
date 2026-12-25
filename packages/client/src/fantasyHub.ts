@@ -44,6 +44,32 @@ export interface FantasyHub {
 
 export const useFantasyHub = () => useQuery({ queryKey: ['fantasy', 'hub'], queryFn: () => api<FantasyHub>('/fantasy/hub'), staleTime: 60_000 });
 
+// ---------- Dream Team history ----------
+
+export interface DreamXI {
+  formation: string;
+  total: number;
+  players: { player: HubPlayer; points: number }[];
+  star: { player: HubPlayer; points: number };
+}
+export type DreamWeek = DreamXI & { number: number; name: string; status: string };
+export interface DreamTeams {
+  season: { id: string; name: string; isCurrent: boolean };
+  /** The best eleven on season points. */
+  overall: DreamXI | null;
+  weeks: DreamWeek[];
+  appearances: { player: HubPlayer; times: number; points: number }[];
+}
+
+export const useDreamTeams = () => useQuery({ queryKey: ['fantasy', 'dream-team'], queryFn: () => api<DreamTeams>('/fantasy/dream-team'), staleTime: 60_000 });
+
+/** The gameweek on show (the latest by default) and the ones the arrows lead to. */
+export function dreamWeek(weeks: DreamWeek[], number: number | null) {
+  const found = weeks.findIndex((w) => w.number === number);
+  const i = found >= 0 ? found : weeks.length - 1;
+  return { week: weeks[i] ?? null, previous: weeks[i - 1]?.number ?? null, next: weeks[i + 1]?.number ?? null };
+}
+
 /** Fixture difficulty colours, 1 (easy, green) to 5 (hard, deep red), with readable text on each. */
 export const DIFFICULTY_COLORS: Record<number, { bg: string; fg: string; label: string }> = {
   1: { bg: '#0A6E36', fg: '#FFFFFF', label: 'Very easy' },

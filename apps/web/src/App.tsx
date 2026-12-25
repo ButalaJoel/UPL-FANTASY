@@ -10,6 +10,7 @@ import { ForgotPage, LoginPage, RegisterPage, ResetPage } from './pages/public/A
 import { ClubPage } from './pages/public/Club';
 import { TablePage } from './pages/public/Table';
 import { DataStoryPage } from './pages/public/DataStory';
+import { DreamTeamPage } from './pages/public/DreamTeam';
 import { ComparePage } from './pages/public/Compare';
 import { CreateTeamPage } from './pages/public/CreateTeam';
 import { FixturesPage } from './pages/public/Fixtures';
@@ -89,6 +90,7 @@ export function App() {
         <Route path="rules" element={<RulesPage />} />
         <Route path="news" element={<NewsPage />} />
         <Route path="news/:slug" element={<ArticlePage />} />
+        <Route path="dream-team" element={<DreamTeamPage />} />
         <Route path="compare" element={<ComparePage />} />
         <Route path="players" element={<PlayersPage />} />
         <Route path="players/:id" element={<PlayerPage />} />

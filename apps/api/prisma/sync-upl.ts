@@ -13,6 +13,7 @@
  *    times of matches not yet started are corrected, and missing matches are added.
  * 3. Gameweeks: a past gameweek whose matches all have results is started and finished, so the next
  *    gameweek can go live when its first match kicks off.
+ * 4. Set-piece takers: provisional picks from set-pieces.csv, only for clubs nobody has set in Data Ops.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -338,6 +339,19 @@ async function main() {
     });
     if (open.length) console.log(`sync-upl: analysts assigned to ${open.length} matches in ${next.name}`);
   }
+
+  // 6. Set-piece takers: provisional picks for clubs nobody has set in Data Ops yet.
+  const { applyProvisionalSetPieces } = await import('../src/services/fantasyHub.js');
+  const names = (s?: string) => (s ?? '').split('|').map((n) => n.trim()).filter(Boolean);
+  const takers = await applyProvisionalSetPieces(
+    read('set-pieces.csv').flatMap((r) => {
+      const club = clubOf(r.club);
+      return club ? [{ clubId: club.id, penalties: names(r.penalties), freeKicks: names(r.free_kicks), corners: names(r.corners), note: r.basis ? `Picked on season stats: ${r.basis}.` : null }] : [];
+    }),
+  );
+  console.log(`sync-upl: set-piece takers: ${takers.filled} clubs provisional, ${takers.kept} set in Data Ops${takers.missing.length ? `, not found: ${takers.missing.join(', ')}` : ''}`);
+  const savedPrizes = await prisma.appSetting.findUnique({ where: { key: 'fantasy.prizes' } });
+  console.log(`sync-upl: prizes: ${savedPrizes ? 'using the list saved in Data Ops' : 'using the built-in list'}`);
   console.log('sync-upl: done');
 }
 

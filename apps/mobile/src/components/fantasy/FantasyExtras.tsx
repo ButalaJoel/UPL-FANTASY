@@ -11,7 +11,8 @@ export function SetPieceCard({ row }: { row: SetPieceClub }) {
     <Card style={{ gap: 8 }}>
       <Pressable onPress={() => router.push(`/club/${row.club.id}`)} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <ClubCrest club={row.club} size={26} />
-        <Text style={s.club}>{row.club.name}</Text>
+        <Text style={[s.club, { flex: 1 }]}>{row.club.name}</Text>
+        {row.provisional ? <Text style={s.provisional}>Provisional</Text> : null}
       </Pressable>
       {empty ? (
         <Text style={s.muted}>Not confirmed yet.</Text>
@@ -46,7 +47,7 @@ export function PrizesList({ compact }: { compact?: boolean }) {
   if (!data) return null;
   return (
     <View style={{ gap: 8 }}>
-      {data.items.slice(0, compact ? 3 : undefined).map((p, i) => (
+      {data.items.slice(0, compact ? 4 : undefined).map((p, i) => (
         <Card key={p.title} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
           <View style={s.prizeIcon}>
             <Ionicons name={PRIZE_ICONS[i % PRIZE_ICONS.length]} size={20} color={colors.gold} />
@@ -58,7 +59,7 @@ export function PrizesList({ compact }: { compact?: boolean }) {
           </View>
         </Card>
       ))}
-      {!data.confirmed ? <Text style={[s.muted, { paddingHorizontal: 4 }]}>Prizes are being confirmed with the league and its partners.</Text> : null}
+      {!data.confirmed ? <Text style={[s.muted, { paddingHorizontal: 4 }]}>Prizes are provisional until confirmed.</Text> : null}
     </View>
   );
 }
@@ -66,6 +67,7 @@ export function PrizesList({ compact }: { compact?: boolean }) {
 const s = StyleSheet.create({
   club: { fontSize: 16, fontWeight: '900', color: colors.ink },
   kind: { fontSize: 10, fontWeight: '800', color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.6, paddingTop: 2 },
+  provisional: { fontSize: 10, fontWeight: '800', color: colors.gold, backgroundColor: colors.goldLight, textTransform: 'uppercase', letterSpacing: 0.6, borderRadius: 999, overflow: 'hidden', paddingHorizontal: 8, paddingVertical: 3 },
   first: { fontSize: 14, fontWeight: '800', color: colors.ink },
   other: { fontSize: 14, color: colors.muted },
   muted: { fontSize: 13, color: colors.muted },

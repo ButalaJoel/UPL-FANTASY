@@ -29,7 +29,7 @@ export function TransfersPage() {
   const [wildcard, setWildcard] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [preview, setPreview] = useState<Preview | null>(null);
-  const history = useQuery({ queryKey: ['fantasy', 'transfers'], queryFn: () => api<{ id: string; createdAt: string; cost: number; isWildcard: boolean; gameweek: { number: number }; playerIn: Player; playerOut: Player; priceIn: number; priceOut: number }[]>('/fantasy/transfers') });
+  const history = useQuery({ queryKey: ['fantasy', 'transfers'], queryFn: () => api<{ id: string; createdAt: string; cost: number; isWildcard: boolean; isFreeHit: boolean; gameweek: { number: number }; playerIn: Player; playerOut: Player; priceIn: number; priceOut: number }[]>('/fantasy/transfers') });
 
   const pairs = planPairs(plan);
   const body = useMemo(() => ({ transfers: pairs.map((p) => ({ outId: p.out.id, inId: p.in.id })), useWildcard: wildcard }), [pairs, wildcard]);
@@ -67,7 +67,7 @@ export function TransfersPage() {
   const open = openSlots(plan);
   const empties = openSlotCount(plan);
   const wcActive = wildcard || info.wildcardActive;
-  const freeLeft = info.unlimited || wcActive ? '∞' : Math.max(0, info.freeTransfers - pairs.length);
+  const freeLeft = info.unlimited || wcActive || info.freeHitActive ? '∞' : Math.max(0, info.freeTransfers - pairs.length);
   const cost = preview?.cost ?? 0;
   const firstOpen = (['GK', 'DEF', 'MID', 'FWD'] as const).find((p) => open[p] > 0) ?? null;
   const lockedPos = marketPos ?? firstOpen ?? undefined;
@@ -116,10 +116,14 @@ export function TransfersPage() {
           <BarStat label="Players" value={`${rules.squad.size - empties}/${rules.squad.size}`} />
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
+          {info.freeHitActive ? (
+            <span className="flex items-center gap-2 rounded-full bg-gold px-3 py-1.5 text-xs font-bold text-ink">Free Hit active</span>
+          ) : (
           <label className={clsx('flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold', wcActive ? 'bg-gold text-ink' : 'bg-white/10')}>
             <input type="checkbox" checked={wcActive} disabled={info.wildcardActive || info.wildcardsLeft <= 0} onChange={(e) => setWildcard(e.target.checked)} className="h-3.5 w-3.5 accent-gold" />
             Wildcard {info.wildcardActive ? 'active' : `(${info.wildcardsLeft} left)`}
           </label>
+          )}
           <div className="ml-auto flex gap-2">
             <button className="btn bg-white/10 px-3 py-1.5 text-xs text-white hover:bg-white/20" disabled={!empties || pool.isLoading} onClick={autoPick}>
               <Sparkles className="h-3.5 w-3.5" /> Auto pick
@@ -234,7 +238,7 @@ export function TransfersPage() {
                 <span className="text-xs tabular-nums text-ink/50">
                   {price(h.priceOut)} → {price(h.priceIn)}
                 </span>
-                {h.isWildcard ? <span className="chip bg-gold-50 text-gold-600">WC</span> : h.cost ? <span className="chip bg-clay-50 text-clay-600">-{h.cost}</span> : null}
+                {h.isFreeHit ? <span className="chip bg-gold-50 text-gold-600">FH</span> : h.isWildcard ? <span className="chip bg-gold-50 text-gold-600">WC</span> : h.cost ? <span className="chip bg-clay-50 text-clay-600">-{h.cost}</span> : null}
               </li>
             ))}
           </ul>
@@ -299,6 +303,7 @@ export function TransfersPage() {
             </div>
           </div>
           {preview?.wildcard && !info.wildcardActive && <div className="rounded-lg bg-gold-50 px-3 py-2 text-gold-600">Your Wildcard will be played: all transfers this gameweek are free.</div>}
+          {preview?.freeHit && <div className="rounded-lg bg-gold-50 px-3 py-2 text-gold-600">Free Hit: these signings play {data.nextGameweek.name} only. After the deadline your saved squad comes back.</div>}
           {!!preview?.cost && <div className="rounded-lg bg-clay-50 px-3 py-2 text-clay-600">You have {info.freeTransfers} free transfer(s). Each extra one costs {info.hitCost} points from next gameweek's score.</div>}
           <ErrorBox error={apply.error} />
           <button className="btn-primary w-full" disabled={apply.isPending} onClick={() => apply.mutate()}>

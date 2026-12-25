@@ -1,9 +1,11 @@
 import { FINISHED_STATUSES, cupRoundName, cupWinner, nextFreeTransfers, priceChange, roundRobin, type MatchStatus } from '@kiwanja/core';
+import { Prisma } from '@prisma/client';
 import { prisma } from '../db.js';
 import { audit } from '../lib/audit.js';
 import { conflict, notFound } from '../lib/http.js';
 import { emit } from '../lib/realtime.js';
 import { getGameRules } from '../lib/settings.js';
+import { restoreFreeHitSquad } from './fantasy.js';
 import { recomputeGameweek } from './scoringPipeline.js';
 
 /**
@@ -59,6 +61,13 @@ export async function startGameweek(gameweekId: string, userId: string | null) {
         data: { freeTransfers: nextFreeTransfers(t.freeTransfers, 0, rules.transfers.freePerGameweek, rules.transfers.maxBanked) },
       });
       await tx.fantasyGameweekScore.upsert({ where: { teamId_gameweekId: { teamId: t.id, gameweekId: gw.id } }, create: { teamId: t.id, gameweekId: gw.id }, update: {} });
+    }
+    // Free Hit squads last one gameweek: the picks are frozen above, so put the saved squads back.
+    const freeHits = await tx.fantasyChip.findMany({ where: { chip: 'FREE_HIT', gameweekNumber: gw.number, team: { seasonId: gw.seasonId } } });
+    for (const c of freeHits) {
+      if (!c.savedSquad) continue;
+      await restoreFreeHitSquad(tx, c.teamId, c.savedSquad);
+      await tx.fantasyChip.update({ where: { id: c.id }, data: { savedSquad: Prisma.DbNull } });
     }
     await audit(userId, 'gameweek.start', 'gameweek', gw.id, { number: gw.number, teams: teams.length }, tx);
   });
@@ -133,8 +142,8 @@ async function applyPriceChanges(gameweekId: string, seasonId: string) {
   const prev = await prisma.gameweek.findFirst({ where: { seasonId, status: { not: 'UPCOMING' } }, orderBy: { number: 'desc' } });
   if (!prev) return; // no price changes before the season starts
   const [ins, outs, totalTeams] = await Promise.all([
-    prisma.fantasyTransfer.groupBy({ by: ['playerInId'], where: { gameweekId }, _count: true }),
-    prisma.fantasyTransfer.groupBy({ by: ['playerOutId'], where: { gameweekId }, _count: true }),
+    prisma.fantasyTransfer.groupBy({ by: ['playerInId'], where: { gameweekId, isFreeHit: false }, _count: true }),
+    prisma.fantasyTransfer.groupBy({ by: ['playerOutId'], where: { gameweekId, isFreeHit: false }, _count: true }),
     prisma.fantasyTeam.count({ where: { seasonId } }),
   ]);
   const net = new Map<string, number>();

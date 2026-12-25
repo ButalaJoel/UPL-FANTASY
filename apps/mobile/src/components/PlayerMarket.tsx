@@ -31,8 +31,8 @@ function Pill({ label, on, onPress }: { label: string; on: boolean; onPress: () 
 }
 
 /** Search, filter and sort all players. `action` renders the per-row button (add, buy...). */
-export function PlayerMarket({ action, lockedPosition, header, extra }: { action?: (p: Player) => ReactNode; lockedPosition?: string; header?: ReactNode; extra?: (p: Player) => ReactNode }) {
-  const [f, setF] = useState<PlayerFilters>({ sort: 'totalPoints' });
+export function PlayerMarket({ action, lockedPosition, initialPosition, header, extra }: { action?: (p: Player) => ReactNode; lockedPosition?: string; initialPosition?: string; header?: ReactNode; extra?: (p: Player) => ReactNode }) {
+  const [f, setF] = useState<PlayerFilters>({ sort: 'totalPoints', position: initialPosition });
   const position = lockedPosition ?? f.position;
   const { data, isLoading } = usePlayers({ position, club: f.club, sort: f.sort });
   const clubs = useClubs();

@@ -1,3 +1,5 @@
+import { comparePath } from '@kiwanja/client';
+import { GitCompareArrows } from 'lucide-react';
 import { PLAYER_STATUS_LABEL } from '@kiwanja/core';
 import { AvailabilityBanner } from '../../components/Availability';
 import { FollowButton } from '../../components/season';
@@ -48,6 +50,9 @@ export function PlayerPage() {
               <OriginBadge origin={p.origin} />
             </div>
             <AvailabilityBanner player={p} className="mt-3 max-w-xl" />
+            <Link to={comparePath(p.id)} className="btn mt-3 bg-white/15 text-white hover:bg-white/25">
+              <GitCompareArrows className="h-4 w-4" /> Compare with another player
+            </Link>
           </div>
         </div>
       </div>

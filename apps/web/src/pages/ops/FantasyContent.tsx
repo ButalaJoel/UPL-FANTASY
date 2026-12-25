@@ -42,7 +42,7 @@ export function SetPiecesAdmin() {
           </select>
         </Field>
         <p className="mt-3 text-sm text-ink/55">Fans see these on the Fantasy tab. Pick up to three players for each, first choice first. Leave blank when you don't know yet.</p>
-        {sp.data.clubs.find((c) => c.club.id === clubId)?.provisional && <p className="mt-3 rounded-xl bg-gold/10 p-3 text-sm">These takers are provisional, picked from season stats. Check them and save to mark them as confirmed.</p>}
+        {sp.data.clubs.find((c) => c.club.id === clubId)?.provisional && <p className="mt-3 rounded-xl bg-gold/10 p-3 text-sm">These takers are provisional, picked from match reports and season stats. Check them and save to mark them as confirmed.</p>}
       </div>
       <div className="card space-y-4 p-4">
         {SET_PIECE_KINDS.map((k) => (

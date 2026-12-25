@@ -20,3 +20,4 @@ export * from './clubAlerts';
 export * from './matchCentre';
 export * from './clubLinks';
 export * from './compare';
+export * from './cup';

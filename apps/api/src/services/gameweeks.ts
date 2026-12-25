@@ -1,11 +1,12 @@
 import { FINISHED_STATUSES, cupRoundName, cupWinner, nextFreeTransfers, priceChange, roundRobin, type MatchStatus } from '@kiwanja/core';
-import { Prisma } from '@prisma/client';
+import { Prisma, type CupFixture } from '@prisma/client';
 import { prisma } from '../db.js';
 import { audit } from '../lib/audit.js';
 import { conflict, notFound } from '../lib/http.js';
 import { emit } from '../lib/realtime.js';
 import { getGameRules } from '../lib/settings.js';
 import { restoreFreeHitSquad } from './fantasy.js';
+import { ensureSeasonCup, notifyCupTies } from './leagues.js';
 import { recomputeGameweek } from './scoringPipeline.js';
 
 /**
@@ -123,6 +124,7 @@ export async function lockGameweek(gameweekId: string, userId: string) {
   await recomputeGameweek(gw.id);
   await prisma.gameweek.update({ where: { id: gw.id }, data: { status: 'LOCKED', lockedAt: new Date() } });
   await resolveCups(gw.seasonId, gw.number);
+  await ensureSeasonCup();
   await audit(userId, 'gameweek.lock', 'gameweek', gw.id, { number: gw.number });
   emit('live', 'gameweek:update', { gameweekId: gw.id, status: 'LOCKED' });
 }
@@ -199,6 +201,7 @@ export async function resolveCups(seasonId: string, gameweekNumber: number) {
   ]);
   const score = new Map(scores.map((s) => [s.teamId, s.confirmedPoints - s.transferCost]));
   const total = new Map(teams.map((t) => [t.id, t.confirmedTotal]));
+  const decided: CupFixture[] = [];
   for (const t of ties) {
     let winner: string | null;
     if (!t.teamAId || !t.teamBId) winner = t.teamAId ?? t.teamBId;
@@ -207,11 +210,13 @@ export async function resolveCups(seasonId: string, gameweekNumber: number) {
         { id: t.teamAId, score: score.get(t.teamAId) ?? 0, total: total.get(t.teamAId) ?? 0, seed: t.seedA ?? 999 },
         { id: t.teamBId, score: score.get(t.teamBId) ?? 0, total: total.get(t.teamBId) ?? 0, seed: t.seedB ?? 999 },
       );
-    await prisma.cupFixture.update({ where: { id: t.id }, data: { winnerId: winner, scoreA: t.teamAId ? score.get(t.teamAId) ?? 0 : null, scoreB: t.teamBId ? score.get(t.teamBId) ?? 0 : null } });
+    decided.push(await prisma.cupFixture.update({ where: { id: t.id }, data: { winnerId: winner, scoreA: t.teamAId ? score.get(t.teamAId) ?? 0 : null, scoreB: t.teamBId ? score.get(t.teamBId) ?? 0 : null } }));
   }
   // Next rounds
   for (const cupId of new Set(ties.map((t) => t.cupId))) {
     const round = ties.find((t) => t.cupId === cupId)!.round;
+    const { cup } = ties.find((t) => t.cupId === cupId)!;
+    await notifyCupTies(cup, decided.filter((t) => t.cupId === cupId), 'RESULT');
     const all = await prisma.cupFixture.findMany({ where: { cupId, round }, orderBy: { slot: 'asc' } });
     if (all.some((f) => !f.winnerId)) continue;
     if (all.length === 1) {
@@ -226,6 +231,7 @@ export async function resolveCups(seasonId: string, gameweekNumber: number) {
       data.push({ cupId, round: round + 1, roundName: cupRoundName(all.length), gameweekNumber: gameweekNumber + 1, slot: i / 2 + 1, teamAId: a.winnerId, teamBId: b?.winnerId ?? null, seedA: seedOf(a), seedB: b ? seedOf(b) : null });
     }
     await prisma.cupFixture.createMany({ data });
+    await notifyCupTies(cup, data.map((d) => ({ ...d, winnerId: null, scoreA: null, scoreB: null })), 'DRAW');
     await prisma.fantasyCup.update({ where: { id: cupId }, data: { status: 'RUNNING' } });
   }
 }

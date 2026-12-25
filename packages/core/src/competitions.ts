@@ -95,21 +95,24 @@ export function cupRoundName(teamsInRound: number): string {
   }
 }
 
-/** Largest power of two not above n (minimum 2). */
-export const cupSize = (n: number) => Math.max(2, 2 ** Math.floor(Math.log2(Math.max(2, n))));
+/** Places in the first round: the smallest power of two that fits every entrant (minimum 2). */
+export const cupSize = (n: number) => 2 ** Math.ceil(Math.log2(Math.max(2, n)));
+
+/** Bracket order of seeds, so 1 and 2 can only meet in the final: 1,8,4,5,2,7,3,6 for eight. */
+export function bracketSeeds(size: number): number[] {
+  let order = [1];
+  while (order.length < size) order = order.flatMap((s) => [s, order.length * 2 + 1 - s]);
+  return order;
+}
 
 /**
- * First-round draw. `seededIds` must be ordered best first.
- * SEEDED: 1 v N, 2 v N-1 ... RANDOM: shuffled with the given seed.
+ * First-round draw. `seededIds` must be ordered best first. Empty places are byes (null):
+ * the best seeds get them in a SEEDED draw, lucky teams in a RANDOM one.
  */
-export function drawCup(seededIds: string[], method: 'RANDOM' | 'SEEDED', seed: number): [string, string][] {
-  const size = cupSize(seededIds.length);
-  const entrants = seededIds.slice(0, size);
-  if (method === 'SEEDED') {
-    return Array.from({ length: size / 2 }, (_, i) => [entrants[i], entrants[size - 1 - i]] as [string, string]);
-  }
-  const s = shuffle(entrants, seededRandom(seed));
-  return Array.from({ length: size / 2 }, (_, i) => [s[2 * i], s[2 * i + 1]] as [string, string]);
+export function drawCup(seededIds: string[], method: 'RANDOM' | 'SEEDED', seed: number): [string, string | null][] {
+  const entrants = method === 'SEEDED' ? seededIds : shuffle(seededIds, seededRandom(seed));
+  const places = bracketSeeds(cupSize(entrants.length)).map((s) => entrants[s - 1] ?? null);
+  return Array.from({ length: places.length / 2 }, (_, i) => [places[2 * i]!, places[2 * i + 1]]);
 }
 
 /** Cup tie winner: higher gameweek score, then higher season total, then the lower seed number. */

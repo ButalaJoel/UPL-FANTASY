@@ -7,7 +7,7 @@ import { currentSeason } from '../lib/settings.js';
 import { myTeam } from '../services/fantasy.js';
 import { nextGameweek } from '../services/gameweeks.js';
 import { z } from 'zod';
-import { classicStandings, cupView, h2hView, isOverall, myPlace, syncClubLeague, uniqueCode } from '../services/leagues.js';
+import { classicStandings, cupView, h2hView, isOverall, myCups, myPlace, syncClubLeague, uniqueCode } from '../services/leagues.js';
 
 export const leaguesRouter = Router();
 
@@ -39,8 +39,7 @@ leaguesRouter.get(
         return { ...l, category, myRank: place?.rank ?? null, myLastRank: place?.lastRank ?? null, isOwner: l.ownerId === req.user!.id };
       }),
     );
-    const cups = await prisma.fantasyCup.findMany({ where: { fixtures: { some: { OR: [{ teamAId: team.id }, { teamBId: team.id }] } } } });
-    res.json({ leagues: withRank, cups });
+    res.json({ leagues: withRank, cups: await myCups(team.id) });
   }),
 );
 
@@ -179,6 +178,7 @@ leaguesRouter.get(
 leaguesRouter.get(
   '/cups/:id',
   ah(async (req, res) => {
-    res.json(await cupView(req.params.id));
+    const team = req.user ? await myTeam(req.user.id) : null;
+    res.json({ ...(await cupView(req.params.id)), myTeamId: team?.id ?? null });
   }),
 );

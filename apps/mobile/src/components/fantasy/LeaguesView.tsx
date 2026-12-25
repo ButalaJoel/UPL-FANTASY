@@ -1,5 +1,5 @@
 import type React from 'react';
-import { colors, groupLeagues, useAuth, useClubs, useCups, useLeagueMutations, useMyLeagues, usePublicLeagues, type League } from '@kiwanja/client';
+import { colors, cupStatusLabel, groupLeagues, myCupLine, useAuth, useClubs, useCups, useLeagueMutations, useMyLeagues, usePublicLeagues, type League } from '@kiwanja/client';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -118,17 +118,26 @@ export function LeaguesView({ seg }: { seg?: React.ReactNode }) {
       <Card>
         <SectionTitle>Cups</SectionTitle>
         {cups.data?.length ? (
-          cups.data.map((c) => (
-            <Pressable key={c.id} onPress={() => router.push(`/cup/${c.id}`)} style={styles.row}>
-              <Ionicons name="trophy" size={18} color={colors.gold} />
-              <Text style={[type.h3, { flex: 1 }]}>{c.name}</Text>
-              <Text style={type.small}>
-                from GW{c.startGameweek} · {c.status.toLowerCase()}
-              </Text>
-            </Pressable>
-          ))
+          cups.data.map((c) => {
+            const run = mine.data?.cups.find((x) => x.id === c.id);
+            return (
+              <Pressable key={c.id} onPress={() => router.push(`/cup/${c.id}`)} style={styles.row}>
+                <Ionicons name="trophy" size={18} color={colors.gold} />
+                <View style={{ flex: 1 }}>
+                  <Text style={type.h3} numberOfLines={1}>
+                    {c.name}
+                  </Text>
+                  <Text style={type.small} numberOfLines={1}>
+                    {run ? myCupLine(run) : c.league?.name ?? 'All teams'}
+                  </Text>
+                </View>
+                <Text style={[type.small, { fontWeight: '700' }]}>{cupStatusLabel(c)}</Text>
+                <Ionicons name="chevron-forward" size={16} color={colors.muted} />
+              </Pressable>
+            );
+          })
         ) : (
-          <Text style={type.small}>Cups start later in the season: a knockout where your gameweek score takes on one rival.</Text>
+          <Text style={type.small}>The UPL Fantasy Cup is drawn once a gameweek of points is final. Every team is entered automatically.</Text>
         )}
       </Card>
       <CreateLeague open={sheet === 'create'} onClose={() => setSheet(null)} />

@@ -200,7 +200,10 @@ describe('competitions', () => {
     expect(t[0]).toMatchObject({ teamId: 'a', leaguePoints: 3, won: 1 });
   });
   it('draws cups and breaks ties', () => {
-    expect(drawCup(['1', '2', '3', '4', '5'], 'SEEDED', 1)).toEqual([['1', '4'], ['2', '3']]);
+    expect(drawCup(['1', '2', '3', '4'], 'SEEDED', 1)).toEqual([['1', '4'], ['2', '3']]);
+    // Five teams fill an eight-place bracket: nobody is left out, and the top three seeds get byes.
+    expect(drawCup(['1', '2', '3', '4', '5'], 'SEEDED', 1)).toEqual([['1', null], ['4', '5'], ['2', null], ['3', null]]);
+    expect(drawCup(['1', '2', '3'], 'RANDOM', 5).flat().filter(Boolean).sort()).toEqual(['1', '2', '3']);
     expect(drawCup(['1', '2', '3', '4'], 'RANDOM', 7).flat().sort()).toEqual(['1', '2', '3', '4']);
     expect(cupWinner({ id: 'a', score: 50, total: 100, seed: 2 }, { id: 'b', score: 50, total: 120, seed: 1 })).toBe('b');
   });

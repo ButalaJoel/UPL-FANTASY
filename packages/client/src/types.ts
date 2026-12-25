@@ -324,7 +324,7 @@ export interface CupSummary {
   league: { name: string } | null;
 }
 export interface CupResponse {
-  cup: { name: string; status: string; method: string; startGameweek: number; winnerTeamId: string | null; league: { name: string } | null };
+  cup: { id: string; name: string; status: string; method: string; startGameweek: number; winnerTeamId: string | null; league: { name: string } | null };
   teams: Record<string, { name: string; user: { displayName: string } }>;
   fixtures: {
     id: string;
@@ -340,10 +340,20 @@ export interface CupResponse {
     winnerId: string | null;
     gameweekStatus: string;
   }[];
+  /** The signed-in manager's team, entered or not. */
+  myTeamId: string | null;
+}
+export type CupFixtureRow = CupResponse['fixtures'][number];
+/** A cup I entered, with my latest tie. A null rival is a bye. */
+export interface MyCup {
+  id: string;
+  name: string;
+  status: string;
+  tie: { roundName: string; gameweekNumber: number; rival: string | null; result: 'WON' | 'LOST' | null };
 }
 export interface MyLeaguesResponse {
   leagues: League[];
-  cups: { id: string; name: string; status: string }[];
+  cups: MyCup[];
 }
 
 // ---------------------------------------------------------------------------------------

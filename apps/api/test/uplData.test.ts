@@ -32,4 +32,19 @@ describe('UPL season data files', () => {
     expect(table[0]).toEqual(['NEC FC', 29]);
     expect(pts.get('Kataka FC')).toBe(4);
   });
+
+  it('results to 23 Dec add up to the official table (BUL FC top on 38 points)', () => {
+    const table = new Map<string, { p: number; gd: number; pts: number }>();
+    const add = (club: string, f: number, a: number) => {
+      const t = table.get(club) ?? { p: 0, gd: 0, pts: 0 };
+      table.set(club, { p: t.p + 1, gd: t.gd + f - a, pts: t.pts + (f > a ? 3 : f === a ? 1 : 0) });
+    };
+    // The two 8 Dec matches are in match-reports.json, not here: SC Villa 1-0 NEC, Kigezi 2-2 Ntugasaze.
+    const played = csv('fixtures.csv').filter((f) => f.status === 'played' && f.date <= '2026-12-23').map((f) => [f.home, f.away, Number(f.home_goals), Number(f.away_goals)] as const);
+    for (const [h, a, hg, ag] of [...played, ['SC Villa', 'NEC FC', 1, 0], ['Kigezi Homeboyz FC', 'Ntugasaze FC', 2, 2]] as const) add(h, hg, ag), add(a, ag, hg);
+    expect(table.get('BUL FC')).toEqual({ p: 17, gd: 15, pts: 38 });
+    expect(table.get('NEC FC')).toEqual({ p: 16, gd: 15, pts: 33 });
+    expect(table.get('Vipers SC')).toEqual({ p: 16, gd: 16, pts: 26 });
+    expect(table.get('Kataka FC')).toEqual({ p: 17, gd: -19, pts: 8 });
+  });
 });

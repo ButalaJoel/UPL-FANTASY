@@ -69,6 +69,31 @@ export async function startGameweek(gameweekId: string, userId: string | null) {
   emit('live', 'gameweek:update', { gameweekId: gw.id, status: 'LIVE' });
 }
 
+/**
+ * Starts every gameweek of the real UPL season whose deadline has passed, in order, so line-ups lock
+ * on time even when nobody is tracking the first match. Cheap: safe to call every minute.
+ */
+let starting: Promise<number> | null = null;
+export function startDueGameweeks(now = new Date()) {
+  starting ??= startDue(now).finally(() => (starting = null));
+  return starting;
+}
+
+async function startDue(now: Date) {
+  const due = await prisma.gameweek.findMany({
+    where: { status: 'UPCOMING', deadlineAt: { lte: now }, season: { isCurrent: true, competition: { origin: 'IMPORTED' } } },
+    orderBy: { number: 'asc' },
+    include: { _count: { select: { fixtures: true } } },
+  });
+  for (const gw of due) {
+    await startGameweek(gw.id, null);
+    // Every match was moved to another week: nothing to wait for.
+    if (!gw._count.fixtures) await prisma.gameweek.update({ where: { id: gw.id }, data: { status: 'FINISHED' } });
+    console.log(`gameweeks: ${gw.name} started (deadline passed)`);
+  }
+  return due.length;
+}
+
 export async function maybeFinishGameweek(gameweekId: string) {
   const gw = await prisma.gameweek.findUnique({ where: { id: gameweekId }, include: { fixtures: { select: { status: true } } } });
   if (!gw || gw.status !== 'LIVE' || !gw.fixtures.length) return;
@@ -132,17 +157,23 @@ export async function scheduleH2H(seasonId: string) {
   const live = await prisma.gameweek.findFirst({ where: { seasonId, isCurrent: true } });
   if (!live) return;
   const leagues = await prisma.fantasyLeague.findMany({
-    where: { seasonId, type: 'H2H', startGameweek: { lte: live.number }, h2hMatches: { none: {} } },
-    include: { members: { orderBy: { joinedAt: 'asc' } } },
+    where: { seasonId, type: 'H2H', startGameweek: { lte: live.number } },
+    include: { members: { orderBy: { joinedAt: 'asc' } }, h2hMatches: { select: { gameweekNumber: true, teamAId: true, teamBId: true } } },
   });
   const gws = await prisma.gameweek.findMany({ where: { seasonId }, orderBy: { number: 'asc' } });
   for (const l of leagues) {
-    if (l.members.length < 2) continue;
-    const remaining = gws.filter((g) => g.number >= Math.max(l.startGameweek, live.number));
-    const rounds = roundRobin(l.members.map((m) => m.teamId), remaining.length);
-    await prisma.headToHeadMatch.createMany({
-      data: rounds.flatMap((pairs, i) => pairs.map(([a, b]) => ({ leagueId: l.id, gameweekNumber: remaining[i].number, gameweekId: remaining[i].id, teamAId: a, teamBId: b }))),
-    });
+    // Gameweeks are added during the season as fixtures are published: a league that is already
+    // running carries on its rotation, with the same teams, into the gameweeks it has no matches for.
+    const scheduled = new Set(l.h2hMatches.map((m) => m.gameweekNumber));
+    const playing = new Set(l.h2hMatches.flatMap((m) => [m.teamAId, m.teamBId]));
+    const members = scheduled.size ? l.members.filter((m) => playing.has(m.teamId)) : l.members;
+    if (members.length < 2) continue;
+    const from = scheduled.size ? Math.min(...scheduled) : Math.max(l.startGameweek, live.number);
+    const last = Math.max(0, ...scheduled);
+    const span = gws.filter((g) => g.number >= from);
+    const rounds = roundRobin(members.map((m) => m.teamId), span.length);
+    const data = rounds.flatMap((pairs, i) => (span[i].number <= last ? [] : pairs.map(([a, b]) => ({ leagueId: l.id, gameweekNumber: span[i].number, gameweekId: span[i].id, teamAId: a, teamBId: b }))));
+    if (data.length) await prisma.headToHeadMatch.createMany({ data });
   }
 }
 

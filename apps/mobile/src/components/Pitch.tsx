@@ -89,7 +89,7 @@ export function Pitch({ starters, bench, onSelect, benchLabel = 'Bench' }: { sta
           <Text style={styles.benchLabel}>{benchLabel}</Text>
           <View style={styles.row}>
             {bench.map((s, i) => (
-              <View key={s.key} style={{ alignItems: 'center' }}>
+              <View key={s.key} style={{ alignItems: 'center', flexShrink: 1 }}>
                 <SlotView s={s} onPress={onSelect ? () => onSelect(s.key) : undefined} />
                 <Text style={styles.benchIndex}>{s.position === 'GK' ? 'GK' : `${i}. ${s.position}`}</Text>
               </View>
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   wrap: { borderRadius: 24, overflow: 'hidden' },
   pitch: { backgroundColor: colors.grass, paddingVertical: 18, paddingHorizontal: 4, gap: 14 },
   row: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
-  slot: { width: 70, alignItems: 'center' },
+  slot: { width: 70, flexShrink: 1, alignItems: 'center' },
   shirtWrap: { borderRadius: 30, padding: 2 },
   highlight: { backgroundColor: 'rgba(234,128,35,.6)' },
   isNew: { backgroundColor: 'rgba(18,161,80,.55)' },

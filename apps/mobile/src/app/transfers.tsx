@@ -44,7 +44,7 @@ export default function Transfers() {
   const after = planSquad(squad, plan, data.team.bank);
   const empties = openSlotCount(plan);
   const wcActive = wildcard || info.wildcardActive;
-  const freeLeft = info.unlimited || wcActive ? '∞' : String(Math.max(0, info.freeTransfers - pairs.length));
+  const freeLeft = info.unlimited || wcActive || info.freeHitActive ? '∞' : String(Math.max(0, info.freeTransfers - pairs.length));
   const cost = preview?.cost ?? 0;
   const fixturesOf = (p: Player) => data.upcoming?.[p.clubId] ?? data.squad.find((s) => s.playerId === p.id)?.nextFixtures;
   const slots = planSlots(squad, plan);
@@ -71,8 +71,8 @@ export default function Transfers() {
           <BarStat label="Players" value={`${rules.squad.size - empties}/${rules.squad.size}`} />
         </View>
         <Row style={{ marginTop: 10 }}>
-          <Switch value={wcActive} disabled={info.wildcardActive || info.wildcardsLeft <= 0} onValueChange={setWildcard} trackColor={{ true: colors.gold }} />
-          <Text style={{ color: colors.white, fontWeight: '700', fontSize: 12, flex: 1 }}>Wildcard {info.wildcardActive ? 'active' : `(${info.wildcardsLeft} left)`}</Text>
+          {info.freeHitActive ? null : <Switch value={wcActive} disabled={info.wildcardActive || info.wildcardsLeft <= 0} onValueChange={setWildcard} trackColor={{ true: colors.gold }} />}
+          <Text style={{ color: colors.white, fontWeight: '700', fontSize: 12, flex: 1 }}>{info.freeHitActive ? 'Free Hit active' : `Wildcard ${info.wildcardActive ? 'active' : `(${info.wildcardsLeft} left)`}`}</Text>
           <Pressable onPress={() => setPlan(autoPickPlan(squad, data.team!.bank, plan, pool.data?.players ?? [], rules, pickScore))} disabled={!empties} style={[styles.barBtn, !empties && { opacity: 0.4 }]}>
             <Ionicons name="sparkles-outline" size={13} color={colors.white} />
             <Text style={styles.barBtnText}>Auto pick</Text>
@@ -137,7 +137,7 @@ export default function Transfers() {
               <Text style={{ flex: 1 }} numberOfLines={1}>
                 <Text style={{ color: colors.clay }}>{h.playerOut.lastName}</Text> → <Text style={{ fontWeight: '800' }}>{h.playerIn.lastName}</Text>
               </Text>
-              {h.isWildcard ? <Chip label="WC" color={colors.goldLight} /> : h.cost ? <Chip label={`-${h.cost}`} color={colors.clayLight} textColor={colors.clay} /> : null}
+              {h.isFreeHit ? <Chip label="FH" color={colors.goldLight} /> : h.isWildcard ? <Chip label="WC" color={colors.goldLight} /> : h.cost ? <Chip label={`-${h.cost}`} color={colors.clayLight} textColor={colors.clay} /> : null}
             </Row>
           ))
         ) : (
@@ -217,6 +217,7 @@ export default function Transfers() {
             </View>
           </Row>
           {preview?.wildcard && !info.wildcardActive ? <Notice tone="ok">Your Wildcard will be played: all transfers this gameweek are free.</Notice> : null}
+          {preview?.freeHit ? <Notice tone="ok">{`Free Hit: these signings play ${data.nextGameweek.name} only. After the deadline your saved squad comes back.`}</Notice> : null}
           {preview?.cost ? <Notice tone="warn">{`Each transfer over your free ones costs ${info.hitCost} points.`}</Notice> : null}
           <ErrorView error={makeTransfers.error} />
           <Button

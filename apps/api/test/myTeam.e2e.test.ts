@@ -30,7 +30,7 @@ describe('my team', () => {
       expect(typeof s.player.stats.totalPoints).toBe('number');
     }
     const chips = r.body.chips.map((c: ChipState) => c.chip);
-    expect(chips).toEqual(['WILDCARD', 'BENCH_BOOST', 'TRIPLE_CAPTAIN']);
+    expect(chips).toEqual(['WILDCARD', 'FREE_HIT', 'BENCH_BOOST', 'TRIPLE_CAPTAIN']);
   });
 
   it('plays one chip per gameweek and lets the manager cancel it before the deadline', async () => {

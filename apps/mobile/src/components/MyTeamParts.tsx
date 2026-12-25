@@ -28,13 +28,13 @@ export function FixturePills({ fixtures, max = 3, big }: { fixtures?: UpcomingFi
   );
 }
 
-const CHIP_ICON: Record<string, IconName> = { WILDCARD: 'repeat', BENCH_BOOST: 'layers-outline', TRIPLE_CAPTAIN: 'star-outline' };
+const CHIP_ICON: Record<string, IconName> = { WILDCARD: 'repeat', FREE_HIT: 'flash-outline', BENCH_BOOST: 'layers-outline', TRIPLE_CAPTAIN: 'star-outline' };
 
-/** Wildcard, Bench Boost and Triple Captain cards, each with its state and a Play / Cancel button. */
+/** Wildcard, Free Hit, Bench Boost and Triple Captain cards, each with its state and a Play / Cancel button. */
 export function ChipsBar({ chips, onPress, busy }: { chips: ChipState[] | undefined; onPress: (c: ChipState) => void; busy?: string | null }) {
   if (!chips?.length) return null;
   return (
-    <View style={{ flexDirection: 'row', gap: 8 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {chips.map((c) => {
         const tone = chipTone(c);
         const actionable = c.status === 'AVAILABLE' || (c.status === 'ACTIVE' && c.chip !== 'WILDCARD');
@@ -193,7 +193,7 @@ export function DifficultyKey() {
 const s = StyleSheet.create({
   pill: { borderRadius: 4, paddingHorizontal: 5, paddingVertical: 2 },
   pillText: { fontSize: 10, fontWeight: '800' },
-  chip: { flex: 1, alignItems: 'center', gap: 5, padding: 10, borderRadius: 16, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line },
+  chip: { flexGrow: 1, flexBasis: '45%', alignItems: 'center', gap: 5, padding: 10, borderRadius: 16, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.line },
   chipIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   chipLabel: { fontSize: 12, fontWeight: '800', color: colors.ink },
   chipBtn: { backgroundColor: colors.ink, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },

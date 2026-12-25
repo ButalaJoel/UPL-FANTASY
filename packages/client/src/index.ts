@@ -18,4 +18,5 @@ export * from './share';
 export * from './teamVote';
 export * from './clubAlerts';
 export * from './matchCentre';
+export * from './clubLinks';
 export * from './compare';

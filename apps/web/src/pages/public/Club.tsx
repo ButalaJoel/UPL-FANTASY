@@ -7,6 +7,7 @@ import { Link, useParams } from 'react-router-dom';
 import { AvailabilityFlag } from '../../components/Availability';
 import { ClubCrest, Shirt } from '../../components/brand';
 import { ClubNews } from '../../components/ClubNews';
+import { ClubLinks } from '../../components/ClubLinks';
 import { FixtureRow } from '../../components/FixtureRow';
 import { FollowButton, FormPills, LeagueTable } from '../../components/season';
 import { ShareButton } from '../../components/ShareButton';
@@ -119,6 +120,8 @@ export function ClubPage() {
           )}
         </div>
       </div>
+
+      <ClubLinks clubName={club.name} />
 
       <Tabs
         value={tab}

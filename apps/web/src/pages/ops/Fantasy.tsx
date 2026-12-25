@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { STAT_KEYS, STAT_LABELS, type GameRules } from '@kiwanja/core';
 import { Lock, Play, Plus, Trash2, Unlock } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { cupStatusLabel, useCups } from '@kiwanja/client';
 import { Link } from 'react-router-dom';
 import { ErrorBox, Field, Loading, PageHeader, Tabs } from '../../components/ui';
 import { useAuth } from '../../hooks/auth';
@@ -319,6 +320,8 @@ function LeaguesAdmin() {
   const createLeague = useMutation({ mutationFn: () => api('/ops/fantasy/leagues', { body: lf }), onSuccess: () => qc.invalidateQueries({ queryKey: ['ops', 'leagues'] }) });
   const delLeague = useMutation({ mutationFn: (id: string) => api(`/ops/fantasy/leagues/${id}`, { method: 'DELETE' }), onSuccess: () => qc.invalidateQueries({ queryKey: ['ops', 'leagues'] }) });
   const createCup = useMutation({ mutationFn: () => api<{ id: string }>('/ops/fantasy/cups', { body: { ...cf, leagueId: cf.leagueId || null, startGameweek: cf.startGameweek || upcoming[0]?.number } }), onSuccess: () => qc.invalidateQueries({ queryKey: ['leagues'] }) });
+  const cups = useCups();
+  const delCup = useMutation({ mutationFn: (id: string) => api(`/ops/fantasy/cups/${id}`, { method: 'DELETE' }), onSuccess: () => qc.invalidateQueries({ queryKey: ['leagues'] }) });
   return (
     <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
       <section className="card overflow-x-auto p-4">
@@ -367,6 +370,22 @@ function LeaguesAdmin() {
           </button>
         </section>
         <section className="card space-y-3 p-4">
+          <h3 className="font-display font-bold">Cups</h3>
+          <p className="text-xs text-ink/50">The UPL Fantasy Cup is drawn by itself when a gameweek is locked, unless there is already an overall cup. If you delete it, it is drawn again at the next lock.</p>
+          <ul className="divide-y divide-ink/5 text-sm">
+            {cups.data?.map((c) => (
+              <li key={c.id} className="flex items-center gap-2 py-2">
+                <Link to={`/cups/${c.id}`} className="min-w-0 flex-1 truncate font-semibold hover:text-pitch">
+                  {c.name}
+                </Link>
+                <span className="text-xs text-ink/50">{cupStatusLabel(c)}</span>
+                <button onClick={() => confirm(`Delete ${c.name}? Its ties and results go too.`) && delCup.mutate(c.id)} aria-label={`Delete ${c.name}`}>
+                  <Trash2 className="h-4 w-4 text-clay" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <ErrorBox error={delCup.error} />
           <h3 className="font-display font-bold">New knockout cup</h3>
           <input className="input" placeholder="Cup name" value={cf.name} onChange={(e) => setCf({ ...cf, name: e.target.value })} />
           <select className="input" value={cf.leagueId} onChange={(e) => setCf({ ...cf, leagueId: e.target.value })}>

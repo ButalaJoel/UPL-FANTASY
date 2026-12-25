@@ -16,3 +16,4 @@ export * from './leagues';
 export * from './legal';
 export * from './clubLinks';
 export * from './compare';
+export * from './cup';

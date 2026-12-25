@@ -3,6 +3,13 @@ import { router, Stack } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button, Card, Empty, Loading, Screen, type } from '@/components/ui';
 
+/** Links are web paths; only the ones with a screen of their own open in the app. */
+function appPath(link: string | null): `/match/${string}` | `/cup/${string}` | null {
+  if (link?.startsWith('/match/')) return link as `/match/${string}`;
+  if (link?.startsWith('/cups/')) return `/cup/${link.slice(6)}`;
+  return null;
+}
+
 export default function Notifications() {
   const { data, isLoading, refetch, isRefetching } = useNotifications();
   const { readAll } = useNotificationMutations();
@@ -14,7 +21,7 @@ export default function Notifications() {
       {data?.items.length ? (
         <Card style={{ padding: 0, overflow: 'hidden' }}>
           {data.items.map((n) => (
-            <Pressable key={n.id} disabled={!n.link?.startsWith('/match/')} onPress={() => router.push(n.link as `/match/${string}`)} style={[styles.item, !n.readAt && { backgroundColor: colors.goldLight }]}>
+            <Pressable key={n.id} disabled={!appPath(n.link)} onPress={() => router.push(appPath(n.link)!)} style={[styles.item, !n.readAt && { backgroundColor: colors.goldLight }]}>
               <View style={[styles.dot, !n.readAt && { backgroundColor: colors.clay }]} />
               <View style={{ flex: 1 }}>
                 <Text style={type.h3}>{n.title}</Text>

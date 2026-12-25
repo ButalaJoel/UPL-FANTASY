@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { groupLeagues, inviteLink, inviteMessage, movement, useLeagueByCode, useLeagueMutations, whatsappLink, type League, type LeagueResponse, type StandingsRow } from '@kiwanja/client';
+import { cupStatusLabel, groupLeagues, inviteLink, inviteMessage, movement, myCupLine, useLeagueByCode, useLeagueMutations, whatsappLink, type League, type LeagueResponse, type MyCup, type StandingsRow } from '@kiwanja/client';
 import clsx from 'clsx';
 import { Check, ChevronRight, Copy, Crown, Globe, KeyRound, Link2, Lock, LogOut, MessageCircle, Plus, Settings, Swords, Trophy, Users } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -33,7 +33,7 @@ function LeagueIcon({ l }: { l: League }) {
 export function LeaguesPage() {
   const { user } = useAuth();
   const qc = useQueryClient();
-  const mine = useQuery({ queryKey: ['leagues', 'mine'], queryFn: () => api<{ leagues: League[]; cups: { id: string; name: string; status: string }[] }>('/leagues/mine'), enabled: !!user });
+  const mine = useQuery({ queryKey: ['leagues', 'mine'], queryFn: () => api<{ leagues: League[]; cups: MyCup[] }>('/leagues/mine'), enabled: !!user });
   const pub = useQuery({ queryKey: ['leagues', 'public'], queryFn: () => api<League[]>('/leagues/public') });
   const cups = useQuery({ queryKey: ['leagues', 'cups'], queryFn: () => api<{ id: string; name: string; status: string; startGameweek: number; league: { name: string } | null }[]>('/leagues/cups/all') });
   const [sheet, setSheet] = useState<'create' | 'join' | null>(null);
@@ -164,16 +164,21 @@ export function LeaguesPage() {
               <Trophy className="h-5 w-5 text-gold" /> Cups
             </h2>
             {cups.data?.length ? (
-              cups.data.map((c) => (
-                <Link key={c.id} to={`/cups/${c.id}`} className="flex items-center justify-between border-b border-ink/5 py-2 hover:text-pitch">
-                  <span className="font-semibold">{c.name}</span>
-                  <span className="text-xs text-ink/50">
-                    from GW{c.startGameweek} · {c.status.toLowerCase()}
-                  </span>
-                </Link>
-              ))
+              cups.data.map((c) => {
+                const run = mine.data?.cups.find((x) => x.id === c.id);
+                return (
+                  <Link key={c.id} to={`/cups/${c.id}`} className="flex items-center gap-2 border-b border-ink/5 py-2.5 last:border-0 hover:text-pitch">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-semibold">{c.name}</span>
+                      <span className="block truncate text-xs text-ink/50">{run ? myCupLine(run) : c.league?.name ?? 'All teams'}</span>
+                    </span>
+                    <span className="shrink-0 rounded-full bg-gold-50 px-2 py-0.5 text-[11px] font-bold text-gold-600">{cupStatusLabel(c)}</span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-ink/30" />
+                  </Link>
+                );
+              })
             ) : (
-              <p className="text-sm text-ink/50">Cups start later in the season: a knockout where your gameweek score takes on one rival.</p>
+              <p className="text-sm text-ink/50">The UPL Fantasy Cup is drawn once a gameweek of points is final. Every team is entered automatically.</p>
             )}
           </section>
         </div>
@@ -602,54 +607,6 @@ function H2HView({ h }: { h: H2HData }) {
             ))}
         </div>
       )}
-    </div>
-  );
-}
-
-export function CupPage() {
-  const { id } = useParams();
-  const { data, isLoading, error } = useQuery({
-    queryKey: ['leagues', 'cup', id],
-    queryFn: () =>
-      api<{ cup: { name: string; status: string; method: string; startGameweek: number; winnerTeamId: string | null; league: { name: string } | null }; teams: Record<string, { name: string; user: { displayName: string } }>; fixtures: { id: string; round: number; roundName: string; gameweekNumber: number; teamAId: string | null; teamBId: string | null; seedA: number | null; seedB: number | null; liveA: number | null; liveB: number | null; winnerId: string | null; gameweekStatus: string }[] }>(`/leagues/cups/${id}`),
-  });
-  const [round, setRound] = useState<string>('1');
-  if (isLoading) return <Loading />;
-  if (error || !data) return <ErrorBox error={error} />;
-  const rounds = [...new Set(data.fixtures.map((f) => f.round))];
-  const name = (t: string | null) => (t ? data.teams[t]?.name ?? '?' : 'Bye');
-  return (
-    <div>
-      <PageHeader title={data.cup.name} subtitle={`${data.cup.method === 'SEEDED' ? 'Seeded' : 'Random'} draw · ${data.cup.league?.name ?? 'Overall'} · starts GW${data.cup.startGameweek}`} />
-      {data.cup.winnerTeamId && (
-        <div className="mb-4 flex items-center gap-3 rounded-2xl bg-gold p-4 font-display text-lg font-bold text-ink">
-          <Trophy /> Winner: {name(data.cup.winnerTeamId)}
-        </div>
-      )}
-      <div className="mb-4">
-        <Tabs value={round} onChange={setRound} options={rounds.map((r) => ({ value: String(r), label: data.fixtures.find((f) => f.round === r)!.roundName }))} />
-      </div>
-      <div className="grid gap-3 md:grid-cols-2">
-        {data.fixtures
-          .filter((f) => String(f.round) === round)
-          .map((f) => (
-            <div key={f.id} className="card p-3">
-              <div className="mb-1 text-xs text-ink/50">Gameweek {f.gameweekNumber} · {f.gameweekStatus.toLowerCase()}</div>
-              {[
-                [f.teamAId, f.seedA, f.liveA],
-                [f.teamBId, f.seedB, f.liveB],
-              ].map(([t, seed, score], i) => (
-                <div key={i} className={clsx('flex items-center justify-between py-1', f.winnerId && f.winnerId === t && 'font-bold text-pitch', f.winnerId && f.winnerId !== t && 'text-ink/40')}>
-                  <span>
-                    <span className="mr-2 text-xs text-ink/40">{seed ?? ''}</span>
-                    {name(t as string | null)}
-                  </span>
-                  <span className="font-display tabular-nums">{score ?? '-'}</span>
-                </div>
-              ))}
-            </div>
-          ))}
-      </div>
     </div>
   );
 }

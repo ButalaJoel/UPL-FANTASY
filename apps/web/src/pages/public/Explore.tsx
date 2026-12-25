@@ -3,6 +3,7 @@ import { BarChart3, Database, ListOrdered, Newspaper, Search, Trophy, Users } fr
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ClubCrest } from '../../components/brand';
+import { TeamVoteCard } from '../../components/TeamVoteCard';
 import { PotwVote } from '../../components/PotwVote';
 import { PageHeader } from '../../components/ui';
 import { price } from '../../lib/format';
@@ -76,6 +77,7 @@ export function ExplorePage() {
               ))}
             </div>
           </section>
+          <TeamVoteCard />
           <PotwVote />
         </>
       )}

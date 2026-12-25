@@ -1,5 +1,5 @@
 import cors from 'cors';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -20,6 +20,7 @@ import { footballRouter } from './routes/ops/football.js';
 import { matchesRouter } from './routes/ops/matches.js';
 import { newsAdminRouter } from './routes/ops/news.js';
 import { systemRouter } from './routes/ops/system.js';
+import { renderShell } from './services/sharePreview.js';
 import { publicRouter } from './routes/public.js';
 import { votesRouter } from './routes/votes.js';
 
@@ -70,7 +71,12 @@ export function createApp() {
   const webDist = process.env.WEB_DIST ?? join(dirname(fileURLToPath(import.meta.url)), '../../web/dist');
   if (!config.isTest && existsSync(join(webDist, 'index.html'))) {
     app.use(express.static(webDist, { index: false, maxAge: '1h' }));
-    app.get(/^\/(?!api\/|socket\.io\/).*/, (_req, res) => res.sendFile(join(webDist, 'index.html')));
+    const shell = readFileSync(join(webDist, 'index.html'), 'utf8');
+    // Shared links carry their own title and picture, so WhatsApp and Facebook show a proper card.
+    app.get(/^\/(?!api\/|socket\.io\/).*/, async (req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
+      res.type('html').send(await renderShell(shell, req.path));
+    });
   }
   app.use(errorHandler);
   return app;

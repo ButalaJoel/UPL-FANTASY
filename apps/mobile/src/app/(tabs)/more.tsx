@@ -55,6 +55,7 @@ export default function More() {
       )}
       <Card style={{ padding: 0, overflow: 'hidden' }}>
         {user && <Item icon="notifications-outline" label="Notifications" badge={notes.data?.unread} onPress={() => router.push('/notifications')} />}
+        {user && <Item icon="megaphone-outline" label="Club alerts" detail="Goals, results and news from clubs you follow" onPress={() => router.push('/alerts')} />}
         {user && <Item icon="stats-chart-outline" label="Season history" detail="Points per gameweek" onPress={() => router.push('/history')} />}
         {user && team.data?.team && <Item icon="swap-horizontal" label="Transfers" onPress={() => router.push('/transfers')} />}
         <Item icon="book-outline" label="How to play" detail="UPL Fantasy rules" onPress={() => router.push('/rules' as never)} />

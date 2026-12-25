@@ -13,7 +13,7 @@ import { resetSchema } from '@kiwanja/core';
 export const authRouter = Router();
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: config.isTest ? 10_000 : 50, standardHeaders: true, legacyHeaders: false });
 
-const publicUser = (u: { id: string; email: string; displayName: string; role: string; avatarColor: string; avatarUrl: string | null; favouriteClubId: string | null; followedClubIds?: string[]; followedPlayerIds?: string[]; notifyGoals: boolean; notifyDeadlines: boolean; createdAt: Date }) => ({
+const publicUser = (u: { id: string; email: string; displayName: string; role: string; avatarColor: string; avatarUrl: string | null; favouriteClubId: string | null; followedClubIds?: string[]; followedPlayerIds?: string[]; clubAlertTypes?: string[]; notifyGoals: boolean; notifyDeadlines: boolean; createdAt: Date }) => ({
   id: u.id,
   email: u.email,
   displayName: u.displayName,
@@ -23,6 +23,7 @@ const publicUser = (u: { id: string; email: string; displayName: string; role: s
   favouriteClubId: u.favouriteClubId,
   followedClubIds: u.followedClubIds ?? [],
   followedPlayerIds: u.followedPlayerIds ?? [],
+  clubAlertTypes: u.clubAlertTypes ?? [],
   notifyGoals: u.notifyGoals,
   notifyDeadlines: u.notifyDeadlines,
   createdAt: u.createdAt,
@@ -121,6 +122,7 @@ authRouter.get(
         },
         leaguesOwned: { select: { name: true, code: true, type: true, createdAt: true } },
         fanVotes: { include: { player: { select: { firstName: true, lastName: true } }, gameweek: { select: { number: true } } } },
+        fanTeamVotes: { include: { gameweek: { select: { number: true } } } },
         notifications: true,
         auditLogs: { select: { action: true, createdAt: true } },
       },

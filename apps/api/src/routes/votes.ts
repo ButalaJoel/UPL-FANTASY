@@ -4,6 +4,7 @@ import { prisma } from '../db.js';
 import { requireAuth } from '../lib/auth.js';
 import { ah, badRequest, parse } from '../lib/http.js';
 import { currentSeason } from '../lib/settings.js';
+import { saveTeamVote, teamPoll } from '../services/teamVote.js';
 
 export const votesRouter = Router();
 
@@ -72,5 +73,22 @@ votesRouter.post(
       update: { playerId },
     });
     res.json(await poll(req.user!.id));
+  }),
+);
+
+/** Team of the Week: fans pick a whole eleven from the shortlist. */
+votesRouter.get(
+  '/team-of-the-week',
+  ah(async (req, res) => {
+    res.json(await teamPoll(req.user?.id));
+  }),
+);
+
+votesRouter.post(
+  '/team-of-the-week',
+  requireAuth,
+  ah(async (req, res) => {
+    const { playerIds } = parse(z.object({ playerIds: z.array(z.string().min(1)).length(11) }), req.body);
+    res.json(await saveTeamVote(req.user!.id, playerIds));
   }),
 );

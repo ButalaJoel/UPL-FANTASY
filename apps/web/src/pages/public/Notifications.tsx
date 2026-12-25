@@ -13,7 +13,7 @@ export function NotificationsPage() {
   if (isLoading) return <Loading />;
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader title="Notifications" actions={!!data?.unread && <button className="btn-ghost" onClick={() => readAll.mutate()}>Mark all read</button>} />
+      <PageHeader title="Notifications" actions={<>{!!data?.unread && <button className="btn-ghost" onClick={() => readAll.mutate()}>Mark all read</button>}<Link to="/alerts" className="btn-ghost">Club alerts</Link></>} />
       <div className="card divide-y divide-ink/5">
         {data?.items.length ? (
           data.items.map((n) => (
@@ -34,7 +34,7 @@ export function NotificationsPage() {
             </div>
           ))
         ) : (
-          <Empty icon={<Bell className="h-8 w-8" />} title="Nothing yet">You'll hear from us when your players score, or a gameweek goes live.</Empty>
+          <Empty icon={<Bell className="h-8 w-8" />} title="Nothing yet">You'll hear from us when your players score, a gameweek goes live, or a club you follow plays.</Empty>
         )}
       </div>
     </div>

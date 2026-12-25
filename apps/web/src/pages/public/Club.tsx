@@ -1,17 +1,19 @@
 import { POSITION_LABELS, POSITIONS } from '@kiwanja/core';
-import { useClub, type ClubLeader, type Fixture } from '@kiwanja/client';
+import { shareClub, useClub, type ClubLeader, type Fixture } from '@kiwanja/client';
 import clsx from 'clsx';
-import { ArrowLeft, MapPin, Radio, Users } from 'lucide-react';
+import { ArrowLeft, Bell, MapPin, Radio, Users } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AvailabilityFlag } from '../../components/Availability';
 import { ClubCrest, Shirt } from '../../components/brand';
+import { ClubNews } from '../../components/ClubNews';
 import { FixtureRow } from '../../components/FixtureRow';
 import { FollowButton, FormPills, LeagueTable } from '../../components/season';
+import { ShareButton } from '../../components/ShareButton';
 import { Empty, ErrorBox, Loading, Stat, Tabs } from '../../components/ui';
 import { dateTime, price, time } from '../../lib/format';
 
-type Tab = 'overview' | 'matches' | 'squad' | 'stats';
+type Tab = 'overview' | 'news' | 'matches' | 'squad' | 'stats';
 
 function FormStrip({ clubId, list, upcoming }: { clubId: string; list: (Fixture & { gameweek?: { number: number } | null })[]; upcoming?: boolean }) {
   if (!list.length) return <Empty title={upcoming ? 'No upcoming matches' : 'No results yet'} />;
@@ -76,12 +78,18 @@ export function ClubPage() {
   const coming = data.fixtures.filter((f) => !['FULL_TIME', 'COMPLETED', 'PUBLISHED'].includes(f.status));
   return (
     <div className="space-y-5">
-      <div className="relative overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${club.primaryColor} 0%, ${club.primaryColor} 45%, #0A1F3C 100%)` }}>
+      <div className="relative rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${club.primaryColor} 0%, ${club.primaryColor} 45%, #0A1F3C 100%)` }}>
         <div className="flex items-center justify-between p-4">
           <Link to="/table" className="rounded-full bg-black/20 p-2 hover:bg-black/30" aria-label="Back to the table">
             <ArrowLeft className="h-5 w-5" />
           </Link>
-          <FollowButton kind="club" id={club.id} light />
+          <div className="flex items-center gap-2">
+            <Link to="/alerts" className="rounded-full bg-white/15 p-2 ring-1 ring-white/40 hover:bg-white/25" aria-label="Club alerts" title="Club alerts">
+              <Bell className="h-4 w-4" />
+            </Link>
+            <ShareButton item={shareClub(club)} light />
+            <FollowButton kind="club" id={club.id} light />
+          </div>
         </div>
         <div className="flex flex-col gap-4 px-5 pb-5 sm:flex-row sm:items-center sm:gap-5 sm:px-6 sm:pb-6">
           <div className="flex min-w-0 flex-1 items-center gap-4">
@@ -117,6 +125,7 @@ export function ClubPage() {
         onChange={setTab}
         options={[
           { value: 'overview', label: 'Overview' },
+          { value: 'news', label: 'News' },
           { value: 'matches', label: 'Matches' },
           { value: 'squad', label: `Squad (${data.squad.length})` },
           { value: 'stats', label: 'Stats' },
@@ -124,7 +133,7 @@ export function ClubPage() {
       />
 
       {tab === 'overview' && (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
           <section className="card p-4">
             <h2 className="mb-2 flex items-center gap-2 font-display text-lg font-bold">
               {data.live && <Radio className="h-4 w-4 animate-pulse text-clay" />}
@@ -168,8 +177,10 @@ export function ClubPage() {
         </div>
       )}
 
+      {tab === 'news' && <ClubNews clubId={club.id} clubName={club.name} />}
+
       {tab === 'matches' && (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-5 lg:grid-cols-2 [&>*]:min-w-0">
           <section className="card p-3">
             <h2 className="mb-1 px-2 font-display text-lg font-bold">Fixtures</h2>
             {coming.length ? coming.map((f) => <div key={f.id}><div className="px-2 pt-2 text-[11px] font-semibold uppercase text-ink/40">{dateTime(f.kickoffAt)}</div><FixtureRow f={f} /></div>) : <Empty title="No fixtures left" />}

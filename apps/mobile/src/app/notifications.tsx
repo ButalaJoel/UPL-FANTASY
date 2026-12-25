@@ -1,4 +1,4 @@
-import { ago, colors, useNotificationMutations, useNotifications } from '@kiwanja/client';
+import { ago, colors, mobilePath, useNotificationMutations, useNotifications } from '@kiwanja/client';
 import { router, Stack } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button, Card, Empty, Loading, Screen, type } from '@/components/ui';
@@ -10,11 +10,12 @@ export default function Notifications() {
   return (
     <Screen onRefresh={refetch} refreshing={isRefetching}>
       <Stack.Screen options={{ title: 'Notifications' }} />
+      <Button variant="ghost" icon="options-outline" title="Club alerts" onPress={() => router.push('/alerts')} />
       {!!data?.unread && <Button variant="ghost" icon="checkmark-done" title="Mark all read" onPress={() => readAll.mutate()} />}
       {data?.items.length ? (
         <Card style={{ padding: 0, overflow: 'hidden' }}>
           {data.items.map((n) => (
-            <Pressable key={n.id} disabled={!n.link?.startsWith('/match/')} onPress={() => router.push(n.link as `/match/${string}`)} style={[styles.item, !n.readAt && { backgroundColor: colors.goldLight }]}>
+            <Pressable key={n.id} disabled={!mobilePath(n.link)} onPress={() => router.push(mobilePath(n.link) as never)} style={[styles.item, !n.readAt && { backgroundColor: colors.goldLight }]}>
               <View style={[styles.dot, !n.readAt && { backgroundColor: colors.clay }]} />
               <View style={{ flex: 1 }}>
                 <Text style={type.h3}>{n.title}</Text>
@@ -26,7 +27,7 @@ export default function Notifications() {
         </Card>
       ) : (
         <Empty title="Nothing yet" icon="notifications-outline">
-          You'll hear from us when your players score, or a gameweek goes live.
+          You'll hear from us when your players score, a gameweek goes live, or a club you follow plays.
         </Empty>
       )}
     </Screen>

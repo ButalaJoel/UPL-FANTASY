@@ -1,10 +1,11 @@
-import { colors, date, dateTime, price, usePlayer } from '@kiwanja/client';
+import { colors, date, dateTime, price, sharePlayer, usePlayer } from '@kiwanja/client';
 import { PLAYER_STATUS_LABEL, POSITION_LABELS } from '@kiwanja/core';
 import { AvailabilityBanner } from '@/components/Availability';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ClubCrest, Shirt } from '@/components/brand';
 import { FollowButton } from '@/components/Season';
+import { ShareButton } from '@/components/ShareButton';
 import { Card, Chip, ErrorView, Loading, OriginChip, Row, Screen, SectionTitle, Stat, StatGrid, type } from '@/components/ui';
 
 export default function PlayerScreen() {
@@ -15,7 +16,7 @@ export default function PlayerScreen() {
   const { player: p, stats: s } = data;
   return (
     <Screen onRefresh={refetch} refreshing={isRefetching}>
-      <Stack.Screen options={{ title: p.lastName }} />
+      <Stack.Screen options={{ title: p.lastName, headerRight: () => <ShareButton item={sharePlayer(p)} light compact /> }} />
       <View style={[styles.hero, { backgroundColor: p.club.primaryColor }]}>
         <View style={styles.heroShade} />
         <Shirt primary={p.club.primaryColor} secondary={p.club.secondaryColor} gk={p.position === 'GK'} size={72} />

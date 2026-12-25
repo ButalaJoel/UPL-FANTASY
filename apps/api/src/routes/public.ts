@@ -5,6 +5,7 @@ import { prisma } from '../db.js';
 import { ah, notFound } from '../lib/http.js';
 import { currentSeason, getGameRules, getScoringRules } from '../lib/settings.js';
 import { currentGameweek, nextGameweek } from '../services/gameweeks.js';
+import { matchContext } from '../services/matchContext.js';
 import { matchState } from '../services/matchState.js';
 import { aggregateOrEmpty, playerAggregates } from '../services/playerStats.js';
 
@@ -235,6 +236,14 @@ publicRouter.get(
     const state = await matchState(req.params.id);
     // Public view: hide internal assignment details.
     res.json({ ...state, assignments: undefined, events: state.events.map((e) => ({ ...e, recordedBy: undefined, verifications: e.verifications.map((v) => ({ decision: v.decision, createdAt: v.createdAt })) })) });
+  }),
+);
+
+/** What surrounds a match: form, table places, earlier meetings, players to watch and club news. */
+publicRouter.get(
+  '/matches/:id/context',
+  ah(async (req, res) => {
+    res.json(await matchContext(req.params.id));
   }),
 );
 

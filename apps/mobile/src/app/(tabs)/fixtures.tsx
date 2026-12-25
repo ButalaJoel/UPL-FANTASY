@@ -1,5 +1,5 @@
 import type React from 'react';
-import { colors, dateTime, dayLabel, useAuth, useFixtures, useGameweeks, useMeta, useSeasonStats, useTable, type Fixture, type SeasonStatsRow } from '@kiwanja/client';
+import { colors, dateTime, dayLabel, shareTable, useAuth, useFixtures, useGameweeks, useMeta, useSeasonStats, useTable, type Fixture, type SeasonStatsRow } from '@kiwanja/client';
 import { POSITIONS, type Position } from '@kiwanja/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
@@ -7,6 +7,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { ClubCrest } from '@/components/brand';
 import { CompetitionBar, LeagueTable } from '@/components/Season';
 import { FixtureRow } from '@/components/FixtureRow';
+import { ShareButton } from '@/components/ShareButton';
 import { Button, Card, Empty, Ionicons, inputStyle, Loading, Screen, Segmented, type } from '@/components/ui';
 
 type View_ = 'fixtures' | 'table' | 'stats';
@@ -47,7 +48,10 @@ function TableView({ seg }: { seg: React.ReactNode }) {
         <Loading />
       ) : (
         <Card style={{ paddingHorizontal: 8 }}>
-          <Text style={[type.label, { marginLeft: 8, marginBottom: 6 }]}>StarTimes UPL {data.season}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginLeft: 8, marginBottom: 6 }}>
+            <Text style={type.label}>StarTimes UPL {data.season}</Text>
+            <ShareButton item={shareTable(data.season)} />
+          </View>
           <LeagueTable rows={data.rows} highlight={user?.favouriteClubId} showForm />
         </Card>
       )}

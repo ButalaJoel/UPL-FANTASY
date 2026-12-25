@@ -1,3 +1,4 @@
+import { CLUB_ALERT_KEYS } from './clubAlerts.js';
 import { z } from 'zod';
 import { POSITIONS, RECORD_ORIGINS } from './football.js';
 import { ROLES } from './permissions.js';
@@ -20,6 +21,7 @@ export const profileSchema = z.object({
   favouriteClubId: z.string().nullable().optional(),
   notifyGoals: z.boolean().optional(),
   notifyDeadlines: z.boolean().optional(),
+  clubAlertTypes: z.array(z.enum(CLUB_ALERT_KEYS)).max(CLUB_ALERT_KEYS.length).optional(),
 });
 export const changePasswordSchema = z.object({ currentPassword: z.string().min(1), newPassword: z.string().min(8).max(128) });
 

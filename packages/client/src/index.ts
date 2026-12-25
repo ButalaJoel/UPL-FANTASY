@@ -14,3 +14,7 @@ export * from './fantasyHub';
 export * from './myTeam';
 export * from './leagues';
 export * from './legal';
+export * from './share';
+export * from './teamVote';
+export * from './clubAlerts';
+export * from './matchCentre';

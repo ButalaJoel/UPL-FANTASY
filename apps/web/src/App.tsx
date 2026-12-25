@@ -7,6 +7,8 @@ import { Loading } from './components/ui';
 import { useAuth } from './hooks/auth';
 import { useMeta } from './hooks/data';
 import { ForgotPage, LoginPage, RegisterPage, ResetPage } from './pages/public/Auth';
+import { ClubAlertsPage } from './pages/public/ClubAlerts';
+import { TeamOfTheWeekPage } from './pages/public/TeamOfTheWeek';
 import { ClubPage } from './pages/public/Club';
 import { TablePage } from './pages/public/Table';
 import { DataStoryPage } from './pages/public/DataStory';
@@ -97,6 +99,8 @@ export function App() {
         <Route path="privacy" element={<PrivacyPolicyPage />} />
         <Route path="cookies" element={<CookiePolicyPage />} />
         <Route path="privacy-settings" element={<PrivacySettingsPage />} />
+        <Route path="team-of-the-week" element={<TeamOfTheWeekPage />} />
+        <Route path="alerts" element={<RequireAuth><ClubAlertsPage /></RequireAuth>} />
         <Route path="clubs/:id" element={<ClubPage />} />
         <Route path="leagues" element={<LeaguesPage />} />
         <Route path="leagues/join/:code" element={<JoinByLinkPage />} />

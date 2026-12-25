@@ -11,3 +11,4 @@ export * from './availability.js';
 export * from './news.js';
 export * from './standings.js';
 export * from './fantasyHub.js';
+export * from './clubAlerts.js';

@@ -18,6 +18,7 @@ import type { AuthUser } from '../lib/auth.js';
 import { HttpError, badRequest, conflict, forbidden, notFound } from '../lib/http.js';
 import { emit } from '../lib/realtime.js';
 import { onGameweekActivity } from './gameweeks.js';
+import { alertEventRemoved, alertMatchEvent } from './clubAlerts.js';
 import { matchState } from './matchState.js';
 import { recomputeFixture } from './scoringPipeline.js';
 
@@ -154,6 +155,7 @@ export async function createEvent(user: AuthUser, fixtureId: string, input: Even
   if (input.code === 'MATCH_START' || input.code === 'FULL_TIME') await onGameweekActivity(fixture.gameweekId);
   await afterChange(fixtureId, event, 'created');
   await notifyOwners(event);
+  await alertMatchEvent(event);
   return { event, outcome: 'created' };
 }
 
@@ -199,6 +201,7 @@ export async function resolveEvent(user: AuthUser, eventId: string, decision: 'V
     return ev;
   });
   await afterChange(event.fixtureId, updated, decision === 'VERIFY' ? 'verified' : 'removed');
+  if (decision !== 'VERIFY') await alertEventRemoved(updated);
   return updated;
 }
 

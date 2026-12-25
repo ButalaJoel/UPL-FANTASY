@@ -94,7 +94,10 @@ export function ProfilePage() {
         </div>
       </div>
       <section className="card mt-6 overflow-x-auto p-4">
-        <h2 className="mb-2 font-display text-lg font-bold">Season history</h2>
+        <div className="mb-2 flex items-baseline justify-between">
+          <h2 className="font-display text-lg font-bold">Season history</h2>
+          <Link to="/seasons" className="text-sm font-semibold text-pitch">Past seasons</Link>
+        </div>
         <table className="table">
           <thead>
             <tr>

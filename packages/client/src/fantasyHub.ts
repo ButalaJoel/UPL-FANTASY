@@ -70,6 +70,38 @@ export function dreamWeek(weeks: DreamWeek[], number: number | null) {
   return { week: weeks[i] ?? null, previous: weeks[i - 1]?.number ?? null, next: weeks[i + 1]?.number ?? null };
 }
 
+// ---------- Past seasons ----------
+
+export interface MySeason {
+  seasonId: string;
+  season: string;
+  finished: boolean;
+  teamName: string;
+  points: number;
+  rank: number;
+  managers: number;
+}
+export interface PastSeason {
+  id: string;
+  name: string;
+  managers: number;
+  podium: { rank: number; teamName: string; manager: { displayName: string; avatarColor: string; avatarUrl: string | null }; points: number }[];
+  cups: { id: string; name: string; teamName: string; manager: string }[];
+  dreamTeam: DreamXI | null;
+}
+export interface PastSeasons {
+  /** The season being played now, if any. */
+  current: string | null;
+  mine: MySeason[];
+  seasons: PastSeason[];
+}
+
+export const usePastSeasons = () => useQuery({ queryKey: ['fantasy', 'seasons'], queryFn: () => api<PastSeasons>('/fantasy/seasons'), staleTime: 60_000 });
+
+/** Shown until a first season has finished. */
+export const noPastSeasons = (current: string | null) =>
+  current ? `${current} is our first season. When it ends, its champions, cup winner and Dream Team are kept here.` : 'When a season ends, its champions, cup winner and Dream Team are kept here.';
+
 /** Fixture difficulty colours, 1 (easy, green) to 5 (hard, deep red), with readable text on each. */
 export const DIFFICULTY_COLORS: Record<number, { bg: string; fg: string; label: string }> = {
   1: { bg: '#0A6E36', fg: '#FFFFFF', label: 'Very easy' },

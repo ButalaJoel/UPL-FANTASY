@@ -103,6 +103,7 @@ export default function RootLayout() {
           <Stack.Screen name="player/[id]" options={{ title: 'Player' }} />
           <Stack.Screen name="players" options={{ title: 'Players' }} />
           <Stack.Screen name="compare" options={{ title: 'Compare players' }} />
+          <Stack.Screen name="seasons" options={{ title: 'Past seasons' }} />
           <Stack.Screen name="dream-team" options={{ title: 'Dream Team' }} />
           <Stack.Screen name="create-team" options={{ title: 'Pick your squad' }} />
           <Stack.Screen name="transfers" options={{ title: 'Transfers' }} />

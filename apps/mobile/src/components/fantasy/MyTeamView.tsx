@@ -67,7 +67,7 @@ export function MyTeamView({ seg }: { seg?: React.ReactNode }) {
         </T>
         <View style={styles.heroGrid}>
           <HeroStat label="Squad value" value={price(data.squadValue)} hint={`Bank ${price(t.bank)}`} />
-          <HeroStat label="Free transfers" value={info.unlimited ? '∞' : String(t.freeTransfers)} hint={info.unlimited ? 'Unlimited for now' : `then -${info.hitCost} pts`} />
+          <HeroStat label="Free transfers" value={info.unlimited || info.freeHitActive ? '∞' : String(t.freeTransfers)} hint={info.freeHitActive ? 'Free Hit active' : info.unlimited ? 'Unlimited for now' : `then -${info.hitCost} pts`} />
         </View>
         {data.nextGameweek ? (
           <View style={styles.deadline}>

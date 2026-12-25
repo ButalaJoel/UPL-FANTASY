@@ -1,5 +1,6 @@
 /** React Query hooks for every screen. Both apps use these, so a fix here lands everywhere. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { Chip } from '@kiwanja/core';
 import { useAuth } from './auth';
 import { api } from './api';
 import { setCurrency } from './format';
@@ -99,7 +100,7 @@ export function useFantasyMutations() {
       onSuccess: refresh,
     }),
     makeTransfers: useMutation({ mutationFn: (b: TransferRequest) => api('/fantasy/transfers', { body: b }), onSuccess: refresh }),
-    setChip: useMutation({ mutationFn: (b: { chip: 'BENCH_BOOST' | 'TRIPLE_CAPTAIN'; active: boolean }) => api<ChipState[]>('/fantasy/chips', { body: b }), onSuccess: refresh }),
+    setChip: useMutation({ mutationFn: (b: { chip: Chip; active: boolean }) => api<ChipState[]>('/fantasy/chips', { body: b }), onSuccess: refresh }),
   };
 }
 

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { POSITIONS, RECORD_ORIGINS } from './football.js';
+import { CHIPS } from './rules.js';
 import { ROLES } from './permissions.js';
 import { STAT_KEYS } from './stats.js';
 
@@ -122,7 +123,7 @@ export const transferSubmitSchema = z.object({
 });
 
 export const chipSubmitSchema = z.object({
-  chip: z.enum(['BENCH_BOOST', 'TRIPLE_CAPTAIN']),
+  chip: z.enum(CHIPS),
   active: z.boolean(),
 });
 

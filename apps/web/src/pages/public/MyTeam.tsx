@@ -53,7 +53,7 @@ export function MyTeamPage() {
         <div className="relative mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <HeroStat label={gwName} value={data.live?.score?.net ?? '-'} hint={data.live ? 'Live points' : 'Starts at the deadline'} />
           <HeroStat label="Squad value" value={price(data.squadValue)} hint={`Bank ${price(t.bank)}`} />
-          <HeroStat label="Free transfers" value={data.transfersInfo.unlimited ? '∞' : t.freeTransfers} hint={data.transfersInfo.unlimited ? 'Unlimited until your first deadline' : `then -${data.transfersInfo.hitCost} pts each`} />
+          <HeroStat label="Free transfers" value={data.transfersInfo.unlimited || data.transfersInfo.freeHitActive ? '∞' : t.freeTransfers} hint={data.transfersInfo.freeHitActive ? 'Free Hit active' : data.transfersInfo.unlimited ? 'Unlimited until your first deadline' : `then -${data.transfersInfo.hitCost} pts each`} />
           <HeroStat label={data.nextGameweek ? `${data.nextGameweek.name} deadline` : 'Deadline'} value={data.nextGameweek ? <Countdown to={data.nextGameweek.deadlineAt} /> : '-'} hint={data.nextGameweek ? dateTime(data.nextGameweek.deadlineAt) : 'Season complete'} />
         </div>
       </section>
@@ -345,6 +345,11 @@ function PickTeam({ data }: { data: MyTeamResponse }) {
       <div className="space-y-3">
         <ChipsBar chips={data.chips} busy={chip.isPending ? chip.variables?.chip : null} onToggle={(c) => (c.status === 'ACTIVE' ? chip.mutate(c) : setChipAsk(c))} />
         <ActiveChipBanner chip={active} />
+        {active?.chip === 'FREE_HIT' && (
+          <Link to="/transfers" className="btn-dark w-full">
+            <Repeat className="h-4 w-4" /> Make your Free Hit transfers
+          </Link>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-ink/60">{swapFrom ? '' : 'Click a player to pick your captain or make a substitution.'}</p>
           <ViewToggle value={mode} onChange={setMode} />

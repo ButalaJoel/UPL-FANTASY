@@ -1,5 +1,5 @@
 import type React from 'react';
-import { CHIP_INFO } from '@kiwanja/core';
+import { CHIP_INFO, type Chip } from '@kiwanja/core';
 import {
   activeChip,
   applyFormation,
@@ -248,6 +248,7 @@ export function PickTeam({ data }: { data: MyTeamResponse }) {
     <View style={{ gap: 12 }}>
       <ChipsBar chips={data.chips} onPress={onChip} busy={setChip.isPending ? setChip.variables?.chip : null} />
       {active ? <Notice tone="ok">{`${active.label} is active. ${active.help}`}</Notice> : null}
+      {active?.chip === 'FREE_HIT' ? <Button variant="dark" icon="repeat" title="Make your Free Hit transfers" onPress={() => router.push('/transfers')} /> : null}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
         {rules.formations.map((f) => (
           <Pressable key={f} onPress={() => setDraft(applyFormation(draft, f, rules))} style={[styles.formation, f === formation && { backgroundColor: colors.pitch, borderColor: colors.pitch }]}>
@@ -307,7 +308,7 @@ export function PickTeam({ data }: { data: MyTeamResponse }) {
             <Text style={type.body}>{chipAsk.help}</Text>
             <Text style={type.small}>It will be used in {data.nextGameweek?.name}. You can cancel it before the deadline. Each chip can be played once a season, and only one chip per gameweek.</Text>
             <ErrorView error={setChip.error} />
-            <Button variant="gold" title={`Play ${chipAsk.label}`} loading={setChip.isPending} onPress={() => setChip.mutate({ chip: chipAsk.chip as 'BENCH_BOOST' | 'TRIPLE_CAPTAIN', active: true }, { onSuccess: () => setChipAsk(null) })} />
+            <Button variant="gold" title={`Play ${chipAsk.label}`} loading={setChip.isPending} onPress={() => setChip.mutate({ chip: chipAsk.chip as Chip, active: true }, { onSuccess: () => setChipAsk(null) })} />
           </View>
         )}
       </Sheet>

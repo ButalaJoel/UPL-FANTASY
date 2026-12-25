@@ -35,6 +35,15 @@
         "https://upl.co.ug/wp-json/sportspress/v2/events"
       ],
       "used_for": "Players, positions and season stats (when scripts/fetch-upl-squads.mjs is run). Its table matches the results in fixtures.csv (NEC FC 29 points). Results from 7 to 23 December 2026 and fixtures from 28 December 2026 to 5 January 2027. All results add up exactly to its table on 24 December (BUL FC top on 38 points). The running app reads new fixtures, results and match sheets from here by itself (apps/api/src/services/resultsImport.ts)."
+    },
+    "home-grounds": {
+      "name": "Home grounds and official club links",
+      "urls": [
+        "https://kawowo.com/2026/08/24/here-are-the-10-stadiums-approved-to-host-2026-27-upl-first-round-matches/",
+        "https://kitarafc.ug/",
+        "https://lugazifc.com/event/blacks-power-fc-vs-lugazi-fc/"
+      ],
+      "used_for": "Home grounds missing from the fixture list (Kawowo, 24 Aug 2026), Kitara's return to Hoima (club, 23 Dec 2026) and Blacks Power in Lira (match page, 13 Dec 2026)."
     }
   },
   "knownDisagreements": [

@@ -1,6 +1,6 @@
 import { DIFFICULTY_COLORS, deadlineChecklist, playerShortName, useAuth, useFantasyHub, useMyLeagues, useMyTeam, useNewsFeed, useOverall, useSetPieces, useVideoFeed, type FantasyHub, type HubPlayer } from '@kiwanja/client';
 import clsx from 'clsx';
-import { AlertTriangle, Bell, CalendarDays, Gift, HelpCircle, PlayCircle, Target, ArrowDownRight, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Crown, Info, LineChart, Shirt, Star, Tag, Trophy, Users } from 'lucide-react';
+import { AlertTriangle, Bell, CalendarDays, Gift, GitCompareArrows, HelpCircle, PlayCircle, Target, ArrowDownRight, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Crown, Info, LineChart, Shirt, Star, Tag, Trophy, Users } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Avatar, ClubCrest, LogoMark } from '../../components/brand';
@@ -17,6 +17,7 @@ const LINKS = [
   { to: '/leagues', label: 'Leagues', icon: Trophy },
   { to: '/fixtures', label: 'Fixtures', icon: CalendarDays },
   { to: '/players', label: 'Prices', icon: Tag },
+  { to: '/compare', label: 'Compare', icon: GitCompareArrows },
   { to: '/stats', label: 'Player stats', icon: LineChart },
   { to: '/set-pieces', label: 'Set pieces', icon: Target },
   { to: '/prizes', label: 'Prizes', icon: Gift },

@@ -5,7 +5,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ClubCrest, Shirt } from '@/components/brand';
 import { FollowButton } from '@/components/Season';
-import { Card, Chip, ErrorView, Loading, OriginChip, Row, Screen, SectionTitle, Stat, StatGrid, type } from '@/components/ui';
+import { Button, Card, Chip, ErrorView, Loading, OriginChip, Row, Screen, SectionTitle, Stat, StatGrid, type } from '@/components/ui';
 
 export default function PlayerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -43,6 +43,7 @@ export default function PlayerScreen() {
           </View>
         </View>
       </View>
+      <Button variant="ghost" icon="git-compare-outline" title={`Compare ${p.lastName || p.firstName} with another player`} onPress={() => router.push({ pathname: '/compare', params: { a: p.id } })} />
       <StatGrid>
         <Stat accent label="Total points" value={s.totalPoints} hint={`${s.confirmedPoints} confirmed`} />
         <Stat label="Form" value={s.form} hint="avg last 3" />

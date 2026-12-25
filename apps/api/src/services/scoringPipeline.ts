@@ -53,6 +53,8 @@ async function recomputeFixtureInner(fixtureId: string): Promise<string | null> 
     getScoringRules(),
     getGameRules(),
   ]);
+  // A result stored as a score only (no line-ups or events) has nothing to derive: keep its score.
+  if (fixture.status === 'PUBLISHED' && !fixture.events.length && !fixture.squad.length) return fixture.gameweekId;
   const status = fixture.status as MatchStatus;
   const started = LIVE_STATUSES.includes(status) || FINISHED_STATUSES.includes(status);
   const finished = FINISHED_STATUSES.includes(status);

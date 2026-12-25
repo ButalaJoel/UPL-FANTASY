@@ -158,6 +158,10 @@ async function main() {
   const gwByWeek = new Map<number, (typeof gameweeks)[number]>();
   for (const g of gameweeks) for (const f of g.fixtures) gwByWeek.set(weekOf(f.kickoffAt), g);
 
+  // Once the automatic import from upl.co.ug works, it decides kick-off times, not this file.
+  const auto = (await prisma.appSetting.findUnique({ where: { key: 'resultsImport' } }))?.value as { enabled?: boolean; lastSuccessAt?: string | null } | undefined;
+  const siteDecides = !!auto?.lastSuccessAt && auto.enabled !== false;
+
   let results = 0;
   let moved = 0;
   let added = 0;
@@ -200,10 +204,10 @@ async function main() {
       });
       if (near.gameweekId) touchedGw.add(near.gameweekId);
       results++;
-    } else if (status === 'scheduled' && near.kickoffAt.getTime() !== kickoff.getTime() && weekOf(near.kickoffAt) === weekOf(kickoff)) {
+    } else if (!siteDecides && status === 'scheduled' && near.kickoffAt.getTime() !== kickoff.getTime() && weekOf(near.kickoffAt) === weekOf(kickoff)) {
       await prisma.fixture.update({ where: { id: near.id }, data: { kickoffAt: kickoff } });
       moved++;
-    } else if (status === 'postponed') {
+    } else if (!siteDecides && status === 'postponed') {
       await prisma.fixture.update({ where: { id: near.id }, data: { status: 'POSTPONED' } });
     }
   }

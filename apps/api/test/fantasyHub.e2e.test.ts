@@ -3,6 +3,7 @@ import request from 'supertest';
 import { afterAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/db.js';
+import { applyProvisionalSetPieces, setPieces } from '../src/services/fantasyHub.js';
 
 const app = createApp();
 afterAll(() => prisma.$disconnect());
@@ -50,12 +51,32 @@ describe('deadline reminders', () => {
 });
 
 describe('set pieces and prizes', () => {
-  it('lists every club and shows placeholder prizes until they are confirmed', async () => {
+  it('lists every club and shows the season and weekly prizes', async () => {
     const sp = await request(app).get('/api/fantasy/set-pieces');
     expect(sp.status).toBe(200);
     expect(sp.body.clubs).toHaveLength(await prisma.club.count());
     const pr = await request(app).get('/api/fantasy/prizes');
-    expect(pr.body.items.length).toBeGreaterThan(0);
+    expect(pr.body.items.map((i: { prize: string }) => i.prize)).toEqual(['UGX 1,000,000', 'UGX 500,000', 'UGX 250,000', 'A team jersey, every week']);
+  });
+
+  it('fills provisional takers without touching clubs set in Data Ops', async () => {
+    const [a, b] = await prisma.club.findMany({ where: { players: { some: { active: true } } }, include: { players: { where: { active: true } } }, take: 2 });
+    const name = (p: { firstName: string; lastName: string }) => `${p.firstName} ${p.lastName}`;
+    const row = (c: typeof a, n: string) => ({ clubId: c.id, penalties: [n], freeKicks: [n], corners: [n], note: null });
+    const token = (await request(app).post('/api/auth/login').send({ email: 'admin@uplfantasy.test', password: 'uplfantasy123' })).body.token as string;
+    await request(app).put(`/api/ops/fantasy/set-pieces/${a.id}`).set({ Authorization: `Bearer ${token}` }).send({ penalties: [a.players[1].id] });
+
+    const rows = [row(a, name(a.players[0])), row(b, name(b.players[0]))];
+    expect(await applyProvisionalSetPieces(rows)).toEqual({ filled: 1, kept: 1, missing: [] });
+    const first = await setPieces();
+    expect(first.clubs.find((c) => c.club.id === a.id)).toMatchObject({ provisional: false, penalties: [{ id: a.players[1].id }], corners: [] });
+    expect(first.clubs.find((c) => c.club.id === b.id)).toMatchObject({ provisional: true, corners: [{ id: b.players[0].id }] });
+    await applyProvisionalSetPieces(rows);
+    expect((await setPieces()).updatedAt).toEqual(first.updatedAt); // nothing changed, nothing written
+
+    expect((await applyProvisionalSetPieces([row(b, 'Nobody Here')])).missing).toEqual(['Nobody Here']);
+    expect((await setPieces()).clubs.find((c) => c.club.id === b.id)).toMatchObject({ provisional: false, penalties: [] });
+    await prisma.appSetting.deleteMany({ where: { key: 'fantasy.setPieces' } });
   });
 
   it('only lets fantasy admins set takers, and only from the club', async () => {

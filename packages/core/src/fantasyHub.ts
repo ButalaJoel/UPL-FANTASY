@@ -55,6 +55,8 @@ export const setPieceTakersSchema = z.object({
   freeKicks: z.array(z.string()).max(3).default([]),
   corners: z.array(z.string()).max(3).default([]),
   note: z.string().max(200).nullish(),
+  /** A pick from season stats that no analyst has checked yet. Saving a club in Data Ops clears it. */
+  provisional: z.boolean().optional(),
 });
 export type SetPieceTakers = z.infer<typeof setPieceTakersSchema>;
 
@@ -70,14 +72,14 @@ export const fantasyPrizesSchema = z.object({
 });
 export type FantasyPrizes = z.infer<typeof fantasyPrizesSchema>;
 
-/** Shown until the league and its sponsors confirm the real prizes in Data Ops. */
+/** The organiser's prizes. Used until a different list is saved in Data Ops > Fantasy > Prizes. */
 export const DEFAULT_FANTASY_PRIZES: FantasyPrizes = {
-  intro: 'Prizes for the best UPL Fantasy managers, given out with the league and its partners.',
+  intro: 'Cash for the top three managers of the season, and a team jersey to be won every gameweek.',
   confirmed: false,
   items: [
-    { title: 'Season champion', prize: 'Grand prize and a trophy at the UPL awards', detail: 'Highest total points at the end of the season.' },
-    { title: 'Runners-up', prize: 'Prizes for 2nd and 3rd place', detail: 'Second and third in the overall league.' },
-    { title: 'Manager of the Month', prize: 'Monthly prize', detail: 'Most points across the gameweeks of each month.' },
-    { title: 'Gameweek winner', prize: 'Match tickets and league merchandise', detail: 'Highest score in a single gameweek.' },
+    { title: 'Season winner', prize: 'UGX 1,000,000', detail: 'Most points in the overall league at the end of the season.' },
+    { title: 'Runner-up', prize: 'UGX 500,000', detail: 'Second in the overall league at the end of the season.' },
+    { title: 'Third place', prize: 'UGX 250,000', detail: 'Third in the overall league at the end of the season.' },
+    { title: 'Gameweek winner', prize: 'A team jersey, every week', detail: 'Highest score in the gameweek.' },
   ],
 };

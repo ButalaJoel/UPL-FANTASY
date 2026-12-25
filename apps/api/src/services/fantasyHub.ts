@@ -1,4 +1,5 @@
 import { bestXI, DEFAULT_FANTASY_PRIZES, fantasyPrizesSchema, fixtureDifficulty, setPieceTakersSchema, type FantasyPrizes, type SetPieceTakers } from '@kiwanja/core';
+import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import { prisma } from '../db.js';
 import { badRequest } from '../lib/http.js';
@@ -131,7 +132,7 @@ export async function setPieces() {
   const list = (xs: string[] | undefined) => (xs ?? []).flatMap((id) => (byId.get(id) ? [byId.get(id)!] : []));
   return {
     updatedAt,
-    clubs: clubs.map((club) => ({ club, penalties: list(value[club.id]?.penalties), freeKicks: list(value[club.id]?.freeKicks), corners: list(value[club.id]?.corners), note: value[club.id]?.note ?? null })),
+    clubs: clubs.map((club) => ({ club, penalties: list(value[club.id]?.penalties), freeKicks: list(value[club.id]?.freeKicks), corners: list(value[club.id]?.corners), note: value[club.id]?.note ?? null, provisional: value[club.id]?.provisional ?? false })),
   };
 }
 
@@ -140,8 +141,55 @@ export async function saveSetPieces(clubId: string, takers: SetPieceTakers, user
   const ids = [...takers.penalties, ...takers.freeKicks, ...takers.corners];
   const wrong = await prisma.player.count({ where: { id: { in: ids }, clubId: { not: clubId } } });
   if (wrong) throw badRequest('Set-piece takers must play for the club');
-  value[clubId] = takers;
+  value[clubId] = { ...takers, provisional: false }; // a person has checked it now
   await prisma.appSetting.upsert({ where: { key: SET_PIECES_KEY }, create: { key: SET_PIECES_KEY, value, updatedById: userId }, update: { value, updatedById: userId } });
+}
+
+export interface ProvisionalTakers {
+  clubId: string;
+  /** Full names, first choice first. */
+  penalties: string[];
+  freeKicks: string[];
+  corners: string[];
+  note: string | null;
+}
+
+/**
+ * Fills in provisional takers (data/upl-2026-27/set-pieces.csv) for clubs nobody has set in Data Ops.
+ * A club saved by an admin is never touched; a provisional one follows the file. Safe to repeat.
+ */
+export async function applyProvisionalSetPieces(rows: ProvisionalTakers[]) {
+  const { value } = await storedSetPieces();
+  const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
+  const missing: string[] = [];
+  let filled = 0;
+  let kept = 0;
+  for (const row of rows) {
+    if (value[row.clubId] && !value[row.clubId].provisional) {
+      kept++;
+      continue;
+    }
+    const squad = await prisma.player.findMany({ where: { clubId: row.clubId, active: true }, select: { id: true, firstName: true, lastName: true } });
+    const ids = (names: string[]) =>
+      names.flatMap((name) => {
+        const p = squad.find((x) => norm(`${x.firstName} ${x.lastName}`) === norm(name));
+        if (!p) missing.push(name);
+        return p ? [p.id] : [];
+      });
+    const takers = { penalties: ids(row.penalties), freeKicks: ids(row.freeKicks), corners: ids(row.corners) };
+    if (!takers.penalties.length && !takers.freeKicks.length && !takers.corners.length) {
+      delete value[row.clubId]; // the player has left: show "Not confirmed yet" rather than an old name
+      continue;
+    }
+    value[row.clubId] = { ...takers, note: row.note, provisional: true };
+    filled++;
+  }
+  const before = await prisma.appSetting.findUnique({ where: { key: SET_PIECES_KEY } });
+  // Only write on a change, so "Updated" on the page keeps its meaning across server restarts.
+  if (!isDeepStrictEqual(before?.value ?? {}, JSON.parse(JSON.stringify(value)))) {
+    await prisma.appSetting.upsert({ where: { key: SET_PIECES_KEY }, create: { key: SET_PIECES_KEY, value }, update: { value } });
+  }
+  return { filled, kept, missing: [...new Set(missing)] };
 }
 
 export async function prizes(): Promise<FantasyPrizes & { updatedAt: Date | null }> {

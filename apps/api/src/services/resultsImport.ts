@@ -13,12 +13,15 @@
  *    note saying what is missing, for an admin to finish in Data Ops.
  *
  * It never touches a match that somebody is tracking or has corrected in Data Ops, and it never
- * makes up data: anything the site does not say is reported as missing.
+ * makes up scores or events: anything the site does not say is reported as missing.
+ *
+ * The server can be restarted at any moment (every deploy), so each match is saved as it is done and
+ * a match that was cut off half way is finished by the next run.
  */
 import type { Position, Side } from '@kiwanja/core';
 import type { Fixture, MatchEvent, Player } from '@prisma/client';
 import { prisma } from '../db.js';
-import { applyDiscipline } from './discipline.js';
+import { STATS_AS_OF, applyDiscipline } from './discipline.js';
 import { maybeFinishGameweek, startDueGameweeks } from './gameweeks.js';
 import { decodeEntities, htmlToText, type Fetcher } from './newsImport.js';
 import { recomputeFixture } from './scoringPipeline.js';
@@ -37,7 +40,7 @@ const SHEET_WINDOW = 30 * DAY;
 /** Results from before this have been covered by the imported season totals: no sheets needed. */
 const SHEETS_FROM = new Date('2026-12-07T21:00:00Z');
 /** Raise this when the parser improves, to read incomplete sheets again. */
-const PARSER = 1;
+const PARSER = 2;
 const PRICE_RANGE: Record<Position, [number, number]> = { GK: [40, 55], DEF: [40, 60], MID: [45, 85], FWD: [45, 95] };
 /** Player positions on upl.co.ug. */
 const POSITION_OF: Record<string, Position> = { '2': 'GK', '3': 'DEF', '4': 'MID', '5': 'FWD' };
@@ -291,6 +294,8 @@ async function doImport(opts: Opts, run: ResultsRun, sheets: Record<string, stri
   await refreshDeadlines(season.id);
   await startDueGameweeks(now);
 
+  await finishInterrupted(season.id);
+
   // 3. Results and match sheets, oldest first (suspensions depend on the order)
   for (const { m, f } of pairs) {
     if (!m.score || now.getTime() < m.kickoffAt.getTime() + FINAL_AFTER) continue;
@@ -316,6 +321,7 @@ async function doImport(opts: Opts, run: ResultsRun, sheets: Record<string, stri
       // No line-ups yet: keep the score and look again when the site updates the match.
       const complete = sheet.sides.HOME.filter((p) => p.starter).length && sheet.sides.AWAY.filter((p) => p.starter).length ? await loadSheet(f, m, sheet, { json, read, sourceId }) : null;
       sheets[f.id] = version;
+      await saveResultsSettings({ sheets });
       if (complete === null) continue;
       run.sheets++;
       if (!complete) run.incomplete++;
@@ -374,6 +380,21 @@ async function refreshDeadlines(seasonId: string) {
     if (!g.fixtures.length) continue;
     const deadline = Math.min(...g.fixtures.map((f) => f.kickoffAt.getTime())) - DEADLINE_BEFORE_MIN * MIN;
     if (g.deadlineAt.getTime() !== deadline) await prisma.gameweek.update({ where: { id: g.id }, data: { deadlineAt: new Date(deadline) } });
+  }
+}
+
+/** Published from a match sheet, but the run was cut off before the points and suspensions were done. */
+async function finishInterrupted(seasonId: string) {
+  const published = await prisma.fixture.findMany({
+    where: { seasonId, status: 'PUBLISHED', kickoffAt: { gte: STATS_AS_OF }, events: { some: { clientEventId: { startsWith: 'upl-official-' } } } },
+    select: { id: true },
+  });
+  const done = new Set((await prisma.auditLog.findMany({ where: { action: 'discipline.apply', entityId: { in: published.map((f) => f.id) } }, select: { entityId: true } })).map((a) => a.entityId));
+  for (const f of published) {
+    if (done.has(f.id)) continue;
+    await recomputeFixture(f.id);
+    await applyDiscipline(f.id, null);
+    console.log(`results-import: finished points and suspensions of an interrupted match (${f.id})`);
   }
 }
 
@@ -499,7 +520,7 @@ async function loadSheet(f: FixtureRow, m: OfficialMatch, sheet: Sheet, io: { js
       await tx.fixture.update({
         where: { id: f.id },
         data: {
-          status: complete ? 'PUBLISHED' : 'COMPLETED', publishedAt: complete ? new Date() : null, startedAt: m.kickoffAt, finishedAt: done, completedAt: done,
+          status: 'COMPLETED', publishedAt: null, startedAt: m.kickoffAt, finishedAt: done, completedAt: done,
           notes: `Loaded from the official match sheet (${m.link}).${complete ? '' : ` Still to add: ${gaps.join('; ')}.`}`,
         },
       });
@@ -507,14 +528,20 @@ async function loadSheet(f: FixtureRow, m: OfficialMatch, sheet: Sheet, io: { js
     { timeout: 60_000 },
   );
   await recomputeFixture(f.id);
-  if (complete) await applyDiscipline(f.id, null);
+  if (complete) {
+    // Published last: until then a restart leaves it COMPLETED, and the next run loads it again.
+    await prisma.fixture.update({ where: { id: f.id }, data: { status: 'PUBLISHED', publishedAt: new Date() } });
+    await applyDiscipline(f.id, null);
+  }
   console.log(`results-import: ${m.home} ${m.score!.join('-')} ${m.away}: ${squad.length} players, ${evs.length} events${complete ? ', published' : `, missing: ${gaps.join('; ')}`}`);
   return complete;
 }
 
 /**
  * Site player id -> our player id: by his page on the site, then by name in the club, then by shirt
- * number if part of the name agrees. A new player is added when the site gives his position.
+ * number if part of the name agrees. Anyone else is a new player and is added. Where the site gives no
+ * position he goes in as a midfielder, like the sheet-only players in players.csv, until an admin
+ * corrects it in Data Ops > Players.
  */
 async function matchPlayers(f: Fixture, sheet: Sheet, site: Map<number, { name: string; slug: string }>, sourceId: string | null, gaps: string[]) {
   const out = new Map<number, string>();
@@ -535,13 +562,14 @@ async function matchPlayers(f: Fixture, sheet: Sheet, site: Map<number, { name: 
         (all.find((x) => free(x) && slugOf(x) === who.slug) ??
           club.find((x) => free(x) && words(full(x)).sort().join(' ') === key) ??
           (s.shirt === null ? undefined : club.find((x) => free(x) && x.shirtNumber === s.shirt && words(full(x)).some((w) => w.length > 2 && words(who.name).includes(w)))));
-      if (!p && who && s.position) {
+      if (!p && who) {
+        const position = s.position ?? 'MID';
         const [firstName, ...rest] = who.name.split(' ');
-        const [lo, hi] = PRICE_RANGE[s.position];
+        const [lo, hi] = PRICE_RANGE[position];
         p = await prisma.player.create({
-          data: { firstName: rest.length ? firstName : '', lastName: rest.join(' ') || firstName, clubId, position: s.position, shirtNumber: s.shirt, price: Math.round((lo + (hi - lo) * 0.25) / 5) * 5, origin: 'IMPORTED', sourceId },
+          data: { firstName: rest.length ? firstName : '', lastName: rest.join(' ') || firstName, clubId, position, shirtNumber: s.shirt, price: Math.round((lo + (hi - lo) * 0.25) / 5) * 5, origin: 'IMPORTED', sourceId },
         });
-        console.log(`results-import: new player ${who.name} (${s.position})`);
+        console.log(`results-import: new player ${who.name} (${s.position ?? 'no position on the site, added as MID'})`);
       }
       if (!p) {
         // An unused substitute we do not know makes no difference to the match.

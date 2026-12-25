@@ -14,4 +14,5 @@ export * from './fantasyHub';
 export * from './myTeam';
 export * from './leagues';
 export * from './legal';
+export * from './clubLinks';
 export * from './compare';

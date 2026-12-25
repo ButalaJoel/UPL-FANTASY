@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AvailabilityFlag } from '@/components/Availability';
 import { ClubCrest, Shirt } from '@/components/brand';
+import { ClubLinks } from '@/components/ClubLinks';
 import { FixtureRow } from '@/components/FixtureRow';
 import { FollowButton, FormPills, LeagueTable } from '@/components/Season';
 import { Card, Empty, ErrorView, Ionicons, Loading, Row, Screen, SectionTitle, Segmented, Stat, StatGrid, type } from '@/components/ui';
@@ -112,6 +113,8 @@ export default function ClubScreen() {
           )}
         </Row>
       </View>
+
+      <ClubLinks clubName={club.name} />
 
       <Segmented
         value={tab}

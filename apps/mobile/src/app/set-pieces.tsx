@@ -10,7 +10,7 @@ export default function SetPieces() {
   const clubs = [...(data?.clubs ?? [])].sort((a, b) => Number(!a.penalties.length) - Number(!b.penalties.length));
   return (
     <Screen onRefresh={refetch} refreshing={isRefetching}>
-      <Text style={type.small}>First name listed is first choice. Provisional means picked from season stats and not yet confirmed by an analyst.</Text>
+      <Text style={type.small}>First name listed is first choice. Provisional means picked from match reports and season stats, not yet confirmed by an analyst.</Text>
       {clubs.map((c) => (
         <SetPieceCard key={c.club.id} row={c} />
       ))}

@@ -353,7 +353,7 @@ async function main() {
   const takers = await applyProvisionalSetPieces(
     read('set-pieces.csv').flatMap((r) => {
       const club = clubOf(r.club);
-      return club ? [{ clubId: club.id, penalties: names(r.penalties), freeKicks: names(r.free_kicks), corners: names(r.corners), note: r.basis ? `Picked on season stats: ${r.basis}.` : null }] : [];
+      return club ? [{ clubId: club.id, penalties: names(r.penalties), freeKicks: names(r.free_kicks), corners: names(r.corners), note: r.note || null }] : [];
     }),
   );
   console.log(`sync-upl: set-piece takers: ${takers.filled} clubs provisional, ${takers.kept} set in Data Ops${takers.missing.length ? `, not found: ${takers.missing.join(', ')}` : ''}`);

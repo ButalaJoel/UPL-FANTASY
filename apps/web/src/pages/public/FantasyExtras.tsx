@@ -49,7 +49,7 @@ export function SetPiecesPage() {
   const clubs = [...(data?.clubs ?? [])].sort((a, b) => Number(!a.penalties.length) - Number(!b.penalties.length));
   return (
     <div className="space-y-4">
-      <PageHeader title="Set-piece takers" subtitle={`Who takes each club's penalties, free kicks and corners. First name listed is first choice. Provisional means picked from season stats and not yet confirmed by an analyst.${data?.updatedAt ? ` Updated ${date(data.updatedAt)}.` : ''}`} />
+      <PageHeader title="Set-piece takers" subtitle={`Who takes each club's penalties, free kicks and corners. First name listed is first choice. Provisional means picked from match reports and season stats, not yet confirmed by an analyst.${data?.updatedAt ? ` Updated ${date(data.updatedAt)}.` : ''}`} />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {clubs.map((c) => (
           <SetPieceCard key={c.club.id} row={c} />

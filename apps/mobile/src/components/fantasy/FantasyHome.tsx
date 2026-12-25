@@ -24,9 +24,9 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Avatar, ClubCrest, LogoMark } from '@/components/brand';
 import { Countdown } from '@/components/Countdown';
+import { DreamEleven } from '@/components/fantasy/DreamEleven';
 import { PrizesList, SetPieceCard } from '@/components/fantasy/FantasyExtras';
 import { CardStrip, HubEmpty, HubSection, StatsProviderBadge, VideoCard } from '@/components/NewsHub';
-import { Pitch, type PitchSlot } from '@/components/Pitch';
 import { Card, Ionicons, Loading, Screen, Segmented, type IconName } from '@/components/ui';
 
 /**
@@ -59,6 +59,7 @@ export function FantasyHome({ seg, onTeam, onLeagues }: { seg: React.ReactNode; 
     { icon: 'calendar-outline', label: 'Fixtures', onPress: () => router.push('/fixtures') },
     { icon: 'pricetags-outline', label: 'Prices', onPress: () => router.push('/players') },
     { icon: 'git-compare-outline', label: 'Compare', onPress: () => router.push('/compare') },
+    { icon: 'sparkles-outline', label: 'Dream Team', onPress: () => router.push('/dream-team') },
     { icon: 'stats-chart-outline', label: 'Stats', onPress: () => router.push({ pathname: '/fixtures', params: { view: 'stats' } }) },
     { icon: 'locate-outline', label: 'Set pieces', onPress: () => router.push('/set-pieces') },
     { icon: 'gift-outline', label: 'Prizes', onPress: () => router.push('/prizes') },
@@ -270,42 +271,9 @@ function GameweekCard({ hub, onTeam }: { hub: FantasyHub | undefined; onTeam: ()
 
 function TeamOfTheWeek({ hub }: { hub: FantasyHub }) {
   const t = hub.teamOfTheWeek;
-  const starters: PitchSlot[] =
-    t?.players.map(({ player, points }) => ({
-      key: player.id,
-      position: player.position,
-      name: playerShortName(player),
-      club: player.club,
-      caption: `${points} pts`,
-      badge: hub.star?.player.id === player.id ? 'C' : null,
-    })) ?? [];
   return (
-    <HubSection title="Team of the Week" kicker={t ? `${hub.gameweek?.name} · ${t.formation} · ${t.total} pts` : hub.gameweek?.name}>
-      {t ? (
-        <>
-          <Pitch starters={starters} onSelect={(id) => router.push(`/player/${id}`)} />
-          {hub.star ? (
-            <Card onPress={() => router.push(`/player/${hub.star!.player.id}`)} style={styles.star}>
-              <View style={styles.starIcon}>
-                <Ionicons name="star" size={22} color={colors.gold} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.label}>Star of the week</Text>
-                <Text style={styles.starName} numberOfLines={1}>
-                  {hub.star.player.firstName} {hub.star.player.lastName}
-                </Text>
-                <Text style={styles.small}>{hub.star.player.club.name}</Text>
-              </View>
-              <View style={{ alignItems: 'flex-end' }}>
-                <Text style={styles.starPoints}>{hub.star.points}</Text>
-                <Text style={styles.small}>points</Text>
-              </View>
-            </Card>
-          ) : null}
-        </>
-      ) : (
-        <HubEmpty>The Team of the Week appears once the first fantasy gameweek has points.</HubEmpty>
-      )}
+    <HubSection title="Team of the Week" kicker={t ? `${hub.gameweek?.name} · ${t.formation} · ${t.total} pts` : hub.gameweek?.name} action="All Dream Teams" onAction={t ? () => router.push('/dream-team') : undefined}>
+      {t && hub.star ? <DreamEleven xi={{ ...t, star: hub.star }} starLabel="Star of the week" /> : <HubEmpty>The Team of the Week appears once the first fantasy gameweek has points.</HubEmpty>}
     </HubSection>
   );
 }
@@ -612,10 +580,6 @@ const styles = StyleSheet.create({
   shortcut: { width: 84, backgroundColor: colors.white, borderRadius: 16, paddingVertical: 12, alignItems: 'center', gap: 6, borderWidth: 1, borderColor: colors.line },
   shortcutIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.pitchLight, alignItems: 'center', justifyContent: 'center' },
   shortcutLabel: { fontSize: 12, fontWeight: '800', color: colors.ink },
-  star: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  starIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.goldLight, alignItems: 'center', justifyContent: 'center' },
-  starName: { fontSize: 17, fontWeight: '900', color: colors.ink },
-  starPoints: { fontSize: 26, fontWeight: '900', color: colors.ink, fontVariant: ['tabular-nums'] },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   cell: { width: '48%', flexGrow: 1, backgroundColor: colors.white, borderRadius: 16, padding: 12, borderWidth: 1, borderColor: colors.line },
   cellValue: { fontSize: 24, fontWeight: '900', color: colors.ink, marginTop: 4, fontVariant: ['tabular-nums'] },

@@ -7,6 +7,8 @@ import { ah, notFound, parse } from '../lib/http.js';
 import { currentSeason, getGameRules } from '../lib/settings.js';
 import { chipStates, createTeam, myTeam, saveLineup, setChip, transfers, upcomingByClub } from '../services/fantasy.js';
 import { aggregateOrEmpty, playerAggregates } from '../services/playerStats.js';
+import { dreamTeams } from '../services/dreamTeam.js';
+import { pastSeasons } from '../services/pastSeasons.js';
 import { fantasyHub, prizes, setPieces } from '../services/fantasyHub.js';
 import { currentGameweek, nextGameweek } from '../services/gameweeks.js';
 import { teamRank } from '../services/leagues.js';
@@ -199,6 +201,23 @@ fantasyRouter.get(
         return { gameweek: s.gameweek.number, gameweekId: s.gameweekId, status: s.gameweek.status, points: s.provisionalPoints, confirmed: s.confirmedPoints, transferCost: s.transferCost, transfers: s.transfersMade, average: avg.get(s.gameweekId) ?? 0, total: running };
       }),
     });
+  }),
+);
+
+/** The Dream Team of every gameweek and of the season. Public. */
+fantasyRouter.get(
+  '/dream-team',
+  ah(async (_req, res) => {
+    const season = await currentSeason();
+    res.json(await dreamTeams(season.id));
+  }),
+);
+
+/** Finished seasons, and the signed-in manager's record in each. Public. */
+fantasyRouter.get(
+  '/seasons',
+  ah(async (req, res) => {
+    res.json(await pastSeasons(req.user?.id ?? null));
   }),
 );
 

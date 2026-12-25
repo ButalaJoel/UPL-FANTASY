@@ -1,6 +1,7 @@
 import { colors, useFantasyHistory } from '@kiwanja/client';
+import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
-import { Card, Empty, Loading, Row, Screen, type } from '@/components/ui';
+import { Button, Card, Empty, Loading, Row, Screen, type } from '@/components/ui';
 
 export default function History() {
   const { data, isLoading, refetch, isRefetching } = useFantasyHistory();
@@ -9,6 +10,7 @@ export default function History() {
   const max = Math.max(1, ...rows.map((g) => Math.max(g.points - g.transferCost, g.average)));
   return (
     <Screen onRefresh={refetch} refreshing={isRefetching}>
+      <Button variant="ghost" icon="trophy-outline" title="Past seasons" onPress={() => router.push('/seasons')} />
       {!rows.length ? (
         <Empty title="No gameweeks yet">Your points appear here once your first gameweek starts.</Empty>
       ) : (

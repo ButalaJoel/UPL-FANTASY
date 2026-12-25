@@ -1,12 +1,12 @@
 import { DIFFICULTY_COLORS, deadlineChecklist, playerShortName, useAuth, useFantasyHub, useMyLeagues, useMyTeam, useNewsFeed, useOverall, useSetPieces, useVideoFeed, type FantasyHub, type HubPlayer } from '@kiwanja/client';
 import clsx from 'clsx';
-import { AlertTriangle, Bell, CalendarDays, Gift, GitCompareArrows, HelpCircle, PlayCircle, Target, ArrowDownRight, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Crown, Info, LineChart, Shirt, Star, Tag, Trophy, Users } from 'lucide-react';
+import { AlertTriangle, Bell, CalendarDays, Gift, GitCompareArrows, HelpCircle, PlayCircle, Target, ArrowDownRight, ArrowLeftRight, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Crown, Info, LineChart, Shirt, Sparkles, Tag, Trophy, Users } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Avatar, ClubCrest, LogoMark } from '../../components/brand';
 import { CardStrip, HubEmpty, HubSection, StatsProviderBadge, VideoCard } from '../../components/newsHub';
 import { PrizesList, SetPieceCard } from './FantasyExtras';
-import { Pitch, type PitchSlot } from '../../components/Pitch';
+import { DreamEleven } from '../../components/DreamEleven';
 import { Countdown, Loading, Tabs } from '../../components/ui';
 import { useMeta } from '../../hooks/data';
 import { dateTime, price } from '../../lib/format';
@@ -18,6 +18,7 @@ const LINKS = [
   { to: '/fixtures', label: 'Fixtures', icon: CalendarDays },
   { to: '/players', label: 'Prices', icon: Tag },
   { to: '/compare', label: 'Compare', icon: GitCompareArrows },
+  { to: '/dream-team', label: 'Dream Team', icon: Sparkles },
   { to: '/stats', label: 'Player stats', icon: LineChart },
   { to: '/set-pieces', label: 'Set pieces', icon: Target },
   { to: '/prizes', label: 'Prizes', icon: Gift },
@@ -249,46 +250,11 @@ function GameweekCard({ hub }: { hub: FantasyHub | undefined }) {
 
 const lastName = (p: HubPlayer) => playerShortName(p);
 
-/** The best eleven of the latest gameweek on a pitch, with the gameweek's star player. */
 function TeamOfTheWeek({ hub }: { hub: FantasyHub }) {
-  const navigate = useNavigate();
   const t = hub.teamOfTheWeek;
-  const starters: PitchSlot[] =
-    t?.players.map(({ player, points }) => ({
-      key: player.id,
-      position: player.position,
-      name: lastName(player),
-      club: player.club,
-      caption: `${points} pts`,
-      badge: hub.star?.player.id === player.id ? 'C' : null,
-    })) ?? [];
   return (
-    <HubSection title="Team of the Week" kicker={t ? `${hub.gameweek?.name} · ${t.formation} · ${t.total} pts` : hub.gameweek?.name}>
-      {t ? (
-        <div className="space-y-3">
-          <Pitch starters={starters} onSelect={(id) => navigate(`/players/${id}`)} />
-          {hub.star && (
-            <Link to={`/players/${hub.star.player.id}`} className="card flex items-center gap-3 p-3 hover:ring-pitch/40">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold/15 text-gold">
-                <Star className="h-6 w-6 fill-gold" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-bold uppercase tracking-wider text-ink/45">Star of the week</span>
-                <span className="block truncate font-display font-extrabold">
-                  {hub.star.player.firstName} {hub.star.player.lastName}
-                </span>
-                <span className="block text-xs text-ink/55">{hub.star.player.club.name}</span>
-              </span>
-              <span className="text-right">
-                <span className="block font-display text-2xl font-extrabold tabular-nums">{hub.star.points}</span>
-                <span className="text-[11px] font-semibold text-ink/45">points</span>
-              </span>
-            </Link>
-          )}
-        </div>
-      ) : (
-        <HubEmpty>The Team of the Week appears once the first fantasy gameweek has points.</HubEmpty>
-      )}
+    <HubSection title="Team of the Week" kicker={t ? `${hub.gameweek?.name} · ${t.formation} · ${t.total} pts` : hub.gameweek?.name} to={t ? '/dream-team' : undefined} action="All Dream Teams">
+      {t && hub.star ? <DreamEleven xi={{ ...t, star: hub.star }} starLabel="Star of the week" /> : <HubEmpty>The Team of the Week appears once the first fantasy gameweek has points.</HubEmpty>}
     </HubSection>
   );
 }

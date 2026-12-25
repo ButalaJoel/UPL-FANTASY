@@ -12,7 +12,8 @@ export interface PitchSlot {
   club?: ClubRef;
   caption?: string;
   captionTone?: 'normal' | 'good' | 'pending';
-  badge?: 'C' | 'V' | null;
+  /** Captain, vice-captain, or the top scorer of a Dream Team. */
+  badge?: 'C' | 'V' | '★' | null;
   muted?: boolean;
   highlighted?: boolean;
   tag?: { label: string; color: string };
@@ -36,7 +37,7 @@ function SlotView({ s, onPress }: { s: PitchSlot; onPress?: () => void }) {
           <Shirt primary={s.club?.primaryColor ?? '#ccc'} secondary={s.club?.secondaryColor ?? '#fff'} gk={s.position === 'GK'} size={40} />
         )}
         {s.badge ? (
-          <View style={[styles.badge, { backgroundColor: s.badge === 'C' ? colors.gold : colors.white }]}>
+          <View style={[styles.badge, { backgroundColor: s.badge !== 'V' ? colors.gold : colors.white }]}>
             <Text style={styles.badgeText}>{s.badge}</Text>
           </View>
         ) : null}

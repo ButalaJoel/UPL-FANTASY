@@ -230,9 +230,17 @@ async function doImport(opts: Opts, run: ResultsRun, sheets: Record<string, stri
 
   const read = async (url: string) => {
     if (pause) await new Promise((r) => setTimeout(r, pause));
-    const r = await get(url);
-    if (!r.ok) throw new Error(`HTTP ${r.status} from ${url.split('?')[0]}`);
-    return r.text();
+    // The site drops a connection now and then: try three times before giving up.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const r = await get(url);
+        if (!r.ok) throw new Error(`HTTP ${r.status} from ${url.split('?')[0]}`);
+        return await r.text();
+      } catch (e) {
+        if (attempt === 3) throw e;
+        await new Promise((r) => setTimeout(r, pause * 5 * attempt));
+      }
+    }
   };
   const json = async (path: string) => JSON.parse(await read(`${API}/${path}`));
 

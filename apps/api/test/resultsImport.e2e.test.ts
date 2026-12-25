@@ -135,6 +135,15 @@ describe('results import', () => {
     expect(asked.some((u) => /\/events\/\d+/.test(u))).toBe(false);
   });
 
+  it('tries again when the site drops a connection', async () => {
+    let calls = 0;
+    const flaky: Fetcher = async (url) => {
+      if (++calls === 1) throw new Error('fetch failed');
+      return site(url);
+    };
+    expect(await runResultsImport({ fetcher: flaky, now: NOW, pauseMs: 0 })).toMatchObject({ ok: true, matches: 4 });
+  });
+
   it('finishes a match whose points were cut off by a restart', async () => {
     const ab = await fx('Alpha', 'Beta');
     await prisma.playerFixturePoints.deleteMany({ where: { fixtureId: ab.id } });

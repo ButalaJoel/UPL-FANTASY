@@ -135,6 +135,15 @@ describe('results import', () => {
     expect(asked.some((u) => /\/events\/\d+/.test(u))).toBe(false);
   });
 
+  it('finishes a match whose points were cut off by a restart', async () => {
+    const ab = await fx('Alpha', 'Beta');
+    await prisma.playerFixturePoints.deleteMany({ where: { fixtureId: ab.id } });
+    await prisma.auditLog.deleteMany({ where: { action: 'discipline.apply', entityId: ab.id } });
+    await run();
+    expect(await prisma.playerFixturePoints.count({ where: { fixtureId: ab.id } })).toBe(24);
+    expect(await prisma.auditLog.count({ where: { action: 'discipline.apply', entityId: ab.id } })).toBe(1);
+  });
+
   it('keeps the official score when the sheet has gaps, and waits for an admin', async () => {
     sheets[2] = { id: 2, teams: [1, 2], results: { 1: { firsthalf: '0' }, 2: { firsthalf: '2' } }, performance: { 1: eleven(300, { 3: { goals: "2 (50', 70')" } }), 2: eleven(400, { 3: { goals: "4 (5', 6', 55', 90')" } }) } };
     events[1] = { ...events[1], modified_gmt: '2026-12-25T08:00:00' };

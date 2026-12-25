@@ -13,6 +13,7 @@ export function SetPieceCard({ row }: { row: SetPieceClub }) {
     <div className="card p-3">
       <Link to={`/clubs/${row.club.id}`} className="mb-2 flex items-center gap-2 font-display font-extrabold hover:text-pitch">
         <ClubCrest club={row.club} size={26} /> {row.club.name}
+        {row.provisional && <span className="ml-auto rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold">Provisional</span>}
       </Link>
       {empty ? (
         <div className="text-sm text-ink/45">Not confirmed yet.</div>
@@ -48,7 +49,7 @@ export function SetPiecesPage() {
   const clubs = [...(data?.clubs ?? [])].sort((a, b) => Number(!a.penalties.length) - Number(!b.penalties.length));
   return (
     <div className="space-y-4">
-      <PageHeader title="Set-piece takers" subtitle={`Who takes each club's penalties, free kicks and corners. First name listed is first choice.${data?.updatedAt ? ` Updated ${date(data.updatedAt)}.` : ''}`} />
+      <PageHeader title="Set-piece takers" subtitle={`Who takes each club's penalties, free kicks and corners. First name listed is first choice. Provisional means picked from match reports and season stats, not yet confirmed by an analyst.${data?.updatedAt ? ` Updated ${date(data.updatedAt)}.` : ''}`} />
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {clubs.map((c) => (
           <SetPieceCard key={c.club.id} row={c} />
@@ -64,7 +65,7 @@ export function PrizesList({ compact }: { compact?: boolean }) {
   const icons = [Award, Gift, Target];
   return (
     <div className="space-y-2">
-      {data.items.slice(0, compact ? 3 : undefined).map((p, i) => {
+      {data.items.slice(0, compact ? 4 : undefined).map((p, i) => {
         const Icon = icons[i % icons.length];
         return (
           <div key={p.title} className="card flex items-start gap-3 p-3">
@@ -79,7 +80,7 @@ export function PrizesList({ compact }: { compact?: boolean }) {
           </div>
         );
       })}
-      {!data.confirmed && <div className="px-1 text-xs text-ink/45">Prizes are being confirmed with the league and its partners.</div>}
+      {!data.confirmed && <div className="px-1 text-xs text-ink/45">Prizes are provisional until confirmed.</div>}
     </div>
   );
 }

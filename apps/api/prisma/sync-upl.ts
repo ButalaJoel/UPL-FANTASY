@@ -13,6 +13,7 @@
  *    times of matches not yet started are corrected, and missing matches are added.
  * 3. Gameweeks: a past gameweek whose matches all have results is started and finished, so the next
  *    gameweek can go live when its first match kicks off.
+ * 4. Set-piece takers: provisional picks from set-pieces.csv, only for clubs nobody has set in Data Ops.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -146,6 +147,10 @@ async function main() {
   const gwByWeek = new Map<number, (typeof gameweeks)[number]>();
   for (const g of gameweeks) for (const f of g.fixtures) gwByWeek.set(weekOf(f.kickoffAt), g);
 
+  // Once the automatic import from upl.co.ug works, it decides kick-off times, not this file.
+  const auto = (await prisma.appSetting.findUnique({ where: { key: 'resultsImport' } }))?.value as { enabled?: boolean; lastSuccessAt?: string | null } | undefined;
+  const siteDecides = !!auto?.lastSuccessAt && auto.enabled !== false;
+
   let results = 0;
   let moved = 0;
   let added = 0;
@@ -188,10 +193,10 @@ async function main() {
       });
       if (near.gameweekId) touchedGw.add(near.gameweekId);
       results++;
-    } else if (status === 'scheduled' && near.kickoffAt.getTime() !== kickoff.getTime() && weekOf(near.kickoffAt) === weekOf(kickoff)) {
+    } else if (!siteDecides && status === 'scheduled' && near.kickoffAt.getTime() !== kickoff.getTime() && weekOf(near.kickoffAt) === weekOf(kickoff)) {
       await prisma.fixture.update({ where: { id: near.id }, data: { kickoffAt: kickoff } });
       moved++;
-    } else if (status === 'postponed') {
+    } else if (!siteDecides && status === 'postponed') {
       await prisma.fixture.update({ where: { id: near.id }, data: { status: 'POSTPONED' } });
     }
   }
@@ -334,6 +339,19 @@ async function main() {
     });
     if (open.length) console.log(`sync-upl: analysts assigned to ${open.length} matches in ${next.name}`);
   }
+
+  // 6. Set-piece takers: provisional picks for clubs nobody has set in Data Ops yet.
+  const { applyProvisionalSetPieces } = await import('../src/services/fantasyHub.js');
+  const names = (s?: string) => (s ?? '').split('|').map((n) => n.trim()).filter(Boolean);
+  const takers = await applyProvisionalSetPieces(
+    read('set-pieces.csv').flatMap((r) => {
+      const club = clubOf(r.club);
+      return club ? [{ clubId: club.id, penalties: names(r.penalties), freeKicks: names(r.free_kicks), corners: names(r.corners), note: r.note || null }] : [];
+    }),
+  );
+  console.log(`sync-upl: set-piece takers: ${takers.filled} clubs provisional, ${takers.kept} set in Data Ops${takers.missing.length ? `, not found: ${takers.missing.join(', ')}` : ''}`);
+  const savedPrizes = await prisma.appSetting.findUnique({ where: { key: 'fantasy.prizes' } });
+  console.log(`sync-upl: prizes: ${savedPrizes ? 'using the list saved in Data Ops' : 'using the built-in list'}`);
   console.log('sync-upl: done');
 }
 

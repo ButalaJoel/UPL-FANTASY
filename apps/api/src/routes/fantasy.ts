@@ -104,6 +104,7 @@ fantasyRouter.get(
         hitCost: rules.transfers.hitCost,
         wildcardsLeft: rules.transfers.wildcardsPerSeason - team.wildcardsUsed,
         wildcardActive: !!next && team.wildcardGameweek === next.number,
+        freeHitActive: chips.some((c) => c.chip === 'FREE_HIT' && c.status === 'ACTIVE'),
       },
     });
   }),

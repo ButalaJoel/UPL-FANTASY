@@ -58,6 +58,7 @@ export function FantasyHome({ seg, onTeam, onLeagues }: { seg: React.ReactNode; 
     { icon: 'trophy-outline', label: 'Leagues', onPress: onLeagues },
     { icon: 'calendar-outline', label: 'Fixtures', onPress: () => router.push('/fixtures') },
     { icon: 'pricetags-outline', label: 'Prices', onPress: () => router.push('/players') },
+    { icon: 'git-compare-outline', label: 'Compare', onPress: () => router.push('/compare') },
     { icon: 'stats-chart-outline', label: 'Stats', onPress: () => router.push({ pathname: '/fixtures', params: { view: 'stats' } }) },
     { icon: 'locate-outline', label: 'Set pieces', onPress: () => router.push('/set-pieces') },
     { icon: 'gift-outline', label: 'Prizes', onPress: () => router.push('/prizes') },

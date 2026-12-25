@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { availabilityLevel, CHIP_INFO } from '@kiwanja/core';
-import { activeChip, applyFormation, canSwap as canSwapIn, currentFormation, DIFFICULTY_COLORS, draftFromSquad, fixtureLabel, lineupChanged, lineupIssues, lineupPayload, makeCaptain, makeViceCaptain, swap as swapIn, useTeamView, type ChipState, type LineupDraft, type MyTeamResponse, type LivePick, type TeamGameweekView } from '@kiwanja/client';
+import { activeChip, applyFormation, canSwap as canSwapIn, comparePath, currentFormation, DIFFICULTY_COLORS, draftFromSquad, fixtureLabel, lineupChanged, lineupIssues, lineupPayload, makeCaptain, makeViceCaptain, swap as swapIn, useTeamView, type ChipState, type LineupDraft, type MyTeamResponse, type LivePick, type TeamGameweekView } from '@kiwanja/client';
 import clsx from 'clsx';
-import { ChevronLeft, ChevronRight, Info, LayoutGrid, List, Repeat, Shirt } from 'lucide-react';
+import { ChevronLeft, ChevronRight, GitCompareArrows, Info, LayoutGrid, List, Repeat, Shirt } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ActiveChipBanner, ChipsBar, difficultyStyle, FixturePills, groupByPosition, icons, PlayerCardHeader, SheetAction, SquadList, type ListRow } from '../../components/myTeam';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
@@ -53,7 +53,7 @@ export function MyTeamPage() {
         <div className="relative mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
           <HeroStat label={gwName} value={data.live?.score?.net ?? '-'} hint={data.live ? 'Live points' : 'Starts at the deadline'} />
           <HeroStat label="Squad value" value={price(data.squadValue)} hint={`Bank ${price(t.bank)}`} />
-          <HeroStat label="Free transfers" value={data.transfersInfo.unlimited ? '∞' : t.freeTransfers} hint={data.transfersInfo.unlimited ? 'Unlimited until your first deadline' : `then -${data.transfersInfo.hitCost} pts each`} />
+          <HeroStat label="Free transfers" value={data.transfersInfo.unlimited || data.transfersInfo.freeHitActive ? '∞' : t.freeTransfers} hint={data.transfersInfo.freeHitActive ? 'Free Hit active' : data.transfersInfo.unlimited ? 'Unlimited until your first deadline' : `then -${data.transfersInfo.hitCost} pts each`} />
           <HeroStat label={data.nextGameweek ? `${data.nextGameweek.name} deadline` : 'Deadline'} value={data.nextGameweek ? <Countdown to={data.nextGameweek.deadlineAt} /> : '-'} hint={data.nextGameweek ? dateTime(data.nextGameweek.deadlineAt) : 'Season complete'} />
         </div>
       </section>
@@ -345,6 +345,11 @@ function PickTeam({ data }: { data: MyTeamResponse }) {
       <div className="space-y-3">
         <ChipsBar chips={data.chips} busy={chip.isPending ? chip.variables?.chip : null} onToggle={(c) => (c.status === 'ACTIVE' ? chip.mutate(c) : setChipAsk(c))} />
         <ActiveChipBanner chip={active} />
+        {active?.chip === 'FREE_HIT' && (
+          <Link to="/transfers" className="btn-dark w-full">
+            <Repeat className="h-4 w-4" /> Make your Free Hit transfers
+          </Link>
+        )}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-ink/60">{swapFrom ? '' : 'Click a player to pick your captain or make a substitution.'}</p>
           <ViewToggle value={mode} onChange={setMode} />
@@ -445,6 +450,9 @@ function PickTeam({ data }: { data: MyTeamResponse }) {
               </div>
               <Link to={`/players/${selected.playerId}`} className="btn-ghost justify-start">
                 {icons.info} View full profile
+              </Link>
+              <Link to={comparePath(selected.playerId)} className="btn-ghost justify-start">
+                <GitCompareArrows className="h-4 w-4" /> Compare with another player
               </Link>
             </div>
           </div>

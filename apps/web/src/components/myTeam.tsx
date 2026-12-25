@@ -2,7 +2,7 @@
 import { availabilityLevel, availabilityText } from '@kiwanja/core';
 import { chipStatusText, chipTone, DIFFICULTY_COLORS, fixtureLabel, POSITION_LABEL, POSITIONS, type ChipState, type Player, type UpcomingFixture } from '@kiwanja/client';
 import clsx from 'clsx';
-import { ArrowLeftRight, Info, Layers, Repeat, Rocket, Star } from 'lucide-react';
+import { ArrowLeftRight, Info, Layers, Repeat, Rocket, Star, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { AvailabilityFlag } from './Availability';
@@ -33,15 +33,16 @@ export function FixturePills({ fixtures, max = 3, size = 'sm' }: { fixtures?: Up
 
 const CHIP_ICON: Record<string, ReactNode> = {
   WILDCARD: <Repeat className="h-5 w-5" />,
+  FREE_HIT: <Zap className="h-5 w-5" />,
   BENCH_BOOST: <Layers className="h-5 w-5" />,
   TRIPLE_CAPTAIN: <Star className="h-5 w-5" />,
 };
 
-/** The chips bar: Wildcard, Bench Boost and Triple Captain, each with its state and a Play / Cancel button. */
+/** The chips bar: Wildcard, Free Hit, Bench Boost and Triple Captain, each with its state and a Play / Cancel button. */
 export function ChipsBar({ chips, onToggle, busy, wildcardHref = '/transfers' }: { chips: ChipState[] | undefined; onToggle: (c: ChipState) => void; busy?: string | null; wildcardHref?: string }) {
   if (!chips?.length) return null;
   return (
-    <div className="grid grid-cols-3 gap-2 sm:gap-3">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
       {chips.map((c) => {
         const tone = chipTone(c);
         return (

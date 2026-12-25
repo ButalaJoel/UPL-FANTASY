@@ -146,7 +146,7 @@ export interface UpcomingFixture {
   home: boolean;
   difficulty: 1 | 2 | 3 | 4 | 5;
 }
-export type ChipCode = 'WILDCARD' | 'BENCH_BOOST' | 'TRIPLE_CAPTAIN';
+export type ChipCode = 'WILDCARD' | 'FREE_HIT' | 'BENCH_BOOST' | 'TRIPLE_CAPTAIN';
 export interface ChipState {
   chip: ChipCode;
   label: string;
@@ -197,6 +197,7 @@ export interface TransfersInfo {
   hitCost: number;
   wildcardsLeft: number;
   wildcardActive: boolean;
+  freeHitActive: boolean;
 }
 export interface MyTeamResponse {
   team: { id: string; name: string; bank: number; totalPoints: number; confirmedTotal: number; freeTransfers: number } | null;
@@ -226,6 +227,7 @@ export interface TransferPreview {
   bankAfter: number;
   unlimited: boolean;
   wildcard: boolean;
+  freeHit: boolean;
   issues: { code: string; message: string }[];
 }
 export interface TransferHistoryItem {
@@ -233,6 +235,7 @@ export interface TransferHistoryItem {
   createdAt: string;
   cost: number;
   isWildcard: boolean;
+  isFreeHit: boolean;
   gameweek: { number: number };
   playerIn: Player;
   playerOut: Player;

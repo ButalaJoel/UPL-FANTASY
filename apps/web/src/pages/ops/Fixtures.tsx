@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus } from 'lucide-react';
+import { timeAgo } from '@kiwanja/client';
+import { Plus, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ClubCrest } from '../../components/brand';
@@ -54,6 +55,7 @@ export function OpsFixturesPage() {
           </>
         }
       />
+      {can('football.manage') && <ResultsImportPanel />}
       {isLoading ? (
         <Loading />
       ) : (
@@ -108,6 +110,50 @@ export function OpsFixturesPage() {
         </div>
       )}
       <CreateFixture open={create} onClose={() => setCreate(false)} defaultGw={gw} />
+    </div>
+  );
+}
+
+interface ResultsImport {
+  enabled: boolean;
+  lastRun: { at: string; ok: boolean; added: number; moved: number; results: number; sheets: number; incomplete: number; error?: string } | null;
+}
+
+/** Automatic fixtures, results and match sheets from upl.co.ug. */
+function ResultsImportPanel() {
+  const qc = useQueryClient();
+  const key = ['ops', 'results-import'];
+  const { data } = useQuery({ queryKey: key, queryFn: () => api<ResultsImport>('/ops/football/results-import') });
+  const save = useMutation({ mutationFn: (enabled: boolean) => api<ResultsImport>('/ops/football/results-import', { method: 'PUT', body: { enabled } }), onSuccess: (d) => qc.setQueryData(key, d) });
+  const run = useMutation({
+    mutationFn: () => api<ResultsImport>('/ops/football/results-import/run', { body: {} }),
+    onSuccess: (d) => {
+      qc.setQueryData(key, d);
+      qc.invalidateQueries({ queryKey: ['ops', 'fixtures'] });
+    },
+  });
+  if (!data) return null;
+  const r = data.lastRun;
+  return (
+    <div className="card mb-4 flex flex-wrap items-center justify-between gap-3 p-4">
+      <div className="min-w-[220px] flex-1">
+        <div className="font-display font-bold">Games from the official website</div>
+        <p className="text-xs text-ink/60">
+          Checks upl.co.ug every 20 minutes for new fixtures, results and match sheets. A sheet with gaps stays unpublished until you complete it.
+        </p>
+        {r && (
+          <p className={`mt-1 text-xs ${r.ok ? 'text-ink/60' : 'text-clay-600'}`}>
+            Last checked {timeAgo(r.at)}: {r.ok ? `${r.added} new fixtures, ${r.moved} rescheduled, ${r.results} results, ${r.sheets} match sheets${r.incomplete ? ` (${r.incomplete} with gaps)` : ''}` : `it didn't work (${r.error})`}
+          </p>
+        )}
+        <ErrorBox error={save.error ?? run.error} />
+      </div>
+      <label className="flex items-center gap-2 text-sm font-semibold">
+        <input type="checkbox" className="h-4 w-4 accent-pitch" checked={data.enabled} onChange={(e) => save.mutate(e.target.checked)} /> Update automatically
+      </label>
+      <button className="btn-dark" disabled={run.isPending} onClick={() => run.mutate()}>
+        <RefreshCw className={`h-4 w-4 ${run.isPending ? 'animate-spin' : ''}`} /> Check now
+      </button>
     </div>
   );
 }

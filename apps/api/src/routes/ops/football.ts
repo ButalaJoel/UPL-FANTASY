@@ -1,16 +1,48 @@
 import { Router } from 'express';
 import { assignmentSchema, clubSchema, fixtureSchema, gameweekSchema, lineupSchema, playerSchema } from '@kiwanja/core';
 import type { Prisma } from '@prisma/client';
+import { z } from 'zod';
 import { prisma } from '../../db.js';
 import { audit } from '../../lib/audit.js';
 import { requirePermission } from '../../lib/auth.js';
 import { ah, badRequest, conflict, notFound, parse } from '../../lib/http.js';
 import { currentSeason } from '../../lib/settings.js';
 import { lockGameweek, startGameweek, unlockGameweek } from '../../services/gameweeks.js';
+import { getResultsSettings, runResultsImport, saveResultsSettings } from '../../services/resultsImport.js';
 import { recomputeFixture } from '../../services/scoringPipeline.js';
 
 export const footballRouter = Router();
 const manage = requirePermission('football.manage');
+
+// ----- automatic fixtures and results from upl.co.ug -----
+footballRouter.get(
+  '/results-import',
+  manage,
+  ah(async (_req, res) => {
+    const { enabled, lastRun } = await getResultsSettings();
+    res.json({ enabled, lastRun });
+  }),
+);
+footballRouter.put(
+  '/results-import',
+  manage,
+  ah(async (req, res) => {
+    const { enabled, lastRun } = await saveResultsSettings(parse(z.object({ enabled: z.boolean() }), req.body), req.user!.id);
+    await audit(req.user!.id, 'results.import.settings', 'app_setting', 'resultsImport', { enabled });
+    res.json({ enabled, lastRun });
+  }),
+);
+/** Check the website now. The first check of a round can take a minute or two. */
+footballRouter.post(
+  '/results-import/run',
+  manage,
+  ah(async (req, res) => {
+    const run = await runResultsImport({ force: true });
+    await audit(req.user!.id, 'results.import.run', 'system', null, run);
+    const { enabled, lastRun } = await getResultsSettings();
+    res.json({ enabled, lastRun });
+  }),
+);
 
 // ----- clubs -----
 footballRouter.post(

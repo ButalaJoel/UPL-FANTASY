@@ -10,8 +10,8 @@ import { BRAND } from './brand';
 export const LEGAL = {
   status: 'Draft for legal review',
   updated: '25 December 2026',
-  /** Where privacy requests go. Set a real mailbox before launch; until then the app points people to the self-serve buttons. */
-  contactEmail: null as string | null,
+  /** Where privacy requests go, shown publicly. If null, the app points people to the self-serve buttons instead. */
+  contactEmail: 'btljoel97@gmail.com' as string | null,
   privacyPath: '/privacy',
   cookiesPath: '/cookies',
   settingsPath: '/privacy-settings',
@@ -22,11 +22,13 @@ export interface LegalSection {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** Shown as a tappable email link under the text. */
+  email?: string;
 }
 
 const contactLine = () =>
   LEGAL.contactEmail
-    ? `Email ${LEGAL.contactEmail}. We answer within 30 days.`
+    ? 'Email us with any question or request about your personal data. We answer within 30 days.'
     : 'A dedicated privacy email will be published here before the public launch. Until then you can download or delete your data yourself in Privacy settings, at any time.';
 
 export const PRIVACY_POLICY: LegalSection[] = [
@@ -145,6 +147,7 @@ export const PRIVACY_POLICY: LegalSection[] = [
     id: 'contact',
     heading: 'Contact us',
     paragraphs: [contactLine()],
+    email: LEGAL.contactEmail ?? undefined,
   },
 ];
 

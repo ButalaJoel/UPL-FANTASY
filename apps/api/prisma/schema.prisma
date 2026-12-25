@@ -766,6 +766,7 @@ model FantasyGameweekPick {
 enum ChipType {
   BENCH_BOOST
   TRIPLE_CAPTAIN
+  FREE_HIT
 }
 
 /// A chip played (or queued for the next deadline). Each chip can be played once per season.
@@ -774,6 +775,8 @@ model FantasyChip {
   teamId         String
   chip           ChipType
   gameweekNumber Int
+  /// Free Hit only: the squad and bank to go back to after the deadline. Cleared once restored.
+  savedSquad     Json?
   createdAt      DateTime    @default(now())
   team           FantasyTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
 
@@ -792,6 +795,8 @@ model FantasyTransfer {
   priceIn     Int
   cost        Int         @default(0)
   isWildcard  Boolean     @default(false)
+  /// Made with a Free Hit: these signings only last one gameweek.
+  isFreeHit   Boolean     @default(false)
   createdAt   DateTime    @default(now())
   team        FantasyTeam @relation(fields: [teamId], references: [id], onDelete: Cascade)
   gameweek    Gameweek    @relation(fields: [gameweekId], references: [id])

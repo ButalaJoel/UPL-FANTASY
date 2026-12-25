@@ -1,11 +1,11 @@
-import { colors, newsImageUrl, sourceSite, timeAgo, useClubs, useNewsArticle } from '@kiwanja/client';
+import { colors, newsImageUrl, shareArticle, sourceSite, timeAgo, useClubs, useNewsArticle } from '@kiwanja/client';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Image, Linking, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { ClubCrest } from '@/components/brand';
 import { NewsBody, NewsTile } from '@/components/News';
 import { ArticleVideo } from '@/components/NewsHub';
+import { ShareButton } from '@/components/ShareButton';
 import { Empty, Ionicons, Loading, Screen } from '@/components/ui';
-import { currentServer } from '@/lib/session';
 
 export default function ArticleScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
@@ -14,17 +14,12 @@ export default function ArticleScreen() {
   if (isLoading) return <Loading />;
   if (error || !a) return <Empty icon="newspaper-outline" title="Article not found" />;
   const cover = newsImageUrl(a.coverImageUrl);
-  const share = () => Share.share({ message: `${a.title}\n${currentServer()}/news/${a.slug}` }).catch(() => undefined);
   return (
     <Screen padded={false} onRefresh={refetch} refreshing={isRefetching}>
       <Stack.Screen
         options={{
           title: a.category,
-          headerRight: () => (
-            <Pressable onPress={share} hitSlop={10} accessibilityLabel="Share">
-              <Ionicons name="share-outline" size={22} color={colors.white} />
-            </Pressable>
-          ),
+          headerRight: () => <ShareButton item={shareArticle(a)} light compact />,
         }}
       />
       {a.videoUrl ? <ArticleVideo url={a.videoUrl} poster={a.coverImageUrl} /> : cover ? <Image source={{ uri: cover }} style={styles.cover} resizeMode="cover" /> : null}

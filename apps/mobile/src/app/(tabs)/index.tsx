@@ -6,6 +6,7 @@ import { ClubCrest, LogoMark } from '@/components/brand';
 import { FixtureRow } from '@/components/FixtureRow';
 import { NewsRow } from '@/components/News';
 import { CardStrip, FameCard, HeroSlider, HubEmpty, HubSection, NewsCard, PartnersStrip, StatsProviderBadge, StatusRow, VideoCard } from '@/components/NewsHub';
+import { TeamVoteCard } from '@/components/TeamVoteCard';
 import { PotwVote } from '@/components/PotwVote';
 import { QuizCard } from '@/components/Quiz';
 import { LeagueTable } from '@/components/Season';
@@ -138,6 +139,7 @@ export default function News() {
 
         <HubSection title="Games, quizzes and polls" kicker="Play">
           <View style={{ gap: 14 }}>
+            <TeamVoteCard />
             <PotwVote />
             <QuizCard />
           </View>

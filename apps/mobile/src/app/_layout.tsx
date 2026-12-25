@@ -1,4 +1,4 @@
-import { AuthProvider, colors, onClientConfigChange, useAuth, useLiveUpdates, useMeta, type LiveNotification } from '@kiwanja/client';
+import { AuthProvider, colors, mobilePath, onClientConfigChange, useAuth, useLiveUpdates, useMeta, type LiveNotification } from '@kiwanja/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
@@ -37,7 +37,8 @@ function LiveBanner() {
       <Pressable
         onPress={() => {
           hide();
-          if (note.link?.startsWith('/match/')) router.push(note.link as `/match/${string}`);
+          const path = mobilePath(note.link);
+          if (path) router.push(path as never);
         }}
         style={{ flex: 1 }}
       >
@@ -112,6 +113,8 @@ export default function RootLayout() {
           <Stack.Screen name="news/[slug]" options={{ title: 'News' }} />
           <Stack.Screen name="history" options={{ title: 'Season history' }} />
           <Stack.Screen name="club/[id]" options={{ title: 'Club' }} />
+          <Stack.Screen name="alerts" options={{ title: 'Club alerts' }} />
+          <Stack.Screen name="team-of-the-week" options={{ title: 'Team of the Week' }} />
           <Stack.Screen name="data" options={{ title: 'Our data' }} />
           <Stack.Screen name="privacy" options={{ title: 'Privacy Policy' }} />
           <Stack.Screen name="cookies" options={{ title: 'Cookie Policy' }} />

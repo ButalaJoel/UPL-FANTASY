@@ -1,6 +1,6 @@
 import { BRAND } from '@kiwanja/client';
 import { useQuery } from '@tanstack/react-query';
-import { Bell, ChevronRight, Cookie, Database, FileText, History, LockKeyhole, LogIn, LogOut, Settings, Shield, UserPlus } from 'lucide-react';
+import { Bell, BellRing, ChevronRight, Cookie, Database, FileText, History, LockKeyhole, LogIn, LogOut, Settings, Shield, UserPlus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Avatar, Logo } from '../../components/brand';
@@ -50,6 +50,7 @@ export function MorePage() {
       )}
       <section className="card divide-y divide-ink/5 overflow-hidden">
         {user && <Item to="/notifications" icon={<Bell className="h-5 w-5" />} label="Notifications" badge={notes.data?.unread} />}
+        {user && <Item to="/alerts" icon={<BellRing className="h-5 w-5" />} label="Club alerts" hint="Goals, results and news from clubs you follow" />}
         {user && <Item to="/profile" icon={<Settings className="h-5 w-5" />} label="Profile & settings" hint="Name, favourite club, alerts, password" />}
         {user && <Item to="/profile" icon={<History className="h-5 w-5" />} label="Season history" hint="Your points every gameweek" />}
         {user?.canAccessOps && <Item to="/ops" icon={<Shield className="h-5 w-5" />} label="Data Ops" hint="Match data collection for analysts" />}

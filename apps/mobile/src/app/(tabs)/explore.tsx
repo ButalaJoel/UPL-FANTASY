@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { ClubCrest } from '@/components/brand';
+import { TeamVoteCard } from '@/components/TeamVoteCard';
 import { PotwVote } from '@/components/PotwVote';
 import { Card, Ionicons, inputStyle, Screen, type, type IconName } from '@/components/ui';
 
@@ -74,6 +75,7 @@ export default function Explore() {
               </Pressable>
             ))}
           </View>
+          <TeamVoteCard />
           <PotwVote />
         </>
       )}

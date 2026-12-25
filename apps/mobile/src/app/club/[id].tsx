@@ -1,16 +1,18 @@
-import { colors, dateTime, price, time, useClub, type ClubLeader, type Fixture } from '@kiwanja/client';
+import { colors, dateTime, price, shareClub, time, useClub, type ClubLeader, type Fixture } from '@kiwanja/client';
 import { POSITION_LABELS, POSITIONS } from '@kiwanja/core';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AvailabilityFlag } from '@/components/Availability';
 import { ClubCrest, Shirt } from '@/components/brand';
+import { ClubNews } from '@/components/ClubNews';
 import { ClubLinks } from '@/components/ClubLinks';
 import { FixtureRow } from '@/components/FixtureRow';
 import { FollowButton, FormPills, LeagueTable } from '@/components/Season';
+import { ShareButton } from '@/components/ShareButton';
 import { Card, Empty, ErrorView, Ionicons, Loading, Row, Screen, SectionTitle, Segmented, Stat, StatGrid, type } from '@/components/ui';
 
-type Tab = 'overview' | 'matches' | 'squad' | 'stats';
+type Tab = 'overview' | 'news' | 'matches' | 'squad' | 'stats';
 const DONE = ['FULL_TIME', 'COMPLETED', 'PUBLISHED'];
 
 function FormStrip({ clubId, list, upcoming }: { clubId: string; list: Fixture[]; upcoming?: boolean }) {
@@ -80,7 +82,7 @@ export default function ClubScreen() {
   const coming = data.fixtures.filter((f) => !DONE.includes(f.status));
   return (
     <Screen onRefresh={refetch} refreshing={isRefetching}>
-      <Stack.Screen options={{ title: club.shortName, headerStyle: { backgroundColor: club.primaryColor } }} />
+      <Stack.Screen options={{ title: club.shortName, headerStyle: { backgroundColor: club.primaryColor }, headerRight: () => <ShareButton item={shareClub(club)} light compact /> }} />
       <View style={[styles.hero, { backgroundColor: club.primaryColor }]}>
         <View style={styles.heroShade} />
         <Row style={{ gap: 14 }}>
@@ -104,7 +106,12 @@ export default function ClubScreen() {
           </View>
         </Row>
         <Row style={{ justifyContent: 'space-between', marginTop: 14 }}>
-          <FollowButton kind="club" id={club.id} light />
+          <Row>
+            <FollowButton kind="club" id={club.id} light />
+            <Pressable onPress={() => router.push('/alerts')} hitSlop={6} style={styles.bell} accessibilityRole="button" accessibilityLabel="Club alerts">
+              <Ionicons name="notifications-outline" size={18} color={colors.white} />
+            </Pressable>
+          </Row>
           {standing && (
             <Text style={styles.position}>
               {standing.position}
@@ -121,6 +128,7 @@ export default function ClubScreen() {
         onChange={setTab}
         options={[
           { value: 'overview', label: 'Overview' },
+          { value: 'news', label: 'News' },
           { value: 'matches', label: 'Matches' },
           { value: 'squad', label: 'Squad' },
           { value: 'stats', label: 'Stats' },
@@ -161,6 +169,8 @@ export default function ClubScreen() {
           <Leaders title="Top scorers" rows={data.leaders.goals} />
         </>
       )}
+
+      {tab === 'news' && <ClubNews clubId={club.id} clubName={club.name} />}
 
       {tab === 'matches' && (
         <>
@@ -237,6 +247,7 @@ const styles = StyleSheet.create({
   crestBox: { backgroundColor: 'rgba(255,255,255,.92)', borderRadius: 20, padding: 8 },
   name: { color: colors.white, fontSize: 24, fontWeight: '900', letterSpacing: -0.4 },
   sub: { color: 'rgba(255,255,255,.8)', fontSize: 12 },
+  bell: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,.18)', borderWidth: 1, borderColor: 'rgba(255,255,255,.5)' },
   position: { color: colors.white, fontSize: 26, fontWeight: '900' },
   positionSub: { fontSize: 11, fontWeight: '700', color: 'rgba(255,255,255,.75)' },
   leader: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line },

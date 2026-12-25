@@ -2,6 +2,8 @@ import { comparePath } from '@kiwanja/client';
 import { GitCompareArrows } from 'lucide-react';
 import { PLAYER_STATUS_LABEL } from '@kiwanja/core';
 import { AvailabilityBanner } from '../../components/Availability';
+import { sharePlayer } from '@kiwanja/client';
+import { ShareButton } from '../../components/ShareButton';
 import { FollowButton } from '../../components/season';
 import { useQuery } from '@tanstack/react-query';
 import { POSITION_LABELS } from '@kiwanja/core';
@@ -27,7 +29,7 @@ export function PlayerPage() {
   const { player: p, stats: s } = data;
   return (
     <div className="space-y-6">
-      <div className="overflow-hidden rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${p.club.primaryColor}, #0A1F3C 70%)` }}>
+      <div className="rounded-3xl text-white shadow-card" style={{ background: `linear-gradient(135deg, ${p.club.primaryColor}, #0A1F3C 70%)` }}>
         <div className="flex flex-wrap items-center gap-5 p-6">
           <div className="rounded-2xl bg-white/10 p-3">
             <Shirt primary={p.club.primaryColor} secondary={p.club.secondaryColor} gk={p.position === 'GK'} size={84} />
@@ -38,7 +40,6 @@ export function PlayerPage() {
                 <ClubCrest club={p.club} size={22} /> {p.club.name}
               </Link>
               · #{p.shirtNumber ?? '-'}
-              <FollowButton kind="player" id={p.id} light className="ml-auto" />
             </div>
             <h1 className="mt-1 font-display text-3xl font-extrabold">
               {p.firstName} {p.lastName}
@@ -48,6 +49,10 @@ export function PlayerPage() {
               <span className="chip bg-gold text-ink">{price(p.price)}</span>
               <span className={`chip ${p.status === 'AVAILABLE' ? 'bg-win text-white' : 'bg-clay text-white'}`}>{PLAYER_STATUS_LABEL[p.status as keyof typeof PLAYER_STATUS_LABEL] ?? p.status}</span>
               <OriginBadge origin={p.origin} />
+            </div>
+            <div className="mt-3 flex gap-2">
+              <FollowButton kind="player" id={p.id} light />
+              <ShareButton item={sharePlayer(p)} light />
             </div>
             <AvailabilityBanner player={p} className="mt-3 max-w-xl" />
             <Link to={comparePath(p.id)} className="btn mt-3 bg-white/15 text-white hover:bg-white/25">

@@ -22,8 +22,8 @@ export function FormPills({ form, size = 18 }: { form: FormResult[]; size?: numb
   );
 }
 
-/** UPL league table. `around` shows only the three rows around one club (club page mini table). */
-export function LeagueTable({ rows, highlight, around, limit, showForm }: { rows: TableRow[]; highlight?: string | null; around?: string; limit?: number; showForm?: boolean }) {
+/** UPL league table. `around` shows only the three rows around one club (club page mini table). Pass `size` when `rows` is only part of the table. */
+export function LeagueTable({ rows, highlight, around, limit, showForm, size = rows.length }: { rows: TableRow[]; highlight?: string | null; around?: string; limit?: number; showForm?: boolean; size?: number }) {
   let shown = limit ? rows.slice(0, limit) : rows;
   if (around) {
     const i = rows.findIndex((r) => r.clubId === around);
@@ -48,7 +48,7 @@ export function LeagueTable({ rows, highlight, around, limit, showForm }: { rows
           accessibilityRole="button"
           accessibilityLabel={`${r.position}. ${r.club.name}, ${r.points} points`}
         >
-          <View style={[s.zone, { backgroundColor: r.position === 1 ? colors.gold : r.position > rows.length - 3 ? colors.clay : 'transparent' }]} />
+          <View style={[s.zone, { backgroundColor: r.position === 1 ? colors.gold : r.position > size - 3 ? colors.clay : 'transparent' }]} />
           <Text style={[s.pos, { fontWeight: '800', color: colors.ink }]}>{r.position}</Text>
           <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <ClubCrest club={r.club} size={22} />

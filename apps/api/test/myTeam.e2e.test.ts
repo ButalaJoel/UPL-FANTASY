@@ -43,9 +43,18 @@ describe('my team', () => {
     expect(second.status).toBe(409);
 
     const me = await request(app).get('/api/fantasy/me').set(auth());
-    const out = me.body.squad[14];
-    const candidate = await prisma.player.findFirstOrThrow({ where: { position: out.player.position, id: { notIn: me.body.squad.map((s: { playerId: string }) => s.playerId) }, price: { lte: out.player.price } } });
-    const wc = await request(app).post('/api/fantasy/transfers/preview').set(auth()).send({ transfers: [{ outId: out.playerId, inId: candidate.id }], useWildcard: true });
+    const owned = me.body.squad.map((s: { playerId: string }) => s.playerId);
+    // The last squad player who can be swapped for someone at the same price or less.
+    let swap: { outId: string; inId: string } | undefined;
+    for (const s of [...me.body.squad].reverse()) {
+      const candidate = await prisma.player.findFirst({ where: { position: s.player.position, id: { notIn: owned }, price: { lte: s.player.price } } });
+      if (candidate) {
+        swap = { outId: s.playerId, inId: candidate.id };
+        break;
+      }
+    }
+    expect(swap).toBeDefined();
+    const wc = await request(app).post('/api/fantasy/transfers/preview').set(auth()).send({ transfers: [swap], useWildcard: true });
     expect(wc.body.issues.map((i: { code: string }) => i.code)).toContain('CHIP');
 
     const off = await request(app).post('/api/fantasy/chips').set(auth()).send({ chip: 'BENCH_BOOST', active: false });

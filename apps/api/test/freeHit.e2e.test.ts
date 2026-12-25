@@ -20,13 +20,17 @@ async function swapPlayers(n: number) {
   const clubs = new Map<string, number>();
   for (const s of squad) clubs.set(s.player.clubId, (clubs.get(s.player.clubId) ?? 0) + 1);
   const transfers = [];
-  for (const s of squad.slice(-n)) {
+  // From the bench up. Someone at the lowest price of all has no cheaper replacement, so skip them.
+  for (const s of [...squad].reverse()) {
+    if (transfers.length === n) break;
     const options = await prisma.player.findMany({ where: { active: true, position: s.player.position, price: { lte: s.player.price }, id: { notIn: [...taken] } }, orderBy: { price: 'asc' } });
-    const inn = options.find((p) => (clubs.get(p.clubId) ?? 0) < 3)!;
+    const inn = options.find((p) => (clubs.get(p.clubId) ?? 0) < 3);
+    if (!inn) continue;
     clubs.set(inn.clubId, (clubs.get(inn.clubId) ?? 0) + 1);
     taken.add(inn.id);
     transfers.push({ outId: s.playerId, inId: inn.id });
   }
+  expect(transfers).toHaveLength(n);
   return request(app).post('/api/fantasy/transfers').set(auth()).send({ transfers });
 }
 

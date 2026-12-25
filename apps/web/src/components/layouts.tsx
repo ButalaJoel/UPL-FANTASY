@@ -67,7 +67,7 @@ export const SECTIONS: Section[] = [
     to: '/fixtures',
     label: 'Season',
     league: true,
-    match: (p) => starts(p, '/fixtures', '/table', '/stats', '/match'),
+    match: (p) => starts(p, '/fixtures', '/table', '/stats', '/match', '/team-of-the-week'),
     subs: [
       { to: '/fixtures', label: 'Fixtures' },
       { to: '/table', label: 'Table' },
@@ -75,7 +75,7 @@ export const SECTIONS: Section[] = [
     ],
   },
   { key: 'explore', to: '/explore', label: 'Explore', icon: Search, match: (p) => starts(p, '/explore', '/clubs', '/data') || p.startsWith('/players/') },
-  { key: 'more', to: '/more', label: 'More', icon: MoreHorizontal, match: (p) => starts(p, '/more', '/profile', '/notifications', '/login', '/register', '/forgot-password', '/reset-password') },
+  { key: 'more', to: '/more', label: 'More', icon: MoreHorizontal, match: (p) => starts(p, '/more', '/profile', '/notifications', '/alerts', '/login', '/register', '/forgot-password', '/reset-password') },
 ];
 
 function SectionIcon({ s, active }: { s: Section; active: boolean }) {
@@ -115,7 +115,7 @@ function Toasts() {
               {t.body && <div className="mt-0.5 text-xs text-white/70">{t.body}</div>}
               {t.link && (
                 <Link to={t.link} className="mt-1 inline-block text-xs font-semibold text-pitch-100 underline" onClick={() => dismiss(t.id)}>
-                  Open match centre
+                  Open
                 </Link>
               )}
             </div>

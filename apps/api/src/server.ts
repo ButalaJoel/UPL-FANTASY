@@ -3,6 +3,7 @@ import { createApp } from './app.js';
 import { config } from './config.js';
 import { prisma } from './db.js';
 import { initRealtime } from './lib/realtime.js';
+import { sendDueClubAlerts } from './services/clubAlerts.js';
 import { sendDeadlineReminders } from './services/deadlineReminders.js';
 import { startDueGameweeks } from './services/gameweeks.js';
 import { runNewsImport } from './services/newsImport.js';
@@ -49,6 +50,9 @@ setInterval(startGameweeks, 60_000).unref();
 
 /** Fantasy deadline reminders (a day and two hours before), checked every 10 minutes. */
 setInterval(() => sendDeadlineReminders().catch((e) => console.error('deadline reminders failed', e)), 10 * 60_000).unref();
+
+/** Alerts for followed clubs that no analyst tap sets off: match reminders, line-ups, imported results and news. */
+setInterval(() => sendDueClubAlerts().catch((e) => console.error('club alerts failed', e)), 5 * 60_000).unref();
 
 server.listen(config.port, () => {
   console.log(`UPL Fantasy API listening on http://localhost:${config.port}`);

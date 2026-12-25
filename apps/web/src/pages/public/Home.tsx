@@ -8,6 +8,7 @@ import { NewsRow } from '../../components/news';
 import { CardStrip, FameCard, HeroSlider, HubEmpty, HubSection, NewsCard, PartnersStrip, StatsProviderBadge, StatusRow, targetHref, VideoCard } from '../../components/newsHub';
 import { PotwVote } from '../../components/PotwVote';
 import { QuizCard } from '../../components/Quiz';
+import { TeamVoteCard } from '../../components/TeamVoteCard';
 import { LeagueTable } from '../../components/season';
 import { Loading } from '../../components/ui';
 import { useMeta, type Fixture } from '../../hooks/data';
@@ -141,6 +142,9 @@ export function HomePage() {
       )}
 
       <HubSection title="Games, quizzes and polls" kicker="Play">
+        <div className="mb-4">
+          <TeamVoteCard />
+        </div>
         <div className="grid gap-4 lg:grid-cols-2">
           <PotwVote />
           <QuizCard />

@@ -1,10 +1,11 @@
-import { newsImageUrl, sourceSite, timeAgo, useClubs, useNewsArticle, useNewsFeed, useNewsStories } from '@kiwanja/client';
+import { newsImageUrl, shareArticle, sourceSite, timeAgo, useClubs, useNewsArticle, useNewsFeed, useNewsStories } from '@kiwanja/client';
 import { NEWS_CATEGORIES } from '@kiwanja/core';
-import { ArrowLeft, ExternalLink, Newspaper, Share2 } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Newspaper } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ClubCrest } from '../../components/brand';
 import { NewsBody, NewsHero, NewsRow, NewsTile, StoryCarousel } from '../../components/news';
+import { ShareButton } from '../../components/ShareButton';
 import { VideoPlayer } from '../../components/newsHub';
 import { Empty, ErrorBox, Loading, Tabs } from '../../components/ui';
 import { useAuth } from '../../hooks/auth';
@@ -95,7 +96,6 @@ export function ArticlePage() {
   const { slug } = useParams();
   const { data: a, isLoading, error } = useNewsArticle(slug);
   const clubs = useClubs();
-  const [copied, setCopied] = useState(false);
   if (isLoading) return <Loading />;
   if (error || !a)
     return (
@@ -107,19 +107,6 @@ export function ArticlePage() {
         </Empty>
       </div>
     );
-  const share = async () => {
-    const url = window.location.href;
-    try {
-      if (navigator.share) await navigator.share({ title: a.title, url });
-      else {
-        await navigator.clipboard.writeText(url);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      }
-    } catch {
-      /* cancelled */
-    }
-  };
   const cover = newsImageUrl(a.coverImageUrl);
   return (
     <article className="mx-auto max-w-3xl">
@@ -134,9 +121,7 @@ export function ArticlePage() {
           {a.author && <span className="font-semibold text-ink">{a.author} · </span>}
           {timeAgo(a.publishedAt)} · {a.sourceUrl ? `via ${sourceSite(a.sourceUrl)}` : `${a.readingMinutes} min read`}
         </span>
-        <button onClick={share} className="inline-flex items-center gap-1.5 font-semibold text-pitch">
-          <Share2 className="h-4 w-4" /> {copied ? 'Link copied' : 'Share'}
-        </button>
+        <ShareButton item={shareArticle(a)} />
       </div>
       {a.videoUrl ? (
         <div className="mt-5">

@@ -1,5 +1,6 @@
-import { useAuth, useTable } from '@kiwanja/client';
+import { shareTable, useAuth, useTable } from '@kiwanja/client';
 import { ErrorBox, Loading, PageHeader } from '../../components/ui';
+import { ShareButton } from '../../components/ShareButton';
 import { LeagueTable } from '../../components/season';
 
 export function TablePage() {
@@ -9,7 +10,7 @@ export function TablePage() {
   if (error || !data) return <ErrorBox error={error} />;
   return (
     <div>
-      <PageHeader title="UPL table" subtitle={`StarTimes Uganda Premier League ${data.season}. Built live from every result. Tap a club to open its page.`} />
+      <PageHeader title="UPL table" subtitle={`StarTimes Uganda Premier League ${data.season}. Built live from every result. Tap a club to open its page.`} actions={<ShareButton item={shareTable(data.season)} />} />
       <section className="card overflow-hidden">
         <LeagueTable rows={data.rows} highlight={user?.favouriteClubId ?? undefined} />
       </section>

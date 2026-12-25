@@ -46,8 +46,8 @@ export const PRIVACY_POLICY: LegalSection[] = [
     paragraphs: ['We only collect what the game needs. When you create an account and play, we store:'],
     bullets: [
       'Account: your name (shown publicly), your email address and your password. We never store the password itself, only a scrambled version (a bcrypt hash) that cannot be turned back into it.',
-      'Profile choices: your avatar colour, an optional avatar picture link, your favourite club, the clubs and players you follow, and whether you want goal alerts and gameweek reminders.',
-      'Your fantasy game: team name, squad, captain and bench choices, transfers, chips, points and ranks, the leagues you create or join, and your Player of the Week votes.',
+      'Profile choices: your avatar colour, an optional avatar picture link, your favourite club, the clubs and players you follow, and which alerts you want (your players, your clubs and gameweek reminders).',
+      'Your fantasy game: team name, squad, captain and bench choices, transfers, chips, points and ranks, the leagues you create or join, and your Player of the Week and Team of the Week votes. Vote totals are public, but nobody is shown how you voted.',
       'In-app notifications we send you, and whether you have read them.',
       'Account records: when you joined, when you last signed in, and a security log of account events such as registering or changing your password.',
       'Password reset requests: a scrambled one-time code that expires after one hour.',
@@ -68,7 +68,7 @@ export const PRIVACY_POLICY: LegalSection[] = [
     heading: 'Why we use it, and our lawful basis',
     bullets: [
       'To run your account and the fantasy game you signed up for: scoring, leagues, transfers and deadlines (needed to provide the service you asked for).',
-      'To send the in-app alerts you switched on. You can turn them off in your profile at any time (your consent).',
+      'To send the in-app alerts you switched on. You can turn them off in your profile and on the Club alerts page at any time (your consent).',
       'To keep the app secure: sign-in checks, limits on repeated attempts and the security log (our legitimate interest in protecting accounts).',
       'To answer you when you contact us about your data.',
     ],
@@ -88,6 +88,7 @@ export const PRIVACY_POLICY: LegalSection[] = [
       'Render (render.com) hosts our server and database in Frankfurt, Germany. It processes data only to run the service for us, and keeps short-lived server logs (which can include your IP address) for security and troubleshooting.',
       'Google Fonts: the website loads its typefaces from Google, which receives your IP address and browser details when the font files download. No Google cookies are set.',
       'News pictures and any avatar picture link you add are loaded from the website they come from (for example upl.co.ug or fufa.co.ug). That site receives your IP address, as with any picture on the web.',
+      'Sharing: when you tap a Share button, the app you pick (for example WhatsApp, Facebook or X) receives the text and link you share. Nothing is sent to them until you do.',
       'Authorities, only if Ugandan law requires it.',
     ],
   },

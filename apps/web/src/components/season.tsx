@@ -22,16 +22,16 @@ export function FormPills({ form, size = 'sm' }: { form: FormResult[]; size?: 's
 
 /**
  * UPL league table. `compact` shows P, GD and Pts only; `around` shows only the rows near one club,
- * like the mini table on a club page.
+ * like the mini table on a club page. Pass `size` (clubs in the league) when `rows` is only part of the table.
  */
-export function LeagueTable({ rows, highlight, compact, around }: { rows: TableRow[]; highlight?: string; compact?: boolean; around?: string }) {
+export function LeagueTable({ rows, highlight, compact, around, size = rows.length }: { rows: TableRow[]; highlight?: string; compact?: boolean; around?: string; size?: number }) {
   let shown = rows;
   if (around) {
     const i = rows.findIndex((r) => r.clubId === around);
     const from = Math.max(0, Math.min(i - 1, rows.length - 3));
     shown = rows.slice(from, from + 3);
   }
-  const zone = (pos: number) => (pos === 1 ? 'border-l-gold' : pos > rows.length - 3 ? 'border-l-clay' : 'border-l-transparent');
+  const zone = (pos: number) => (pos === 1 ? 'border-l-gold' : pos > size - 3 ? 'border-l-clay' : 'border-l-transparent');
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">

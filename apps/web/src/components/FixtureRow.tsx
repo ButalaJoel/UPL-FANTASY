@@ -9,7 +9,7 @@ export function FixtureRow({ f, to }: { f: Fixture; to?: string }) {
   const done = isFinished(f.status);
   return (
     <Link to={to ?? `/match/${f.id}`} className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-xl px-2 py-2.5 transition hover:bg-ink/5">
-      <span className="flex items-center justify-end gap-2 text-right text-sm font-semibold">
+      <span className="flex min-w-0 items-center justify-end gap-2 text-right text-sm font-semibold">
         <span className="truncate">{f.homeClub.name}</span>
         <ClubCrest club={f.homeClub} size={26} />
       </span>
@@ -17,7 +17,7 @@ export function FixtureRow({ f, to }: { f: Fixture; to?: string }) {
         {live || done ? `${f.homeScore} - ${f.awayScore}` : time(f.kickoffAt)}
         {(live || f.status === 'POSTPONED') && <span className="block text-[9px] font-semibold uppercase tracking-wide">{STATUS_LABEL[f.status]}</span>}
       </span>
-      <span className="flex items-center gap-2 text-sm font-semibold">
+      <span className="flex min-w-0 items-center gap-2 text-sm font-semibold">
         <ClubCrest club={f.awayClub} size={26} />
         <span className="truncate">{f.awayClub.name}</span>
       </span>

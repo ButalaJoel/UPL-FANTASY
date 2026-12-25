@@ -1,5 +1,7 @@
 /** Response shapes of the API, shared by the web and mobile apps. */
-import type { GameRules, LineupPick, MatchStatus, Permission, Position, Role, ScoringRule } from '@kiwanja/core';
+import type { ClubAlertType, GameRules, LineupPick, MatchStatus, Permission, Position, Role, ScoringRule } from '@kiwanja/core';
+
+import type { NewsSummary } from './news';
 
 export type { Permission, Position, Role };
 
@@ -112,6 +114,8 @@ export interface Me {
   favouriteClubId: string | null;
   followedClubIds: string[];
   followedPlayerIds: string[];
+  /** Which alerts to get for followed clubs. */
+  clubAlertTypes: ClubAlertType[];
   notifyGoals: boolean;
   notifyDeadlines: boolean;
   canAccessOps: boolean;
@@ -498,6 +502,39 @@ export interface PotwPoll {
   totalVotes: number;
   myVote: string | null;
   candidates: PotwCandidate[];
+}
+
+/** Team of the Week fan vote. `points` is null when only the scores of the gameweek are known. */
+export interface TeamPollCandidate {
+  player: { id: string; firstName: string; lastName: string; position: Position; club: Club };
+  points: number | null;
+  match: string;
+  votes: number;
+  pct: number;
+}
+export interface TeamPoll {
+  gameweek: { id: string; number: number; name: string };
+  basis: 'points' | 'results';
+  formations: string[];
+  totalVotes: number;
+  myTeam: string[] | null;
+  fansTeam: { formation: string; playerIds: string[] } | null;
+  candidates: TeamPollCandidate[];
+}
+
+export interface MatchContextSide {
+  standing: TableRow | null;
+  /** Up to five matches before this one, oldest first. */
+  form: Fixture[];
+  toWatch: { id: string; firstName: string; lastName: string; position: Position; goals: number; assists: number }[];
+}
+export interface MatchContext {
+  /** Clubs in the league, for marking the relegation places. */
+  clubs: number;
+  home: MatchContextSide;
+  away: MatchContextSide;
+  headToHead: Fixture[];
+  news: NewsSummary[];
 }
 
 export interface CoverageResponse {

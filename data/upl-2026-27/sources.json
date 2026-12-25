@@ -1,6 +1,6 @@
 {
   "season": "Uganda Premier League 2026/27",
-  "collectedOn": "2026-11-29",
+  "collectedOn": "2026-12-25",
   "dataSource": {
     "name": "UPL 2026/27 public results and fixtures (manual transcription)",
     "kind": "IMPORT",
@@ -15,7 +15,7 @@
         "https://www.thefishy.net/football-fixtures.php?table=274",
         "https://www.thefishy.net/leaguetable.php?table=274"
       ],
-      "used_for": "All 102 results (28 Aug to 28 Nov 2026) and 47 fixtures (1 to 30 Dec 2026). Kick-off times converted from GMT to East Africa Time (GMT+3).",
+      "used_for": "Results from 28 Aug to 28 Nov 2026 and the first list of December fixtures. Kick-off times converted from GMT to East Africa Time (GMT+3).",
       "check": "The results add up exactly to the published table (NEC FC top on 29 points)."
     },
     "championsport-ug": {
@@ -28,9 +28,13 @@
     "upl-official": {
       "name": "Uganda Premier League official website",
       "urls": [
-        "https://upl.co.ug/list/2026-2027-players/"
+        "https://upl.co.ug/list/2026-2027-players/",
+        "https://upl.co.ug/results/",
+        "https://upl.co.ug/fixtures/",
+        "https://upl.co.ug/table/",
+        "https://upl.co.ug/wp-json/sportspress/v2/events"
       ],
-      "used_for": "Players, positions and season stats (when scripts/fetch-upl-squads.mjs is run). Its table matches the results in fixtures.csv (NEC FC 29 points)."
+      "used_for": "Players, positions and season stats (when scripts/fetch-upl-squads.mjs is run). Its table matches the results in fixtures.csv (NEC FC 29 points). Results from 7 to 23 December 2026 and fixtures from 28 December 2026 to 5 January 2027. All results add up exactly to its table on 24 December (BUL FC top on 38 points). The running app reads new fixtures, results and match sheets from here by itself (apps/api/src/services/resultsImport.ts)."
     }
   },
   "knownDisagreements": [
@@ -44,7 +48,7 @@
   "notAvailable": [
     "Squads with clubs: the official site lists all 2026/27 players at https://upl.co.ug/list/2026-2027-players/ (by position, with season stats) but shows a player's club only on his own page. players.csv is empty until scripts/fetch-upl-squads.mjs is run (one-off, on request), so the importer creates labelled placeholder players for each club.",
     "Goal scorers, assists, cards and line-ups for past matches.",
-    "Fixtures after 30 December 2026 (not published yet)."
+    "Fixtures after 5 January 2027: the second round is not published yet (checked 25 December 2026)."
   ],
   "notUsed": "No logos, crests or other images. Club colours in clubs.csv are display colours entered by hand, not official kits."
 }

@@ -10,6 +10,14 @@ These files are what `pnpm db:import-upl` loads. Edit them in Excel, Google Shee
 | `set-pieces.csv` | Provisional set-piece takers, players named taking one in 2026/27 match reports first, then one midfielder per club picked on goals plus assists. They are not confirmed takers, and the app labels them Provisional. Separate several names with `\|`, first choice first. Saving a club in Data Ops > Fantasy replaces its row for good. |
 | `sources.json` | Where every value came from, disagreements between sources, and what is missing. |
 
+## Automatic updates
+
+The running server checks upl.co.ug every 20 minutes (and soon after it starts) for new fixtures, changed kick-off times, results and match sheets, so these files do not need editing during the season. They are the starting point for a new database and a backup if the site cannot be reached. Switch the automatic update off, or run it at once, in Data Ops > Fixtures. The two matches of 8 December are listed as `scheduled` here because their line-ups and events come from `match-reports.json`.
+
+A match sheet with nothing missing is published straight away. One with gaps (for example a goal without a scorer) is left as Completed, with a note of what is missing, for an admin to finish and publish.
+
+## By hand
+
 To add a new result: change the match's `status` to `played`, fill in `home_goals` and `away_goals`, and run `pnpm db:import-upl`.
 
 Everything imported from here is marked **Imported** in the app, except placeholder players, which are marked **Sample**.

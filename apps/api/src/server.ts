@@ -4,7 +4,9 @@ import { config } from './config.js';
 import { prisma } from './db.js';
 import { initRealtime } from './lib/realtime.js';
 import { sendDeadlineReminders } from './services/deadlineReminders.js';
+import { startDueGameweeks } from './services/gameweeks.js';
 import { runNewsImport } from './services/newsImport.js';
+import { runResultsImport } from './services/resultsImport.js';
 import { recomputeFixture } from './services/scoringPipeline.js';
 
 const app = createApp();
@@ -31,6 +33,19 @@ setInterval(async () => {
 const importNews = () => runNewsImport().catch((e) => console.error('news-import failed', e));
 setTimeout(importNews, 60_000).unref();
 setInterval(importNews, 20 * 60_000).unref();
+
+/**
+ * Fixtures, results and match sheets from upl.co.ug: checked soon after start, then every 20 minutes.
+ * Switch it off in Data Ops > Fixtures.
+ */
+const importResults = () => runResultsImport().catch((e) => console.error('results-import failed', e));
+setTimeout(importResults, 15_000).unref();
+setInterval(importResults, 20 * 60_000).unref();
+
+/** Line-ups lock when a deadline passes, also one that passed while the server was asleep. */
+const startGameweeks = () => startDueGameweeks().catch((e) => console.error('starting gameweeks failed', e));
+void startGameweeks();
+setInterval(startGameweeks, 60_000).unref();
 
 /** Fantasy deadline reminders (a day and two hours before), checked every 10 minutes. */
 setInterval(() => sendDeadlineReminders().catch((e) => console.error('deadline reminders failed', e)), 10 * 60_000).unref();

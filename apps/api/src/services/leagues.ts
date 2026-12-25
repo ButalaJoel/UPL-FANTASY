@@ -1,4 +1,5 @@
 import { cupRoundName, cupSize, drawCup, h2hStandings, inviteCode } from '@kiwanja/core';
+import type { CupFixture } from '@prisma/client';
 import { prisma } from '../db.js';
 import { conflict, notFound } from '../lib/http.js';
 import { currentSeason } from '../lib/settings.js';
@@ -144,13 +145,12 @@ export async function createCup(input: { name: string; leagueId?: string | null;
   if (teams.length < 2) throw conflict('At least two teams are needed for a cup');
   const size = cupSize(teams.length);
   const rounds = Math.log2(size);
-  const lastGw = await prisma.gameweek.count({ where: { seasonId: season.id, number: { gte: input.startGameweek } } });
-  if (lastGw < rounds) throw conflict(`Not enough gameweeks left for ${rounds} rounds`);
+  if ((await cupRoundsLeft(season, gw)) < rounds) throw conflict(`Not enough gameweeks left for ${rounds} rounds`);
   const seed = Math.floor(Math.random() * 1e9);
   const ids = teams.map((t) => t.id);
   const seedOf = new Map(ids.map((id, i) => [id, i + 1]));
   const pairs = drawCup(ids, input.method, seed);
-  return prisma.fantasyCup.create({
+  const cup = await prisma.fantasyCup.create({
     data: {
       seasonId: season.id,
       name: input.name,
@@ -159,9 +159,80 @@ export async function createCup(input: { name: string; leagueId?: string | null;
       maxEntrants: input.maxEntrants,
       method: input.method,
       seed,
-      fixtures: { create: pairs.map(([a, b], i) => ({ round: 1, roundName: cupRoundName(size), gameweekNumber: input.startGameweek, slot: i + 1, teamAId: a, teamBId: b, seedA: seedOf.get(a), seedB: seedOf.get(b) })) },
+      fixtures: { create: pairs.map(([a, b], i) => ({ round: 1, roundName: cupRoundName(size), gameweekNumber: input.startGameweek, slot: i + 1, teamAId: a, teamBId: b, seedA: seedOf.get(a), seedB: b ? seedOf.get(b) : null })) },
     },
+    include: { fixtures: true },
   });
+  await notifyCupTies(cup, cup.fixtures, 'DRAW');
+  return cup;
+}
+
+/** Weeks a cup starting in `gw` could run: gameweeks already on the calendar, or weeks to the season's end if later ones aren't loaded yet. */
+async function cupRoundsLeft(season: { id: string; endDate: Date }, gw: { number: number; deadlineAt: Date }) {
+  const listed = await prisma.gameweek.count({ where: { seasonId: season.id, number: { gte: gw.number } } });
+  return Math.max(listed, Math.floor((season.endDate.getTime() - gw.deadlineAt.getTime()) / (7 * 86_400_000)));
+}
+
+export const SEASON_CUP_NAME = 'UPL Fantasy Cup';
+
+/**
+ * The season cup: once a gameweek with fantasy points is final, every team with a squad is entered and
+ * the first round is drawn for the next gameweek. If weeks are short, only the best teams qualify.
+ * Does nothing when an overall cup exists already, so an admin's own cup is respected.
+ */
+export async function ensureSeasonCup() {
+  const season = await currentSeason();
+  if (await prisma.fantasyCup.count({ where: { seasonId: season.id, leagueId: null } })) return null;
+  const [scored, gw, entrants] = await Promise.all([
+    prisma.fantasyGameweekScore.count({ where: { team: { seasonId: season.id }, gameweek: { status: 'LOCKED' } } }),
+    prisma.gameweek.findFirst({ where: { seasonId: season.id, status: 'UPCOMING', deadlineAt: { gt: new Date() } }, orderBy: { number: 'asc' } }),
+    prisma.fantasyTeam.count({ where: { seasonId: season.id, squad: { some: {} } } }),
+  ]);
+  if (!scored || !gw || entrants < 4) return null;
+  const rounds = Math.min(Math.ceil(Math.log2(entrants)), await cupRoundsLeft(season, gw));
+  if (rounds < 1) return null;
+  return createCup({ name: SEASON_CUP_NAME, startGameweek: gw.number, maxEntrants: 2 ** rounds, method: 'SEEDED' });
+}
+
+type CupTie = Pick<CupFixture, 'roundName' | 'gameweekNumber' | 'teamAId' | 'teamBId' | 'winnerId' | 'scoreA' | 'scoreB'>;
+
+/** Tell managers who they drew, or how their tie ended. */
+export async function notifyCupTies(cup: { id: string; name: string }, ties: CupTie[], kind: 'DRAW' | 'RESULT') {
+  const ids = ties.flatMap((t) => [t.teamAId, t.teamBId]).filter((x): x is string => !!x);
+  const teams = new Map((await prisma.fantasyTeam.findMany({ where: { id: { in: ids } }, select: { id: true, name: true, userId: true } })).map((t) => [t.id, t]));
+  const data = ties.flatMap((t) =>
+    ([[t.teamAId, t.teamBId, t.scoreA, t.scoreB], [t.teamBId, t.teamAId, t.scoreB, t.scoreA]] as const).flatMap(([me, them, mine, theirs]) => {
+      const team = me ? teams.get(me) : undefined;
+      if (!team) return [];
+      const rival = them ? teams.get(them)?.name ?? 'your rival' : null;
+      const final = t.roundName === 'Final';
+      let title: string;
+      let body: string;
+      if (kind === 'DRAW') {
+        title = `${cup.name}: ${t.roundName}`;
+        body = rival ? `You play ${rival} in Gameweek ${t.gameweekNumber}. The higher score goes through.` : `You have a bye in Gameweek ${t.gameweekNumber}, so you are already through.`;
+      } else {
+        if (!rival) return []; // a bye was announced with the draw
+        const won = t.winnerId === me;
+        title = won ? (final ? `You won the ${cup.name}!` : `You're through in the ${cup.name}`) : `You're out of the ${cup.name}`;
+        body = `${t.roundName}: you ${mine ?? 0}, ${rival} ${theirs ?? 0}.${mine === theirs ? ' Level on points, so the season total decided it.' : ''}`;
+      }
+      return [{ userId: team.userId, type: 'CUP', title, body, link: `/cups/${cup.id}` }];
+    }),
+  );
+  if (data.length) await prisma.notification.createMany({ data });
+}
+
+/** Cups a team entered, each with its latest tie. */
+export async function myCups(teamId: string) {
+  const mine = { OR: [{ teamAId: teamId }, { teamBId: teamId }] };
+  const cups = await prisma.fantasyCup.findMany({ where: { fixtures: { some: mine } }, include: { fixtures: { where: mine, orderBy: { round: 'desc' }, take: 1 } }, orderBy: { createdAt: 'desc' } });
+  const rivals = cups.map((c) => (c.fixtures[0].teamAId === teamId ? c.fixtures[0].teamBId : c.fixtures[0].teamAId));
+  const names = new Map((await prisma.fantasyTeam.findMany({ where: { id: { in: rivals.filter((x): x is string => !!x) } }, select: { id: true, name: true } })).map((t) => [t.id, t.name]));
+  return cups.map(({ fixtures: [f], ...c }, i) => ({
+    ...c,
+    tie: { roundName: f.roundName, gameweekNumber: f.gameweekNumber, rival: rivals[i] ? names.get(rivals[i]!) ?? null : null, result: !f.winnerId ? null : f.winnerId === teamId ? ('WON' as const) : ('LOST' as const) },
+  }));
 }
 
 export async function cupView(cupId: string) {

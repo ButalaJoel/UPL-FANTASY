@@ -15,3 +15,4 @@ export * from './myTeam';
 export * from './leagues';
 export * from './legal';
 export * from './compare';
+export * from './cup';

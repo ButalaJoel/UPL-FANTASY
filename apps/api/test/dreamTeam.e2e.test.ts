@@ -20,10 +20,10 @@ describe('dream team', () => {
     const places = body.weeks.flatMap((w: { players: { player: { id: string } }[] }) => w.players.map((p) => p.player.id));
     expect(body.appearances[0].times).toBe(places.filter((id: string) => id === body.appearances[0].player.id).length);
 
-    // The Fantasy home page shows the same eleven for its gameweek.
+    // The Fantasy home page shows the same eleven for its gameweek, or none while that week has no points yet.
     const hub = (await request(createApp()).get('/api/fantasy/hub')).body;
     const same = body.weeks.find((w: { number: number }) => w.number === hub.gameweek.number);
-    expect(hub.teamOfTheWeek.total).toBe(same.total);
-    expect(hub.star.player.id).toBe(same.star.player.id);
+    expect(hub.teamOfTheWeek?.total).toBe(same?.total);
+    expect(hub.star?.player.id).toBe(same?.star.player.id);
   });
 });
